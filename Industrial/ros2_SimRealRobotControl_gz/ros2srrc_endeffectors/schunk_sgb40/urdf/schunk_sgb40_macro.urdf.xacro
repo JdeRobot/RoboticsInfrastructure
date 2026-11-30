@@ -1,0 +1,175 @@
+<?xml version="1.0"?>
+<!--
+  SCHUNK SGB 40 pneumatic angular gripper on a 3D printed side adapter for gz-sim Harmonic.
+  The adapter disc bolts flat on the flange and the gripper sticks out along +x of the parent,
+  the jaws open along y. Primitive shapes measured from photos of the lab gripper.
+  Each jaw turns 10 deg, sgb_finger_joint is 0 fully open and SGB_CLOSED fully closed,
+  the right jaw follows it as a mimic.
+-->
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:property name="sgb_open" value="${radians(8)}"/>
+  <xacro:property name="sgb_closed" value="${radians(10)}"/>
+
+  <xacro:property name="sgb_plate_t" value="0.006"/>
+  <xacro:property name="sgb_body_x0" value="0.051"/>
+  <xacro:property name="sgb_body_len" value="0.043"/>
+  <xacro:property name="sgb_body_w" value="0.045"/>
+  <xacro:property name="sgb_body_d" value="0.025"/>
+  <xacro:property name="sgb_body_top" value="${sgb_body_x0 + sgb_body_len}"/>
+  <xacro:property name="sgb_mid_z" value="${sgb_plate_t + sgb_body_d / 2}"/>
+  <xacro:property name="sgb_pivot_y" value="0.018"/>
+  <xacro:property name="sgb_finger_d" value="0.02"/>
+
+  <!-- Grasp point between the middle of the toothed faces, used as the TCP -->
+  <xacro:property name="sgb_tcp_x" value="${sgb_body_top + 0.05}"/>
+  <xacro:property name="sgb_tcp_z" value="${sgb_mid_z}"/>
+
+  <xacro:property name="sgb_white" value="0.92 0.92 0.88 1"/>
+  <xacro:property name="sgb_black" value="0.08 0.08 0.08 1"/>
+
+  <xacro:macro name="sgb_box" params="name xyz size rgba">
+    <visual>
+      <origin xyz="${xyz}" rpy="0 0 0"/>
+      <geometry>
+        <box size="${size}"/>
+      </geometry>
+      <material name="${name}_material">
+        <color rgba="${rgba}"/>
+      </material>
+    </visual>
+  </xacro:macro>
+
+  <!-- Teeth of the inner face, visual only -->
+  <xacro:macro name="sgb_teeth" params="prefix side reflect n">
+    <xacro:if value="${n > 0}">
+      <xacro:sgb_box name="${prefix}sgb_${side}_tooth_${n}" xyz="${0.027 + n * 0.006} ${reflect * 0.009} 0" size="0.003 0.002 ${sgb_finger_d}" rgba="${sgb_white}"/>
+      <xacro:sgb_teeth prefix="${prefix}" side="${side}" reflect="${reflect}" n="${n - 1}"/>
+    </xacro:if>
+  </xacro:macro>
+
+  <!-- One jaw in its frame at the pivot, reflect is 1 for the left jaw and -1 for the right one -->
+  <xacro:macro name="sgb_finger" params="prefix side reflect">
+    <link name="${prefix}sgb_${side}_finger">
+      <inertial>
+        <origin xyz="0.035 ${reflect * 0.015} 0" rpy="0 0 0"/>
+        <mass value="0.03"/>
+        <inertia ixx="1.0E-05" ixy="0" ixz="0" iyy="1.0E-05" iyz="0" izz="1.0E-05"/>
+      </inertial>
+      <!-- Toothed bar first so its collision is the one the contact sensor watches -->
+      <collision>
+        <origin xyz="0.0475 ${reflect * 0.018} 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.065 0.02 ${sgb_finger_d}"/>
+        </geometry>
+      </collision>
+      <collision>
+        <origin xyz="0.0125 ${reflect * 0.0095} 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.035 0.015 ${sgb_finger_d}"/>
+        </geometry>
+      </collision>
+      <xacro:sgb_box name="${prefix}sgb_${side}_bar" xyz="0.0475 ${reflect * 0.019} 0" size="0.065 0.018 ${sgb_finger_d}" rgba="${sgb_white}"/>
+      <xacro:sgb_box name="${prefix}sgb_${side}_block" xyz="0.0175 ${reflect * 0.0095} 0" size="0.025 0.015 ${sgb_finger_d}" rgba="${sgb_white}"/>
+      <xacro:sgb_box name="${prefix}sgb_${side}_jaw" xyz="0 ${reflect * 0.0095} 0" size="0.01 0.015 ${sgb_finger_d}" rgba="${sgb_black}"/>
+      <xacro:sgb_teeth prefix="${prefix}" side="${side}" reflect="${reflect}" n="8"/>
+    </link>
+
+    <gazebo reference="${prefix}sgb_${side}_finger">
+      <mu1>1.0</mu1>
+      <mu2>1.0</mu2>
+    </gazebo>
+  </xacro:macro>
+
+  <xacro:macro name="schunk_sgb40" params="prefix parent *origin">
+    <joint name="${prefix}sgb_base_joint" type="fixed">
+      <xacro:insert_block name="origin"/>
+      <parent link="${parent}"/>
+      <child link="${prefix}sgb_base_link"/>
+    </joint>
+
+    <link name="${prefix}sgb_base_link">
+      <inertial>
+        <origin xyz="0.05 0 0.015" rpy="0 0 0"/>
+        <mass value="0.35"/>
+        <inertia ixx="2.0E-04" ixy="0" ixz="0" iyy="5.0E-04" iyz="0" izz="5.0E-04"/>
+      </inertial>
+      <!-- Adapter disc on the flange and plate to the gripper -->
+      <visual>
+        <origin xyz="0 0 ${0.015 / 2}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.033" length="0.015"/>
+        </geometry>
+        <material name="${prefix}sgb_adapter_material">
+          <color rgba="${sgb_white}"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${0.015 / 2}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.033" length="0.015"/>
+        </geometry>
+      </collision>
+      <xacro:sgb_box name="${prefix}sgb_plate" xyz="${sgb_body_top / 2} 0 ${sgb_plate_t / 2}" size="${sgb_body_top} 0.044 ${sgb_plate_t}" rgba="${sgb_white}"/>
+      <collision>
+        <origin xyz="${sgb_body_top / 2} 0 ${sgb_plate_t / 2}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${sgb_body_top} 0.044 ${sgb_plate_t}"/>
+        </geometry>
+      </collision>
+      <!-- SCHUNK SGB 40 body and its centre guide -->
+      <xacro:sgb_box name="${prefix}sgb_body" xyz="${sgb_body_x0 + sgb_body_len / 2} 0 ${sgb_mid_z}" size="${sgb_body_len} ${sgb_body_w} ${sgb_body_d}" rgba="${sgb_black}"/>
+      <collision>
+        <origin xyz="${sgb_body_x0 + sgb_body_len / 2} 0 ${sgb_mid_z}" rpy="0 0 0"/>
+        <geometry>
+          <box size="${sgb_body_len} ${sgb_body_w} ${sgb_body_d}"/>
+        </geometry>
+      </collision>
+      <xacro:sgb_box name="${prefix}sgb_guide" xyz="${sgb_body_top + 0.005} 0 ${sgb_mid_z}" size="0.012 0.008 0.012" rgba="${sgb_black}"/>
+      <!-- Label and air fitting, visual only -->
+      <xacro:sgb_box name="${prefix}sgb_label" xyz="${sgb_body_x0 + 0.018} 0 ${sgb_plate_t + sgb_body_d + 0.0005}" size="0.012 0.026 0.001" rgba="0.05 0.35 0.65 1"/>
+      <visual>
+        <origin xyz="${sgb_body_x0 - 0.012} 0 ${sgb_mid_z}" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.0065" length="0.014"/>
+        </geometry>
+        <material name="${prefix}sgb_fitting_material">
+          <color rgba="0.1 0.4 0.85 1"/>
+        </material>
+      </visual>
+    </link>
+
+    <xacro:sgb_finger prefix="${prefix}" side="left" reflect="1"/>
+    <xacro:sgb_finger prefix="${prefix}" side="right" reflect="-1"/>
+
+    <!-- Zero is fully open, the jaws turn 8 deg outwards from parallel -->
+    <joint name="${prefix}sgb_finger_joint" type="revolute">
+      <origin xyz="${sgb_body_top} ${sgb_pivot_y} ${sgb_mid_z}" rpy="0 0 ${sgb_open}"/>
+      <parent link="${prefix}sgb_base_link"/>
+      <child link="${prefix}sgb_left_finger"/>
+      <axis xyz="0 0 -1"/>
+      <limit lower="0" upper="${sgb_closed}" velocity="2.0" effort="40"/>
+    </joint>
+
+    <joint name="${prefix}sgb_right_finger_joint" type="revolute">
+      <origin xyz="${sgb_body_top} ${-sgb_pivot_y} ${sgb_mid_z}" rpy="0 0 ${-sgb_open}"/>
+      <parent link="${prefix}sgb_base_link"/>
+      <child link="${prefix}sgb_right_finger"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="0" upper="${sgb_closed}" velocity="2.0" effort="40"/>
+      <mimic joint="${prefix}sgb_finger_joint" multiplier="1" offset="0"/>
+    </joint>
+
+    <!-- Contact sensor for gz_link_attacher on the left toothed face -->
+    <gazebo reference="${prefix}sgb_left_finger">
+      <sensor name="suction_contact" type="contact">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <contact>
+          <collision>${prefix}sgb_left_finger_collision</collision>
+        </contact>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+
+</robot>
