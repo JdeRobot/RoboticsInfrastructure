@@ -13,7 +13,6 @@ import launch_testing.actions
 from launch import LaunchDescription
 from launch.actions import (
     IncludeLaunchDescription,
-    SetEnvironmentVariable,
     AppendEnvironmentVariable,
 )
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -31,18 +30,15 @@ from utils import stop_gazebo  # noqa: E402
 @pytest.mark.launch_test
 def generate_test_description():
     """Generate the launch description for TurtleBot3 robot tests."""
-    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    custom_robots_dir = get_package_share_directory("custom_robots")
+    ros_gz_sim = get_package_share_directory("ros_gz_sim")
 
     # Path to TurtleBot3 Burger launcher
     turtlebot_launcher_path = os.path.join(
-        repo_root,
-        "CustomRobots",
-        "turtlebot3",
+        custom_robots_dir,
         "launch",
         "turtlebot3_burger.launch.py",
     )
-
-    ros_gz_sim = get_package_share_directory("ros_gz_sim")
 
     # Start headless Gazebo simulation
     gazebo_server = IncludeLaunchDescription(
@@ -67,13 +63,11 @@ def generate_test_description():
     )
 
     # Add model resource paths
-    models_path = os.path.join(repo_root, "CustomRobots", "turtlebot3", "models")
-    set_env_res = SetEnvironmentVariable("GZ_SIM_RESOURCE_PATH", models_path)
+    models_path = os.path.join(custom_robots_dir, "models")
     append_env_res = AppendEnvironmentVariable("GZ_SIM_RESOURCE_PATH", models_path)
 
     return LaunchDescription(
         [
-            set_env_res,
             append_env_res,
             gazebo_server,
             turtlebot_cmd,
