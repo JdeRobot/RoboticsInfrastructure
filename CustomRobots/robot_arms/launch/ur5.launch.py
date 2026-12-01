@@ -36,7 +36,10 @@ def launch_setup(context):
     Y = LaunchConfiguration("Y")
     gz_sensor = LaunchConfiguration("sensor")
     end_effector = LaunchConfiguration("end_effector").perform(context)
-    is_rg2 = end_effector == "onrobot_rg2"
+    # Model, controllers and entity suffix of each gripper, the Robotiq has none
+    suffix = {"robotiq_2f85": "", "onrobot_rg2": "_rg2", "schunk_sgb40": "_sgb40"}[
+        end_effector
+    ]
 
     package_dir = get_package_share_directory("custom_robots")
 
@@ -51,13 +54,13 @@ def launch_setup(context):
         package_dir,
         "models",
         "ur5",
-        "ur5_rg2.urdf.xacro" if is_rg2 else "ur5.urdf.xacro",
+        f"ur5{suffix}.urdf.xacro",
     )
 
     controllers_file = os.path.join(
         package_dir,
         "config",
-        "ur5_rg2_controllers.yaml" if is_rg2 else "ur5_controllers.yaml",
+        f"ur5{suffix}_controllers.yaml",
     )
 
     robot_description_content = xacro.process_file(
@@ -101,12 +104,7 @@ def launch_setup(context):
     # CONTROLLERS (MoveIt)
     # =========================
     moveit_controllers = load_yaml(
-        "ur5_gripper_moveit_config",
-        (
-            "config/moveit_controllers_rg2.yaml"
-            if is_rg2
-            else "config/moveit_controllers.yaml"
-        ),
+        "ur5_gripper_moveit_config", f"config/moveit_controllers{suffix}.yaml"
     )
 
     ompl_planning = load_yaml("ur5_gripper_moveit_config", "config/ompl_planning.yaml")
@@ -233,7 +231,7 @@ def launch_setup(context):
             "-topic",
             "robot_description",
             "-name",
-            "ur5_rg2" if is_rg2 else "ur5_robotiq",
+            f"ur5{suffix}" if suffix else "ur5_robotiq",
             "-x",
             x,
             "-y",
