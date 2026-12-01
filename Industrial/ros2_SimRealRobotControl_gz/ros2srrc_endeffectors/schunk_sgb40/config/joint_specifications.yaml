@@ -1,0 +1,5 @@
+# SCHUNK SGB 40 joint specifications, 0 fully open and 0.1745 fully closed
+Limits:
+  Max: 0.1745
+  Min: 0.0
+JointsVector: [1.0, 1.0]
