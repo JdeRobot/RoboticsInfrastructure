@@ -13,7 +13,6 @@ import launch_testing.actions
 from launch import LaunchDescription
 from launch.actions import (
     IncludeLaunchDescription,
-    SetEnvironmentVariable,
     AppendEnvironmentVariable,
 )
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -23,7 +22,6 @@ import rclpy
 from nav_msgs.msg import Odometry
 from sensor_msgs.msg import LaserScan
 from geometry_msgs.msg import Twist
-from ros_gz_interfaces.msg import Contacts
 
 sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 from utils import stop_gazebo  # noqa: E402
@@ -32,30 +30,15 @@ from utils import stop_gazebo  # noqa: E402
 @pytest.mark.launch_test
 def generate_test_description():
     """Generate the launch description for Roomba / vacuum cleaner robot tests."""
-    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    custom_robots_dir = get_package_share_directory("custom_robots")
+    ros_gz_sim = get_package_share_directory("ros_gz_sim")
 
     # Path to vacuum cleaner launcher
     vacuum_launcher_path = os.path.join(
-        repo_root,
-        "CustomRobots",
-        "vacuum_cleaner",
+        custom_robots_dir,
         "launch",
         "vacuum_cleaner.launch.py",
     )
-    if not os.path.exists(vacuum_launcher_path):
-        try:
-            custom_robots_dir = get_package_share_directory("custom_robots")
-            for candidate in [
-                os.path.join(custom_robots_dir, "vacuum_cleaner", "launch", "vacuum_cleaner.launch.py"),
-                os.path.join(custom_robots_dir, "launch", "vacuum_cleaner.launch.py"),
-            ]:
-                if os.path.exists(candidate):
-                    vacuum_launcher_path = candidate
-                    break
-        except Exception:
-            pass
-
-    ros_gz_sim = get_package_share_directory("ros_gz_sim")
 
     # Start headless Gazebo simulation
     gazebo_server = IncludeLaunchDescription(
@@ -80,25 +63,11 @@ def generate_test_description():
     )
 
     # Add model resource paths
-    models_path = os.path.join(repo_root, "CustomRobots", "vacuum_cleaner", "models")
-    if not os.path.exists(models_path):
-        try:
-            custom_robots_dir = get_package_share_directory("custom_robots")
-            for candidate in [
-                os.path.join(custom_robots_dir, "vacuum_cleaner", "models"),
-                os.path.join(custom_robots_dir, "models"),
-            ]:
-                if os.path.exists(candidate):
-                    models_path = candidate
-                    break
-        except Exception:
-            pass
-    set_env_res = SetEnvironmentVariable("GZ_SIM_RESOURCE_PATH", models_path)
+    models_path = os.path.join(custom_robots_dir, "models")
     append_env_res = AppendEnvironmentVariable("GZ_SIM_RESOURCE_PATH", models_path)
 
     return LaunchDescription(
         [
-            set_env_res,
             append_env_res,
             gazebo_server,
             vacuum_cmd,
