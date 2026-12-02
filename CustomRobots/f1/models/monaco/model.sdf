@@ -64,22 +64,6 @@
             <scale>0.2 0.2 0.2</scale>
           </mesh>
         </geometry>
-        <surface>
-          <friction>
-            <ode>
-              <mu>1.0</mu>
-              <mu2>1.0</mu2>
-            </ode>
-          </friction>
-          <contact>
-            <ode>
-              <kp>1e6</kp>
-              <kd>1.0</kd>
-              <min_depth>0.005</min_depth>
-              <max_vel>0.1</max_vel>
-            </ode>
-          </contact>
-        </surface>
       </collision>
     </link>
   </model>
