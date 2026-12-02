@@ -21,10 +21,46 @@
         </geometry>
       </visual>
 
+      <visual name="tunnel">
+        <geometry>
+          <mesh>
+            <uri>model://monaco/meshes/monaco_tunnel.dae</uri>
+            <scale>1.0 1.0 1.0</scale>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <visual name="harbour">
+        <geometry>
+          <mesh>
+            <uri>model://monaco/meshes/monaco_harbour.dae</uri>
+            <scale>1.0 1.0 1.0</scale>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <visual name="buildings">
+        <geometry>
+          <mesh>
+            <uri>model://monaco/meshes/monaco_buildings.dae</uri>
+            <scale>1.0 1.0 1.0</scale>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <visual name="banners">
+        <geometry>
+          <mesh>
+            <uri>model://monaco/meshes/monaco_banners.dae</uri>
+            <scale>1.0 1.0 1.0</scale>
+          </mesh>
+        </geometry>
+      </visual>
+
       <collision name="collision">
         <geometry>
           <mesh>
-            <uri>model://monaco/meshes/monaco_track.dae</uri>
+            <uri>model://monaco/meshes/monaco_collision.dae</uri>
             <scale>0.2 0.2 0.2</scale>
           </mesh>
         </geometry>
