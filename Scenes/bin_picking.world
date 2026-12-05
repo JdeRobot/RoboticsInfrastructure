@@ -516,6 +516,7 @@
     </model>
 
     <model name='bin_picking_container'>
+
       <!-- Centro del contenedor sobre la mesa -->
       <pose>-0.5 0 0.76 0 0 0</pose>
 
@@ -528,7 +529,7 @@
           <pose>0 0 0.01 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.50 0.40 0.02</size>
+              <size>0.70 0.60 0.02</size>
             </box>
           </geometry>
         </collision>
@@ -537,7 +538,7 @@
           <pose>0 0 0.01 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.50 0.40 0.02</size>
+              <size>0.70 0.60 0.02</size>
             </box>
           </geometry>
           <material>
@@ -549,19 +550,19 @@
 
         <!-- PARED IZQUIERDA -->
         <collision name='left_wall_collision'>
-          <pose>-0.2425 0 0.07 0 0 0</pose>
+          <pose>-0.3425 0 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.015 0.40 0.4</size>
+              <size>0.015 0.60 0.12</size>
             </box>
           </geometry>
         </collision>
 
         <visual name='left_wall_visual'>
-          <pose>-0.2425 0 0.07 0 0 0</pose>
+          <pose>-0.3425 0 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.015 0.40 0.4</size>
+              <size>0.015 0.60 0.12</size>
             </box>
           </geometry>
           <material>
@@ -572,19 +573,19 @@
 
         <!-- PARED DERECHA -->
         <collision name='right_wall_collision'>
-          <pose>0.2425 0 0.07 0 0 0</pose>
+          <pose>0.3425 0 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.015 0.40 0.4</size>
+              <size>0.015 0.60 0.12</size>
             </box>
           </geometry>
         </collision>
 
         <visual name='right_wall_visual'>
-          <pose>0.2425 0 0.07 0 0 0</pose>
+          <pose>0.3425 0 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.015 0.40 0.4</size>
+              <size>0.015 0.60 0.12</size>
             </box>
           </geometry>
           <material>
@@ -595,19 +596,19 @@
 
         <!-- PARED DELANTERA -->
         <collision name='front_wall_collision'>
-          <pose>0 0.1925 0.07 0 0 0</pose>
+          <pose>0 0.2925 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.50 0.015 0.4</size>
+              <size>0.70 0.015 0.12</size>
             </box>
           </geometry>
         </collision>
 
         <visual name='front_wall_visual'>
-          <pose>0 0.1925 0.07 0 0 0</pose>
+          <pose>0 0.2925 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.50 0.015 0.4</size>
+              <size>0.70 0.015 0.12</size>
             </box>
           </geometry>
           <material>
@@ -618,19 +619,19 @@
 
         <!-- PARED TRASERA -->
         <collision name='back_wall_collision'>
-          <pose>0 -0.1925 0.07 0 0 0</pose>
+          <pose>0 -0.2925 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.50 0.015 0.4</size>
+              <size>0.70 0.015 0.12</size>
             </box>
           </geometry>
         </collision>
 
         <visual name='back_wall_visual'>
-          <pose>0 -0.1925 0.07 0 0 0</pose>
+          <pose>0 -0.2925 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.50 0.015 0.4</size>
+              <size>0.70 0.015 0.12</size>
             </box>
           </geometry>
           <material>
@@ -641,6 +642,7 @@
 
       </link>
     </model>
+
 
 
     <model name="robotbase">

@@ -31,11 +31,13 @@ class rectangularPieceSpawner(Node):
         self.PIECE_Y = 0.070
         self.PIECE_Z = 0.110
 
-        # Separacion aproximada entre piezas
-        self.MIN_GAP = 0.005
+        # ==========================================
+        # ORIENTACIONES ALEATORIAS
+        # ==========================================
 
-        # Variacion maxima de orientacion
-        self.MAX_YAW_ANGLE = math.radians(10.0)
+        self.MAX_ROLL_ANGLE = math.radians(20.0)
+        self.MAX_PITCH_ANGLE = math.radians(20.0)
+        self.MAX_YAW_ANGLE = math.pi
 
         # ==========================================
         # DIMENSIONES DEL CONTENEDOR
@@ -44,31 +46,15 @@ class rectangularPieceSpawner(Node):
         self.BOX_CENTER_X = -0.5
         self.BOX_CENTER_Y = 0.0
 
-        self.BOX_INNER_X = 0.47
-        self.BOX_INNER_Y = 0.37
+        self.BOX_INNER_X = 0.67
+        self.BOX_INNER_Y = 0.57
 
         # Altura de la superficie interior
         self.FLOOR_Z = 0.78
 
-        # ==========================================
-        # POSICIONES DE LA DISTRIBUCION
-        # ==========================================
-
-        # Cuatro posiciones en X
-        self.X_OFFSETS = [
-            -0.174,
-            -0.058,
-             0.058,
-             0.174
-        ]
-
-        # Cuatro posiciones en Y
-        self.Y_OFFSETS = [
-            -0.1365,
-            -0.0455,
-             0.0455,
-             0.1365
-        ]
+        # Alturas aleatorias de aparición
+        self.MIN_SPAWN_HEIGHT = 0.14
+        self.MAX_SPAWN_HEIGHT = 0.45
 
         # ==========================================
         # ARCHIVO SDF
@@ -137,60 +123,99 @@ class rectangularPieceSpawner(Node):
     # GENERAR POSICIONES DE LAS PIEZAS
     # ==============================================
 
+    
     def generate_positions(self):
 
         positions = []
 
-        # Crear las 16 posiciones de la matriz 4x4
-        slots = []
+        # Margen para evitar que las piezas aparezcan
+        # atravesando las paredes del contenedor.
+        # Se utiliza la semidiagonal espacial como margen.
+        margin = math.sqrt(
+            (self.PIECE_X / 2.0) ** 2 +
+            (self.PIECE_Y / 2.0) ** 2 +
+            (self.PIECE_Z / 2.0) ** 2
+        )
 
-        for x_offset in self.X_OFFSETS:
+        # Límites de spawn en X e Y
+        min_x = (
+            self.BOX_CENTER_X -
+            self.BOX_INNER_X / 2.0 +
+            margin
+        )
 
-            for y_offset in self.Y_OFFSETS:
+        max_x = (
+            self.BOX_CENTER_X +
+            self.BOX_INNER_X / 2.0 -
+            margin
+        )
 
-                x = self.BOX_CENTER_X + x_offset
-                y = self.BOX_CENTER_Y + y_offset
+        min_y = (
+            self.BOX_CENTER_Y -
+            self.BOX_INNER_Y / 2.0 +
+            margin
+        )
 
-                slots.append({
-                    "x": x,
-                    "y": y
-                })
+        max_y = (
+            self.BOX_CENTER_Y +
+            self.BOX_INNER_Y / 2.0 -
+            margin
+        )
 
-        # Mezclar las posiciones
-        random.shuffle(slots)
+        for i in range(self.NUM_PIECES):
 
-        # Seleccionar solamente NUM_PIECES posiciones
-        selected_slots = slots[:self.NUM_PIECES]
+            # Posición aleatoria dentro de la caja
+            x = random.uniform(min_x, max_x)
+            y = random.uniform(min_y, max_y)
 
-        for slot in selected_slots:
+            # Altura aleatoria
+            z = self.FLOOR_Z + random.uniform(
+                self.MIN_SPAWN_HEIGHT,
+                self.MAX_SPAWN_HEIGHT
+            )
 
-            # Orientacion aleatoria de +/- 10 grados
+            # Orientación aleatoria en los tres ejes
+            roll = random.uniform(
+                -self.MAX_ROLL_ANGLE,
+                self.MAX_ROLL_ANGLE
+            )
+
+            pitch = random.uniform(
+                -self.MAX_PITCH_ANGLE,
+                self.MAX_PITCH_ANGLE
+            )
+
             yaw = random.uniform(
                 -self.MAX_YAW_ANGLE,
                 self.MAX_YAW_ANGLE
             )
 
             positions.append({
-                "x": slot["x"],
-                "y": slot["y"],
+                "x": x,
+                "y": y,
+                "z": z,
+                "roll": roll,
+                "pitch": pitch,
                 "yaw": yaw
             })
 
         return positions
 
+
     # ==============================================
     # SPAWNEAR UNA PIEZA
     # ==============================================
 
-    def spawn_piece(self, name, position, z):
+    
+    def spawn_piece(self, name, position):
 
         x = position["x"]
         y = position["y"]
-        yaw = position["yaw"]
+        z = position["z"]
 
-        # Mantener las piezas verticales
-        roll = 0.0
-        pitch = 0.0
+        roll = position["roll"]
+        pitch = position["pitch"]
+        yaw = position["yaw"]
 
         cmd = [
             "ros2",
@@ -255,42 +280,40 @@ class rectangularPieceSpawner(Node):
             f"at x={x:.3f}, "
             f"y={y:.3f}, "
             f"z={z:.3f}, "
-            f"yaw={math.degrees(yaw):.2f} degrees"
+            f"roll={math.degrees(roll):.1f}, "
+            f"pitch={math.degrees(pitch):.1f}, "
+            f"yaw={math.degrees(yaw):.1f}"
         )
 
         return True
+
 
     # ==============================================
     # SPAWNEAR TODAS LAS PIEZAS
     # ==============================================
 
+    
     def spawn_all_pieces(self):
 
         self.get_logger().info(
             f"Starting spawn of {self.NUM_PIECES} pieces."
         )
 
-        # Generar todas las posiciones antes del spawn
+        # Generar posiciones y orientaciones aleatorias
         positions = self.generate_positions()
 
-        # Centro de la pieza:
-        # mitad de su altura por encima del fondo
-        z = self.FLOOR_Z + self.PIECE_Z / 2.0
-
         self.get_logger().info(
-            f"Piece spawn height: {z:.3f} m"
+            "Spawning pieces with random positions "
+            "and orientations."
         )
 
-        # Crear las piezas consecutivamente,
-        # sin pausas deliberadas entre ellas
         for i, position in enumerate(positions):
 
             name = f"piece_{i}"
 
             self.spawn_piece(
                 name,
-                position,
-                z
+                position
             )
 
         # Publicar los nombres de las piezas creadas
@@ -300,6 +323,7 @@ class rectangularPieceSpawner(Node):
             f"Spawn completed: {self.counter}/"
             f"{self.NUM_PIECES} pieces."
         )
+
 
 
 # ==============================================
