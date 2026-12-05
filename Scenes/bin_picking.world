@@ -190,7 +190,7 @@
           <pose>0 0 0.0015 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.226 0.186 0.003</size>
+              <size>0.426 0.306 0.003</size>
             </box>
           </geometry>
         </collision>
@@ -199,7 +199,7 @@
           <pose>0 0 0.0015 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.226 0.186 0.003</size>
+              <size>0.426 0.306 0.003</size>
             </box>
           </geometry>
           <material>
@@ -208,26 +208,21 @@
           </material>
         </visual>
 
-        <!-- ================================== -->
-        <!-- PAREDES DIVISORIAS EN X -->
-        <!-- ================================== -->
+        <!-- ================================= -->
+        <!-- PAREDES EN X -->
+        <!-- ================================= -->
 
-        <!-- PARED X 1 -->
+        <!-- X1 -->
         <collision name='wall_x_1_collision'>
-          <pose>-0.112 0 0.0315 0 0 0</pose>
+          <pose>-0.212 0 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.002 0.186 0.057</size>
-            </box>
+            <box><size>0.002 0.306 0.112</size></box>
           </geometry>
         </collision>
-
         <visual name='wall_x_1_visual'>
-          <pose>-0.112 0 0.0315 0 0 0</pose>
+          <pose>-0.212 0 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.002 0.186 0.057</size>
-            </box>
+            <box><size>0.002 0.306 0.112</size></box>
           </geometry>
           <material>
             <ambient>0.2 0.2 0.2 1</ambient>
@@ -235,22 +230,17 @@
           </material>
         </visual>
 
-        <!-- PARED X 2 -->
+        <!-- X2 -->
         <collision name='wall_x_2_collision'>
-          <pose>-0.056 0 0.0315 0 0 0</pose>
+          <pose>-0.106 0 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.002 0.186 0.057</size>
-            </box>
+            <box><size>0.002 0.306 0.112</size></box>
           </geometry>
         </collision>
-
         <visual name='wall_x_2_visual'>
-          <pose>-0.056 0 0.0315 0 0 0</pose>
+          <pose>-0.106 0 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.002 0.186 0.057</size>
-            </box>
+            <box><size>0.002 0.306 0.112</size></box>
           </geometry>
           <material>
             <ambient>0.2 0.2 0.2 1</ambient>
@@ -258,22 +248,17 @@
           </material>
         </visual>
 
-        <!-- PARED X 3 -->
+        <!-- X3 -->
         <collision name='wall_x_3_collision'>
-          <pose>0 0 0.0315 0 0 0</pose>
+          <pose>0 0 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.002 0.186 0.057</size>
-            </box>
+            <box><size>0.002 0.306 0.112</size></box>
           </geometry>
         </collision>
-
         <visual name='wall_x_3_visual'>
-          <pose>0 0 0.0315 0 0 0</pose>
+          <pose>0 0 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.002 0.186 0.057</size>
-            </box>
+            <box><size>0.002 0.306 0.112</size></box>
           </geometry>
           <material>
             <ambient>0.2 0.2 0.2 1</ambient>
@@ -281,22 +266,17 @@
           </material>
         </visual>
 
-        <!-- PARED X 4 -->
+        <!-- X4 -->
         <collision name='wall_x_4_collision'>
-          <pose>0.056 0 0.0315 0 0 0</pose>
+          <pose>0.106 0 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.002 0.186 0.057</size>
-            </box>
+            <box><size>0.002 0.306 0.112</size></box>
           </geometry>
         </collision>
-
         <visual name='wall_x_4_visual'>
-          <pose>0.056 0 0.0315 0 0 0</pose>
+          <pose>0.106 0 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.002 0.186 0.057</size>
-            </box>
+            <box><size>0.002 0.306 0.112</size></box>
           </geometry>
           <material>
             <ambient>0.2 0.2 0.2 1</ambient>
@@ -304,22 +284,17 @@
           </material>
         </visual>
 
-        <!-- PARED X 5 -->
+        <!-- X5 -->
         <collision name='wall_x_5_collision'>
-          <pose>0.112 0 0.0315 0 0 0</pose>
+          <pose>0.212 0 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.002 0.186 0.057</size>
-            </box>
+            <box><size>0.002 0.306 0.112</size></box>
           </geometry>
         </collision>
-
         <visual name='wall_x_5_visual'>
-          <pose>0.112 0 0.0315 0 0 0</pose>
+          <pose>0.212 0 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.002 0.186 0.057</size>
-            </box>
+            <box><size>0.002 0.306 0.112</size></box>
           </geometry>
           <material>
             <ambient>0.2 0.2 0.2 1</ambient>
@@ -327,26 +302,21 @@
           </material>
         </visual>
 
-        <!-- ================================== -->
-        <!-- PAREDES DIVISORIAS EN Y -->
-        <!-- ================================== -->
+        <!-- ================================= -->
+        <!-- PAREDES EN Y -->
+        <!-- ================================= -->
 
-        <!-- PARED Y 1 -->
+        <!-- Y1 -->
         <collision name='wall_y_1_collision'>
-          <pose>0 -0.092 0.0315 0 0 0</pose>
+          <pose>0 -0.152 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.226 0.002 0.057</size>
-            </box>
+            <box><size>0.426 0.002 0.112</size></box>
           </geometry>
         </collision>
-
         <visual name='wall_y_1_visual'>
-          <pose>0 -0.092 0.0315 0 0 0</pose>
+          <pose>0 -0.152 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.226 0.002 0.057</size>
-            </box>
+            <box><size>0.426 0.002 0.112</size></box>
           </geometry>
           <material>
             <ambient>0.2 0.2 0.2 1</ambient>
@@ -354,22 +324,17 @@
           </material>
         </visual>
 
-        <!-- PARED Y 2 -->
+        <!-- Y2 -->
         <collision name='wall_y_2_collision'>
-          <pose>0 -0.046 0.0315 0 0 0</pose>
+          <pose>0 -0.076 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.226 0.002 0.057</size>
-            </box>
+            <box><size>0.426 0.002 0.112</size></box>
           </geometry>
         </collision>
-
         <visual name='wall_y_2_visual'>
-          <pose>0 -0.046 0.0315 0 0 0</pose>
+          <pose>0 -0.076 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.226 0.002 0.057</size>
-            </box>
+            <box><size>0.426 0.002 0.112</size></box>
           </geometry>
           <material>
             <ambient>0.2 0.2 0.2 1</ambient>
@@ -377,22 +342,17 @@
           </material>
         </visual>
 
-        <!-- PARED Y 3 -->
+        <!-- Y3 -->
         <collision name='wall_y_3_collision'>
-          <pose>0 0 0.0315 0 0 0</pose>
+          <pose>0 0 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.226 0.002 0.057</size>
-            </box>
+            <box><size>0.426 0.002 0.112</size></box>
           </geometry>
         </collision>
-
         <visual name='wall_y_3_visual'>
-          <pose>0 0 0.0315 0 0 0</pose>
+          <pose>0 0 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.226 0.002 0.057</size>
-            </box>
+            <box><size>0.426 0.002 0.112</size></box>
           </geometry>
           <material>
             <ambient>0.2 0.2 0.2 1</ambient>
@@ -400,22 +360,17 @@
           </material>
         </visual>
 
-        <!-- PARED Y 4 -->
+        <!-- Y4 -->
         <collision name='wall_y_4_collision'>
-          <pose>0 0.046 0.0315 0 0 0</pose>
+          <pose>0 0.076 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.226 0.002 0.057</size>
-            </box>
+            <box><size>0.426 0.002 0.112</size></box>
           </geometry>
         </collision>
-
         <visual name='wall_y_4_visual'>
-          <pose>0 0.046 0.0315 0 0 0</pose>
+          <pose>0 0.076 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.226 0.002 0.057</size>
-            </box>
+            <box><size>0.426 0.002 0.112</size></box>
           </geometry>
           <material>
             <ambient>0.2 0.2 0.2 1</ambient>
@@ -423,22 +378,17 @@
           </material>
         </visual>
 
-        <!-- PARED Y 5 -->
+        <!-- Y5 -->
         <collision name='wall_y_5_collision'>
-          <pose>0 0.092 0.0315 0 0 0</pose>
+          <pose>0 0.152 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.226 0.002 0.057</size>
-            </box>
+            <box><size>0.426 0.002 0.112</size></box>
           </geometry>
         </collision>
-
         <visual name='wall_y_5_visual'>
-          <pose>0 0.092 0.0315 0 0 0</pose>
+          <pose>0 0.152 0.059 0 0 0</pose>
           <geometry>
-            <box>
-              <size>0.226 0.002 0.057</size>
-            </box>
+            <box><size>0.426 0.002 0.112</size></box>
           </geometry>
           <material>
             <ambient>0.2 0.2 0.2 1</ambient>
@@ -448,6 +398,7 @@
 
       </link>
     </model>
+
 
 
     <model name='ground_logo_corner'>

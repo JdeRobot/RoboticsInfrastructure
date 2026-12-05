@@ -21,23 +21,21 @@ class rectangularPieceSpawner(Node):
         # CONFIGURACION GENERAL
         # ==========================================
 
-        # Numero total de piezas
-        self.NUM_PIECES = 200
-
-        # Numero de piezas por grupo de spawn
-        # Cada grupo se genera a una altura diferente
-        self.PIECES_PER_GROUP = 50
+        self.NUM_PIECES = 15
 
         # ==========================================
         # DIMENSIONES DE LAS PIEZAS (metros)
         # ==========================================
 
-        self.PIECE_X = 0.050
-        self.PIECE_Y = 0.040
-        self.PIECE_Z = 0.075
+        self.PIECE_X = 0.100
+        self.PIECE_Y = 0.070
+        self.PIECE_Z = 0.110
 
-        # Separacion minima entre piezas al generarlas
-        self.MIN_GAP = 0.001
+        # Separacion aproximada entre piezas
+        self.MIN_GAP = 0.005
+
+        # Variacion maxima de orientacion
+        self.MAX_YAW_ANGLE = math.radians(10.0)
 
         # ==========================================
         # DIMENSIONES DEL CONTENEDOR
@@ -46,58 +44,31 @@ class rectangularPieceSpawner(Node):
         self.BOX_CENTER_X = -0.5
         self.BOX_CENTER_Y = 0.0
 
-        # Dimensiones interiores de la caja
         self.BOX_INNER_X = 0.47
         self.BOX_INNER_Y = 0.37
 
-        # Altura del fondo interior
+        # Altura de la superficie interior
         self.FLOOR_Z = 0.78
 
-        # Altura de las paredes
-        self.BOX_HEIGHT = 0.20
-
-        # Parte superior de las paredes
-        self.BOX_TOP_Z = (
-            self.FLOOR_Z + self.BOX_HEIGHT
-        )
-
         # ==========================================
-        # ZONAS DE SPAWN
+        # POSICIONES DE LA DISTRIBUCION
         # ==========================================
 
-        # Las piezas aparecen por encima de las paredes
-        self.SPAWN_BASE_Z = self.BOX_TOP_Z + 0.12
+        # Cuatro posiciones en X
+        self.X_OFFSETS = [
+            -0.174,
+            -0.058,
+             0.058,
+             0.174
+        ]
 
-        # Separacion vertical entre grupos
-        # Debe ser mayor que la altura de la pieza
-        self.SPAWN_GROUP_SEPARATION = 0.070
-
-        # Pequeña variacion vertical aleatoria
-        self.SPAWN_Z_JITTER = 0.010
-
-        # ==========================================
-        # LIMITES DE GENERACION
-        # ==========================================
-
-        # Centro permitido dentro de la caja
-        self.MIN_X = (
-            self.BOX_CENTER_X - self.BOX_INNER_X / 2.0
-        )
-
-        self.MAX_X = (
-            self.BOX_CENTER_X + self.BOX_INNER_X / 2.0
-        )
-
-        self.MIN_Y = (
-            self.BOX_CENTER_Y - self.BOX_INNER_Y / 2.0
-        )
-
-        self.MAX_Y = (
-            self.BOX_CENTER_Y + self.BOX_INNER_Y / 2.0
-        )
-
-        # Intentos maximos para encontrar posiciones
-        self.MAX_ATTEMPTS = 10000
+        # Cuatro posiciones en Y
+        self.Y_OFFSETS = [
+            -0.1365,
+            -0.0455,
+             0.0455,
+             0.1365
+        ]
 
         # ==========================================
         # ARCHIVO SDF
@@ -116,7 +87,7 @@ class rectangularPieceSpawner(Node):
         self.pieces = {}
 
         # ==========================================
-        # PUBLICADORES
+        # PUBLICADOR
         # ==========================================
 
         self.graspable_pub = self.create_publisher(
@@ -151,8 +122,9 @@ class rectangularPieceSpawner(Node):
 
         msg = String()
 
+        # Publicar solamente las piezas creadas correctamente
         msg.data = ",".join(
-            [f"piece_{i}" for i in range(self.counter)]
+            self.pieces.keys()
         )
 
         self.graspable_pub.publish(msg)
@@ -162,106 +134,47 @@ class rectangularPieceSpawner(Node):
         )
 
     # ==============================================
-    # COMPROBAR SI DOS RECTANGULOS SE SOLAPAN
+    # GENERAR POSICIONES DE LAS PIEZAS
     # ==============================================
 
-    def overlaps(self, candidate, existing):
-
-        # Se comprueba el bounding box alineado con los ejes.
-        # Es una comprobacion conservadora para evitar
-        # solapamientos entre piezas antes del spawn.
-
-        return (
-            abs(candidate["x"] - existing["x"])
-            < candidate["half_x"] + existing["half_x"]
-            and
-            abs(candidate["y"] - existing["y"])
-            < candidate["half_y"] + existing["half_y"]
-        )
-
-    # ==============================================
-    # GENERAR POSICIONES ALEATORIAS PARA UN GRUPO
-    # ==============================================
-
-    def generate_positions(self, number_of_pieces):
+    def generate_positions(self):
 
         positions = []
 
-        attempts = 0
+        # Crear las 16 posiciones de la matriz 4x4
+        slots = []
 
-        while (
-            len(positions) < number_of_pieces
-            and attempts < self.MAX_ATTEMPTS
-        ):
+        for x_offset in self.X_OFFSETS:
 
-            attempts += 1
+            for y_offset in self.Y_OFFSETS:
 
-            # Orientacion aleatoria alrededor de Z
+                x = self.BOX_CENTER_X + x_offset
+                y = self.BOX_CENTER_Y + y_offset
+
+                slots.append({
+                    "x": x,
+                    "y": y
+                })
+
+        # Mezclar las posiciones
+        random.shuffle(slots)
+
+        # Seleccionar solamente NUM_PIECES posiciones
+        selected_slots = slots[:self.NUM_PIECES]
+
+        for slot in selected_slots:
+
+            # Orientacion aleatoria de +/- 10 grados
             yaw = random.uniform(
-                -math.pi,
-                math.pi
+                -self.MAX_YAW_ANGLE,
+                self.MAX_YAW_ANGLE
             )
 
-            # Semidimensiones de la pieza
-            half_x = self.PIECE_X / 2.0
-            half_y = self.PIECE_Y / 2.0
-
-            # Bounding box de la pieza rotada
-            cos_yaw = abs(math.cos(yaw))
-            sin_yaw = abs(math.sin(yaw))
-
-            rotated_half_x = (
-                cos_yaw * half_x
-                + sin_yaw * half_y
-                + self.MIN_GAP / 2.0
-            )
-
-            rotated_half_y = (
-                sin_yaw * half_x
-                + cos_yaw * half_y
-                + self.MIN_GAP / 2.0
-            )
-
-            # Posicion aleatoria dentro de la caja
-            x = random.uniform(
-                self.MIN_X + rotated_half_x,
-                self.MAX_X - rotated_half_x
-            )
-
-            y = random.uniform(
-                self.MIN_Y + rotated_half_y,
-                self.MAX_Y - rotated_half_y
-            )
-
-            candidate = {
-                "x": x,
-                "y": y,
-                "yaw": yaw,
-                "half_x": rotated_half_x,
-                "half_y": rotated_half_y
-            }
-
-            valid = True
-
-            # Comprobar solapamientos con las piezas
-            # que pertenecen al mismo grupo
-
-            for existing in positions:
-
-                if self.overlaps(candidate, existing):
-
-                    valid = False
-                    break
-
-            if valid:
-                positions.append(candidate)
-
-        if len(positions) < number_of_pieces:
-
-            self.get_logger().error(
-                f"Could only generate {len(positions)} "
-                f"of {number_of_pieces} positions."
-            )
+            positions.append({
+                "x": slot["x"],
+                "y": slot["y"],
+                "yaw": yaw
+            })
 
         return positions
 
@@ -275,7 +188,7 @@ class rectangularPieceSpawner(Node):
         y = position["y"]
         yaw = position["yaw"]
 
-        # Mantenemos la pieza vertical
+        # Mantener las piezas verticales
         roll = 0.0
         pitch = 0.0
 
@@ -342,7 +255,7 @@ class rectangularPieceSpawner(Node):
             f"at x={x:.3f}, "
             f"y={y:.3f}, "
             f"z={z:.3f}, "
-            f"yaw={yaw:.3f}"
+            f"yaw={math.degrees(yaw):.2f} degrees"
         )
 
         return True
@@ -354,57 +267,38 @@ class rectangularPieceSpawner(Node):
     def spawn_all_pieces(self):
 
         self.get_logger().info(
-            f"Starting simultaneous spawn of {self.NUM_PIECES} pieces."
+            f"Starting spawn of {self.NUM_PIECES} pieces."
         )
 
-        positions = []
+        # Generar todas las posiciones antes del spawn
+        positions = self.generate_positions()
 
-        # Generar todas las posiciones antes de crear las piezas
-        for i in range(self.NUM_PIECES):
+        # Centro de la pieza:
+        # mitad de su altura por encima del fondo
+        z = self.FLOOR_Z + self.PIECE_Z / 2.0
 
-            x = random.uniform(
-                self.MIN_X + self.PIECE_X,
-                self.MAX_X - self.PIECE_X
-            )
+        self.get_logger().info(
+            f"Piece spawn height: {z:.3f} m"
+        )
 
-            y = random.uniform(
-                self.MIN_Y + self.PIECE_Y,
-                self.MAX_Y - self.PIECE_Y
-            )
-
-            yaw = random.uniform(-math.pi, math.pi)
-
-            # Distribuir las piezas por diferentes alturas
-            z = random.uniform(
-                self.FLOOR_Z + self.PIECE_Z / 2.0,
-                self.BOX_TOP_Z + 0.10
-            )
-
-            positions.append({
-                "x": x,
-                "y": y,
-                "z": z,
-                "yaw": yaw
-            })
-
-        # Crear todas las piezas sin pausas entre ellas
+        # Crear las piezas consecutivamente,
+        # sin pausas deliberadas entre ellas
         for i, position in enumerate(positions):
 
             name = f"piece_{i}"
 
-            success = self.spawn_piece(
+            self.spawn_piece(
                 name,
                 position,
-                position["z"]
+                z
             )
 
-            if not success:
-                continue
-
+        # Publicar los nombres de las piezas creadas
         self.publish_graspable_objects()
 
         self.get_logger().info(
-            f"Spawned {self.counter} rectangular pieces."
+            f"Spawn completed: {self.counter}/"
+            f"{self.NUM_PIECES} pieces."
         )
 
 
