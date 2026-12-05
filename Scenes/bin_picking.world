@@ -524,12 +524,15 @@
 
       <link name='link'>
 
+        <!-- ================================== -->
         <!-- FONDO -->
+        <!-- ================================== -->
+
         <collision name='bottom_collision'>
           <pose>0 0 0.01 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.70 0.60 0.02</size>
+              <size>0.60 0.50 0.02</size>
             </box>
           </geometry>
         </collision>
@@ -538,7 +541,7 @@
           <pose>0 0 0.01 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.70 0.60 0.02</size>
+              <size>0.60 0.50 0.02</size>
             </box>
           </geometry>
           <material>
@@ -548,21 +551,24 @@
           </material>
         </visual>
 
+        <!-- ================================== -->
         <!-- PARED IZQUIERDA -->
+        <!-- ================================== -->
+
         <collision name='left_wall_collision'>
-          <pose>-0.3425 0 0.07 0 0 0</pose>
+          <pose>-0.2925 0 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.015 0.60 0.12</size>
+              <size>0.015 0.50 0.12</size>
             </box>
           </geometry>
         </collision>
 
         <visual name='left_wall_visual'>
-          <pose>-0.3425 0 0.07 0 0 0</pose>
+          <pose>-0.2925 0 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.015 0.60 0.12</size>
+              <size>0.015 0.50 0.12</size>
             </box>
           </geometry>
           <material>
@@ -571,21 +577,24 @@
           </material>
         </visual>
 
+        <!-- ================================== -->
         <!-- PARED DERECHA -->
+        <!-- ================================== -->
+
         <collision name='right_wall_collision'>
-          <pose>0.3425 0 0.07 0 0 0</pose>
+          <pose>0.2925 0 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.015 0.60 0.12</size>
+              <size>0.015 0.50 0.12</size>
             </box>
           </geometry>
         </collision>
 
         <visual name='right_wall_visual'>
-          <pose>0.3425 0 0.07 0 0 0</pose>
+          <pose>0.2925 0 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.015 0.60 0.12</size>
+              <size>0.015 0.50 0.12</size>
             </box>
           </geometry>
           <material>
@@ -594,21 +603,24 @@
           </material>
         </visual>
 
+        <!-- ================================== -->
         <!-- PARED DELANTERA -->
+        <!-- ================================== -->
+
         <collision name='front_wall_collision'>
-          <pose>0 0.2925 0.07 0 0 0</pose>
+          <pose>0 0.2425 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.70 0.015 0.12</size>
+              <size>0.60 0.015 0.12</size>
             </box>
           </geometry>
         </collision>
 
         <visual name='front_wall_visual'>
-          <pose>0 0.2925 0.07 0 0 0</pose>
+          <pose>0 0.2425 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.70 0.015 0.12</size>
+              <size>0.60 0.015 0.12</size>
             </box>
           </geometry>
           <material>
@@ -617,21 +629,24 @@
           </material>
         </visual>
 
+        <!-- ================================== -->
         <!-- PARED TRASERA -->
+        <!-- ================================== -->
+
         <collision name='back_wall_collision'>
-          <pose>0 -0.2925 0.07 0 0 0</pose>
+          <pose>0 -0.2425 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.70 0.015 0.12</size>
+              <size>0.60 0.015 0.12</size>
             </box>
           </geometry>
         </collision>
 
         <visual name='back_wall_visual'>
-          <pose>0 -0.2925 0.07 0 0 0</pose>
+          <pose>0 -0.2425 0.07 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.70 0.015 0.12</size>
+              <size>0.60 0.015 0.12</size>
             </box>
           </geometry>
           <material>
@@ -642,6 +657,7 @@
 
       </link>
     </model>
+
 
 
 

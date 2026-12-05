@@ -46,8 +46,8 @@ class rectangularPieceSpawner(Node):
         self.BOX_CENTER_X = -0.5
         self.BOX_CENTER_Y = 0.0
 
-        self.BOX_INNER_X = 0.67
-        self.BOX_INNER_Y = 0.57
+        self.BOX_INNER_X = 0.57
+        self.BOX_INNER_Y = 0.47
 
         # Altura de la superficie interior
         self.FLOOR_Z = 0.78
