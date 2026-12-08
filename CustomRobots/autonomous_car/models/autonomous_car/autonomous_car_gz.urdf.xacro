@@ -196,11 +196,12 @@
     </gazebo>
   </xacro:macro>
 
-  <xacro:macro name="odom" params="namespace freq">
+  <xacro:macro name="odom" params="namespace freq nav2:=false">
     <gazebo>
       <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
         <odom_frame>odom</odom_frame>
-        <robot_base_frame>chassis_link</robot_base_frame>
+        <xacro:if value="${nav2}"><robot_base_frame>base_link</robot_base_frame></xacro:if>
+        <xacro:unless value="${nav2}"><robot_base_frame>chassis_link</robot_base_frame></xacro:unless>
         <odom_publish_frequency>${freq}</odom_publish_frequency>
         <odom_topic>/${namespace}/odom</odom_topic>
         <dimensions>3</dimensions>
