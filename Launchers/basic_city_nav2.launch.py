@@ -68,8 +68,8 @@ def generate_launch_description():
         output="screen",
     )
 
-    # The car's odometry is measured from the world origin, so map and odom
-    # coincide whatever the spawn pose.
+    # map and odom are the same frame here: the car's odometry counts from the
+    # world origin.
     map_to_odom = Node(
         package="tf2_ros",
         executable="static_transform_publisher",
