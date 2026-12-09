@@ -240,6 +240,7 @@ COPY public.worlds (id, name, scene_id) FROM stdin;
 115	Pick And Place OnRobot RG2 World	107
 116	Small Laser Mapping Warehouse Mir100	33
 120	Pick And Place SCHUNK SGB 40 World	111
+121	City Large Nav2	112
 \.
 
 --
@@ -353,6 +354,7 @@ COPY public.worlds_robots (id, world_id, robot_id, poses) FROM stdin;
 102	115	61	{{0.0,0.0,0.9,0.0,0.0,0.0}}
 103	116	62	{{0.0,0.0,0.1,0.0,0.0,0.0}}
 110	120	65	{{0.0,0.0,0.9,0.0,0.0,0.0}}
+111	121	66	{{0,0,0.1,0,0,-1.5529944}}
 \.
 
 --
@@ -430,6 +432,7 @@ COPY public.scenes (id, name, launch_file_path, tools_config, ros_version, type,
 106	F1 Pursuit Montmelo Hard	/opt/jderobot/Launchers/f1_pursuit_montmelo_hard.launch.py	{"gzsim":"/opt/jderobot/Launchers/visualization/montmelo_circuit.config"}	ROS2	gz	montmelo_line.urdf
 107	Pick And Place OnRobot RG2	/opt/jderobot/Launchers/pick_place_rg2.launch.py	{"rviz":"/opt/jderobot/Launchers/rviz/pick_place_rg2_harmonic.launch.py"}	ROS2	gz	pick_place.urdf
 111	Pick And Place SCHUNK SGB 40	/opt/jderobot/Launchers/pick_place_sgb40.launch.py	{"rviz":"/opt/jderobot/Launchers/rviz/pick_place_sgb40_harmonic.launch.py"}	ROS2	gz	pick_place.urdf
+112	City Large Nav2	/opt/jderobot/Launchers/basic_city_nav2.launch.py	{"gzsim":"/opt/jderobot/Launchers/visualization/basic_city.config","rviz":"/opt/jderobot/Launchers/rviz/basic_city.launch.py"}	ROS2	gz	basic_city.urdf
 \.
 
 --
@@ -499,6 +502,7 @@ COPY public.robots (id, name, launch_file_path, entity, extra_config, model_path
 61	Ur5 OnRobot RG2	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_rg2	end_effector:=onrobot_rg2	robot_arms/models/ur5/ur5_rg2.urdf.xacro
 62	Mir100 Laser Mapping	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=low namespace:=do150	mir100/models/mir100/mir100.urdf.xacro
 65	Ur5 SCHUNK SGB 40	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_sgb40	end_effector:=schunk_sgb40	robot_arms/models/ur5/ur5_sgb40.urdf.xacro
+66	Autonomous holonomic car Nav2	/home/ws/src/CustomRobots/autonomous_car/launch/autonomous_car.launch.py	autonomous_car	mode:=holonomic namespace:=autonomous_car nav2:=true	autonomous_car/models/autonomous_car/autonomous_car.urdf.xacro
 \.
 
 --
