@@ -7,6 +7,7 @@
   <xacro:arg name="laser" default="false"/>
   <xacro:arg name="steering" default="ackermann"/>
   <xacro:arg name="namespace" default="autonomous_car"/>
+  <xacro:arg name="nav2" default="false"/>
 
   <xacro:property name="steering" value="$(arg steering)"/>
   <xacro:property name="namespace" value="$(arg namespace)"/>
@@ -14,7 +15,7 @@
   <xacro:include filename="$(find custom_robots)/models/autonomous_car/autonomous_car_gz.urdf.xacro"/>
   <xacro:include filename="$(find custom_robots)/models/autonomous_car/autonomous_car_common.urdf.xacro"/>
 
-  <xacro:autonomous_car steering="${steering}" namespace="${namespace}"/>
+  <xacro:autonomous_car steering="${steering}" namespace="${namespace}" nav2="$(arg nav2)"/>
 
   <xacro:if value="$(arg camera)">
     <xacro:camera xyz="0 0.2 1.45" rpy="0 0 0" parent="base_link" name="camera" namespace="${namespace}"/>

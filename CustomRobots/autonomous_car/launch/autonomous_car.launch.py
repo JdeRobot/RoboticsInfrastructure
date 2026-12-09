@@ -49,6 +49,7 @@ def launch_setup(context):
             "laser": "true" if sensor == "laser" else "false",
             "steering": mode,
             "namespace": namespace,
+            "nav2": LaunchConfiguration("nav2").perform(context),
         },
     ).toxml()
 
@@ -156,6 +157,7 @@ def generate_launch_description():
         DeclareLaunchArgument("mode", default_value="ackermann"),
         DeclareLaunchArgument("namespace", default_value="autonomous_car"),
         DeclareLaunchArgument("entity", default_value="autonomous_car"),
+        DeclareLaunchArgument("nav2", default_value="false"),
     ]
 
     return LaunchDescription(
