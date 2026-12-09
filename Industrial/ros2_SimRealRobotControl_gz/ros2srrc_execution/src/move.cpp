@@ -80,8 +80,8 @@ std::string param_ROB_GROUP = "none";
 
 
 // Declaration of GLOBAL VARIABLES --> MoveIt!2 Interface:
-moveit::planning_interface::MoveGroupInterface move_group_interface_ROB = moveit::planning_interface::MoveGroupInterface(nullptr,"");
-moveit::planning_interface::MoveGroupInterface move_group_interface_EE = moveit::planning_interface::MoveGroupInterface(nullptr,"");
+std::shared_ptr<moveit::planning_interface::MoveGroupInterface> move_group_interface_ROB;
+std::shared_ptr<moveit::planning_interface::MoveGroupInterface> move_group_interface_EE;
 
 // Declaration of GLOBAL VARIABLES --> JointModelGroup:
 const moveit::core::JointModelGroup* joint_model_group_ROB;
@@ -140,7 +140,7 @@ private:
 moveit::planning_interface::MoveGroupInterface::Plan plan_ROB() {
 
     moveit::planning_interface::MoveGroupInterface::Plan my_plan;
-    bool success = (move_group_interface_ROB.plan(my_plan) == moveit::core::MoveItErrorCode::SUCCESS);
+    bool success = (move_group_interface_ROB->plan(my_plan) == moveit::core::MoveItErrorCode::SUCCESS);
 
     // Execute the plan
     if (success)
@@ -159,7 +159,7 @@ moveit::planning_interface::MoveGroupInterface::Plan plan_ROB() {
 moveit::planning_interface::MoveGroupInterface::Plan plan_EE() {
 
     moveit::planning_interface::MoveGroupInterface::Plan my_plan;
-    bool success = (move_group_interface_EE.plan(my_plan) == moveit::core::MoveItErrorCode::SUCCESS);
+    bool success = (move_group_interface_EE->plan(my_plan) == moveit::core::MoveItErrorCode::SUCCESS);
 
     // Execute the plan
     if (success)
@@ -241,10 +241,10 @@ private:
         // We call the -> void moveit::planning_interface::MoveGroupInterface::stop(void) method,
         // which stops any trajectory execution, if one is active.
         if (param_ROB != "none"){
-            move_group_interface_ROB.stop();
+            move_group_interface_ROB->stop();
         }
         if (param_EE != "none" && param_ENV != "bringup"){
-            move_group_interface_EE.stop();
+            move_group_interface_EE->stop();
         }
 
         (void)goal_handle;
@@ -269,18 +269,18 @@ private:
 
             // 1. Define JP VECTOR:
             std::vector<double> JP;
-            moveit::core::RobotStatePtr current_state = move_group_interface_ROB.getCurrentState(10);
+            moveit::core::RobotStatePtr current_state = move_group_interface_ROB->getCurrentState(10);
             current_state->copyJointGroupPositions(joint_model_group_ROB, JP);
 
             // 2. CALL MoveJAction for CALCULATIONS:
             MoveJSTRUCT MoveJRES = MoveJAction(goal->movej, JP, robotSPECS);
             JP = MoveJRES.JP;
-            move_group_interface_ROB.setJointValueTarget(JP);
+            move_group_interface_ROB->setJointValueTarget(JP);
 
             // 3. Assign SPEED and PLANNING METHOD (PTP, LIN, CIRC):
-            move_group_interface_ROB.setMaxVelocityScalingFactor(goal->speed* 0.5);
-            move_group_interface_ROB.setMaxAccelerationScalingFactor(goal->speed* 0.5);
-            move_group_interface_ROB.setPlannerId("PTP");
+            move_group_interface_ROB->setMaxVelocityScalingFactor(goal->speed* 0.5);
+            move_group_interface_ROB->setMaxAccelerationScalingFactor(goal->speed* 0.5);
+            move_group_interface_ROB->setPlannerId("PTP");
 
             // 4. PLAN:
             if (MoveJRES.RES == "LIMITS: OK"){
@@ -293,7 +293,7 @@ private:
 
             std::vector<geometry_msgs::msg::Pose> waypoints;
 
-            auto start_pose = move_group_interface_ROB.getCurrentPose().pose;
+            auto start_pose = move_group_interface_ROB->getCurrentPose().pose;
 
             geometry_msgs::msg::Pose target_pose = start_pose;
             target_pose.position.x += goal->movel.x;
@@ -306,7 +306,7 @@ private:
 
             const double eef_step = 0.005;
 
-            double fraction = move_group_interface_ROB.computeCartesianPath(
+            double fraction = move_group_interface_ROB->computeCartesianPath(
                 waypoints,
                 eef_step,
                 trajectory
@@ -324,18 +324,18 @@ private:
 
             // 1. Define JP VECTOR:
             std::vector<double> JP;
-            moveit::core::RobotStatePtr current_state = move_group_interface_ROB.getCurrentState(10);
+            moveit::core::RobotStatePtr current_state = move_group_interface_ROB->getCurrentState(10);
             current_state->copyJointGroupPositions(joint_model_group_ROB, JP);
 
             // 2. CALL MoveRAction for CALCULATIONS:
             MoveRSTRUCT MoveRRES = MoveRAction(goal->mover, JP, robotSPECS);
             JP = MoveRRES.JP;
-            move_group_interface_ROB.setJointValueTarget(JP);
+            move_group_interface_ROB->setJointValueTarget(JP);
 
             // 3. Assign SPEED and PLANNING METHOD (PTP, LIN, CIRC):
-            move_group_interface_ROB.setMaxVelocityScalingFactor(goal->speed* 0.5);
-            move_group_interface_ROB.setMaxAccelerationScalingFactor(goal->speed* 0.5);
-            move_group_interface_ROB.setPlannerId("PTP");
+            move_group_interface_ROB->setMaxVelocityScalingFactor(goal->speed* 0.5);
+            move_group_interface_ROB->setMaxAccelerationScalingFactor(goal->speed* 0.5);
+            move_group_interface_ROB->setPlannerId("PTP");
 
             // 4. PLAN:
             if (MoveRRES.RES == "LIMITS: OK"){
@@ -346,37 +346,37 @@ private:
 
         } else if (action == "MoveROT" && param_ROB != "none"){
 
-            auto current_pose = move_group_interface_ROB.getCurrentPose().pose;
+            auto current_pose = move_group_interface_ROB->getCurrentPose().pose;
 
-            auto TARGET_POSE = MoveROTAction(goal->moverot, move_group_interface_ROB.getCurrentPose());
+            auto TARGET_POSE = MoveROTAction(goal->moverot, move_group_interface_ROB->getCurrentPose());
 
             geometry_msgs::msg::Pose target_pose = TARGET_POSE;
 
             target_pose.position = current_pose.position;
 
-            move_group_interface_ROB.setPoseTarget(target_pose);
+            move_group_interface_ROB->setPoseTarget(target_pose);
 
-            move_group_interface_ROB.setGoalOrientationTolerance(0.001);
-            move_group_interface_ROB.setGoalPositionTolerance(0.001);
+            move_group_interface_ROB->setGoalOrientationTolerance(0.001);
+            move_group_interface_ROB->setGoalPositionTolerance(0.001);
 
-            move_group_interface_ROB.setMaxVelocityScalingFactor(goal->speed);
-            move_group_interface_ROB.setMaxAccelerationScalingFactor(goal->speed);
-            move_group_interface_ROB.setPlannerId("PTP");
+            move_group_interface_ROB->setMaxVelocityScalingFactor(goal->speed);
+            move_group_interface_ROB->setMaxAccelerationScalingFactor(goal->speed);
+            move_group_interface_ROB->setPlannerId("PTP");
 
             MyPlan = plan_ROB();
         } else if (action == "MoveRP" && param_ROB != "none"){
 
             // 1. Define POSE VECTOR:
-            auto POSE = move_group_interface_ROB.getCurrentPose();
+            auto POSE = move_group_interface_ROB->getCurrentPose();
 
             // 2. CALL MoveRPAction for CALCULATIONS:
             auto TARGET_POSE = MoveRPAction(goal->moverp, POSE);
-            move_group_interface_ROB.setPoseTarget(TARGET_POSE);
+            move_group_interface_ROB->setPoseTarget(TARGET_POSE);
 
             // 3. Assign SPEED and PLANNING METHOD (PTP, LIN, CIRC):
-            move_group_interface_ROB.setMaxVelocityScalingFactor(goal->speed* 0.5);
-            move_group_interface_ROB.setMaxAccelerationScalingFactor(goal->speed* 0.5);
-            move_group_interface_ROB.setPlannerId("PTP");
+            move_group_interface_ROB->setMaxVelocityScalingFactor(goal->speed* 0.5);
+            move_group_interface_ROB->setMaxAccelerationScalingFactor(goal->speed* 0.5);
+            move_group_interface_ROB->setPlannerId("PTP");
 
             // 4. PLAN:
             MyPlan = plan_ROB();
@@ -385,18 +385,18 @@ private:
 
             // 1. Define JP VECTOR:
             std::vector<double> JP;
-            moveit::core::RobotStatePtr current_state = move_group_interface_EE.getCurrentState(10);
+            moveit::core::RobotStatePtr current_state = move_group_interface_EE->getCurrentState(10);
             current_state->copyJointGroupPositions(joint_model_group_EE, JP);
 
             // 2. CALL MoveGAction for CALCULATIONS:
             MoveGSTRUCT MoveGRES = MoveGAction(goal->moveg, JP, eeSPECS);
             JP = MoveGRES.JP;
-            move_group_interface_EE.setJointValueTarget(JP);
+            move_group_interface_EE->setJointValueTarget(JP);
 
             // 3. Assign SPEED and PLANNING METHOD (PTP, LIN, CIRC):
-            move_group_interface_EE.setMaxVelocityScalingFactor(goal->speed* 0.5);
-            move_group_interface_EE.setMaxAccelerationScalingFactor(goal->speed* 0.5);
-            move_group_interface_EE.setPlannerId("PTP");
+            move_group_interface_EE->setMaxVelocityScalingFactor(goal->speed* 0.5);
+            move_group_interface_EE->setMaxAccelerationScalingFactor(goal->speed* 0.5);
+            move_group_interface_EE->setPlannerId("PTP");
 
             // 4. PLAN:
             if (MoveGRES.RES == "LIMITS: OK"){
@@ -411,11 +411,11 @@ private:
         if (RES == "PLANNING: OK"){
 
             robot_trajectory::RobotTrajectory rt(
-                move_group_interface_ROB.getRobotModel(),
+                move_group_interface_ROB->getRobotModel(),
                 param_ROB_GROUP
             );
 
-            moveit::core::RobotStatePtr current_state = move_group_interface_ROB.getCurrentState();
+            moveit::core::RobotStatePtr current_state = move_group_interface_ROB->getCurrentState();
 
             rt.setRobotTrajectoryMsg(
                 *current_state,
@@ -431,7 +431,7 @@ private:
 
             rt.getRobotTrajectoryMsg(MyPlan.trajectory);
 
-            bool ExecSUCCESS = (move_group_interface_ROB.execute(MyPlan) == moveit::core::MoveItErrorCode::SUCCESS);
+            bool ExecSUCCESS = (move_group_interface_ROB->execute(MyPlan) == moveit::core::MoveItErrorCode::SUCCESS);
 
             if (goal_handle->is_canceling()) {
                 RCLCPP_INFO(this->get_logger(), "Goal canceled.");
@@ -451,7 +451,7 @@ private:
             }
 
         } else if (RES == "PLANNING: OK (EE)"){
-            move_group_interface_EE.execute(MyPlan);
+            move_group_interface_EE->execute(MyPlan);
 
             if (goal_handle->is_canceling()) {
                 RCLCPP_INFO(this->get_logger(), "Goal canceled.");
@@ -569,17 +569,17 @@ int main(int argc, char ** argv)
 
     // ROBOT
     if (param_ROB != "none"){
-        move_group_interface_ROB = MoveGroupInterface(node2, param_ROB_GROUP);
+        move_group_interface_ROB = std::make_shared<MoveGroupInterface>(node2, param_ROB_GROUP);
 
-        move_group_interface_ROB.setMaxVelocityScalingFactor(0.5);
-        move_group_interface_ROB.setMaxAccelerationScalingFactor(0.5);
+        move_group_interface_ROB->setMaxVelocityScalingFactor(0.5);
+        move_group_interface_ROB->setMaxAccelerationScalingFactor(0.5);
 
-        if (!move_group_interface_ROB.getCurrentState()) {
+        if (!move_group_interface_ROB->getCurrentState()) {
             RCLCPP_ERROR(logger, "Failed to get current state!");
         }
 
         joint_model_group_ROB =
-            move_group_interface_ROB.getCurrentState()
+            move_group_interface_ROB->getRobotModel()
                 ->getJointModelGroup(param_ROB_GROUP);
 
         RCLCPP_INFO(logger,
@@ -589,13 +589,13 @@ int main(int argc, char ** argv)
 
     // END EFFECTOR
     if (param_EE != "none"){
-        move_group_interface_EE = MoveGroupInterface(node2, param_EE);
+        move_group_interface_EE = std::make_shared<MoveGroupInterface>(node2, param_EE);
 
-        move_group_interface_EE.setMaxVelocityScalingFactor(1.0);
-        move_group_interface_EE.setMaxAccelerationScalingFactor(1.0);
+        move_group_interface_EE->setMaxVelocityScalingFactor(1.0);
+        move_group_interface_EE->setMaxAccelerationScalingFactor(1.0);
 
         joint_model_group_EE =
-            move_group_interface_EE.getCurrentState()
+            move_group_interface_EE->getRobotModel()
                 ->getJointModelGroup(param_EE);
 
         RCLCPP_INFO(logger,

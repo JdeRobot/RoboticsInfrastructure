@@ -38,6 +38,8 @@
 #include <functional>
 #include <memory>
 #include <string>
+#include <thread>
+#include <cmath>
 using namespace std::chrono_literals;
 
 // Include MoveIt!2:
@@ -46,9 +48,10 @@ using namespace std::chrono_literals;
 
 // Include the Robpose ROS2 Message:
 #include "ros2srrc_data/msg/robpose.hpp"
+#include "std_msgs/msg/float64_multi_array.hpp"
 
 // Declaration of GLOBAL VARIABLE --> MoveIt!2 Interface:
-moveit::planning_interface::MoveGroupInterface move_group_interface_ROB = moveit::planning_interface::MoveGroupInterface(nullptr,"");
+std::shared_ptr<moveit::planning_interface::MoveGroupInterface> move_group_interface_ROB;
 
 // Declaration of GLOBAL VARIABLE --> ROBOT PARAMETER:
 std::string param_ROB = "none";
@@ -56,6 +59,7 @@ std::string param_ROB_GROUP = "none";
 
 // Declaration of GLOBAL VARIABLE --> ROBOT POSE:
 ros2srrc_data::msg::Robpose POSE; 
+std_msgs::msg::Float64MultiArray JOINTS;
 
 // =============================================================================== //
 //  PARAM -> ROBOT:
@@ -67,6 +71,8 @@ public:
   : Node("ros2srrc_RobPosePUB"), count_(0)
   {
     publisher_ = this->create_publisher<ros2srrc_data::msg::Robpose>("Robpose", 10);
+    // Joint angles in degrees in the same order MoveJ takes them
+    joints_publisher_ = this->create_publisher<std_msgs::msg::Float64MultiArray>("Robjoints", 10);
     timer_ = this->create_wall_timer(50ms, std::bind(&RobPose_PUB::timer_callback, this));
   }
 
@@ -74,11 +80,11 @@ private:
 
   void timer_callback()
   {
-    if (!move_group_interface_ROB.getRobotModel()) {
+    if (!move_group_interface_ROB || !move_group_interface_ROB->getRobotModel()) {
       return;
     }
 
-    auto CP_INFO = move_group_interface_ROB.getCurrentPose();
+    auto CP_INFO = move_group_interface_ROB->getCurrentPose();
 
     POSE.x = CP_INFO.pose.position.x;
     POSE.y = CP_INFO.pose.position.y;
@@ -90,10 +96,17 @@ private:
 
     publisher_->publish(POSE);
 
+    JOINTS.data = move_group_interface_ROB->getCurrentJointValues();
+    for (auto& value : JOINTS.data) {
+      value = value * 180.0 / M_PI;
+    }
+    joints_publisher_->publish(JOINTS);
+
   }
 
   rclcpp::TimerBase::SharedPtr timer_;
   rclcpp::Publisher<ros2srrc_data::msg::Robpose>::SharedPtr publisher_;
+  rclcpp::Publisher<std_msgs::msg::Float64MultiArray>::SharedPtr joints_publisher_;
   size_t count_;
 
 };
@@ -127,7 +140,15 @@ int main(int argc, char **argv)
 
   // === MOVEIT ===
   using moveit::planning_interface::MoveGroupInterface;
-  move_group_interface_ROB = MoveGroupInterface(node, param_ROB_GROUP);
+  // MoveIt gets its own node and thread, the timer blocks while it waits for joint states
+  auto moveit_node = std::make_shared<rclcpp::Node>(
+      "moveit_helper_node_robpose",
+      rclcpp::NodeOptions().automatically_declare_parameters_from_overrides(true));
+  rclcpp::executors::SingleThreadedExecutor executor;
+  executor.add_node(moveit_node);
+  std::thread([&executor]() { executor.spin(); }).detach();
+
+  move_group_interface_ROB = std::make_shared<MoveGroupInterface>(moveit_node, param_ROB_GROUP);
 
   RCLCPP_INFO(
       node->get_logger(),

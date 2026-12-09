@@ -4,8 +4,8 @@ import time
 from threading import Lock
 from typing import TypedDict
 
-from gz.msgs10.pose_v_pb2 import Pose_V
-from gz.transport13 import Node, SubscribeOptions
+from gz.msgs.pose_v_pb2 import Pose_V
+from gz.transport import Node, SubscribeOptions
 
 
 class WorldPosition(TypedDict):
