@@ -143,6 +143,7 @@ def launch_setup(context):
         output="screen",
         parameters=[
             robot_description,
+            combined_planning,
             robot_description_semantic,
             kinematics_yaml,
             moveit_controllers,
@@ -164,6 +165,7 @@ def launch_setup(context):
         output="screen",
         parameters=[
             robot_description,
+            combined_planning,
             robot_description_semantic,
             kinematics_yaml,
             moveit_controllers,

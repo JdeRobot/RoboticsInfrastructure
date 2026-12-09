@@ -579,7 +579,7 @@ int main(int argc, char ** argv)
         }
 
         joint_model_group_ROB =
-            move_group_interface_ROB->getCurrentState()
+            move_group_interface_ROB->getRobotModel()
                 ->getJointModelGroup(param_ROB_GROUP);
 
         RCLCPP_INFO(logger,
@@ -595,7 +595,7 @@ int main(int argc, char ** argv)
         move_group_interface_EE->setMaxAccelerationScalingFactor(1.0);
 
         joint_model_group_EE =
-            move_group_interface_EE->getCurrentState()
+            move_group_interface_EE->getRobotModel()
                 ->getJointModelGroup(param_EE);
 
         RCLCPP_INFO(logger,

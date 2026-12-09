@@ -143,6 +143,7 @@ def launch_setup(context):
         output="screen",
         parameters=[
             robot_description,
+            combined_planning,
             robot_description_semantic,
             kinematics_yaml,
             moveit_controllers,
@@ -164,6 +165,7 @@ def launch_setup(context):
         output="screen",
         parameters=[
             robot_description,
+            combined_planning,
             robot_description_semantic,
             kinematics_yaml,
             moveit_controllers,
@@ -211,7 +213,24 @@ def launch_setup(context):
     static_tf = Node(
         package="tf2_ros",
         executable="static_transform_publisher",
-        arguments=[x, y, z, R, P, Y, "world", "base_link"],
+        arguments=[
+            "--x",
+            x,
+            "--y",
+            y,
+            "--z",
+            z,
+            "--roll",
+            R,
+            "--pitch",
+            P,
+            "--yaw",
+            Y,
+            "--frame-id",
+            "world",
+            "--child-frame-id",
+            "base_link",
+        ],
     )
 
     spawn_robot = Node(
