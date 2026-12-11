@@ -269,6 +269,7 @@ COPY public.robots (id, name, launch_file_path, entity, extra_config, model_path
 37	Mir100 Low Noise	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=low namespace:=mir100	mir100/models/mir100/mir100.urdf.xacro
 38	Mir100 Medium Noise	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=med namespace:=mir100	mir100/models/mir100/mir100.urdf.xacro
 39	Mir100 High Noise	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=high namespace:=mir100	mir100/models/mir100/mir100.urdf.xacro
+70	TurtleBot 4 Laser Mapping	/home/ws/src/CustomRobots/turtlebot4/launch/turtlebot4.launch.py	turtlebot4	noise:=low namespace:=do150	turtlebot4/models/turtlebot4/turtlebot4.urdf.xacro
 \.
 
 
@@ -320,6 +321,7 @@ COPY public.scenes (id, name, launch_file_path, ros_version, type, model_path) F
 79	Visual Lander Circuit	/opt/jderobot/Launchers/visual_lander_circuit.launch.py	ROS2	gz	visual_lander.urdf
 80	Follow Turtlebot	/opt/jderobot/Launchers/follow_turtlebot.launch.py	ROS2	gz	follow_turtlebot.urdf
 92	TurtleBot3 Burger Physical	/opt/jderobot/Launchers/physical.launch.py	ROS2	physical	turtlebot3_burger.urdf
+115	UDC Lab Grid World	/opt/jderobot/Launchers/udc_lab.launch.py	ROS2	gz	udc_lab.urdf
 \.
 
 
@@ -537,6 +539,11 @@ COPY public.scenes_supported_tools (id, scene_id, tool_id, config) FROM stdin;
 206	80	state_monitor	None
 207	80	simulator	/opt/jderobot/Launchers/visualization/follow_turtlebot.config
 208	80	rviz	None
+215	115	console	None
+216	115	web_gui	None
+217	115	state_monitor	None
+218	115	simulator	/opt/jderobot/Launchers/visualization/udc_lab.config
+219	115	rviz	None
 \.
 
 
@@ -621,6 +628,7 @@ COPY public.worlds (id, name, scene_id) FROM stdin;
 83	Visual Lander Circuit	79
 84	Follow Turtlebot	80
 100	Laser Mapping TurtleBot3 Burger Physical	92
+125	UDC Lab Grid World TurtleBot4	115
 \.
 
 
@@ -693,6 +701,7 @@ COPY public.worlds_robots (id, world_id, robot_id, poses) FROM stdin;
 61	84	11	{{0.0,0.0,0.3,0.0,0.0,0.0}}
 62	84	35	{{7.0,-4.0,0.1,0.0,0.0,2.76}}
 78	100	58	{{0.0,0.0,0.0,0.0,0.0,0.0}}
+115	125	70	{{-0.2,1.8,0.0,0.0,0.0,-1.5708}}
 \.
 
 

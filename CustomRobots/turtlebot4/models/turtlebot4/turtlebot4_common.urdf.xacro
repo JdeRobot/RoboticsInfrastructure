@@ -1,0 +1,222 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:include filename="$(find custom_robots)/models/turtlebot4/turtlebot4_gz.urdf.xacro"/>
+
+  <xacro:property name="create3_meshes" value="file://$(find custom_robots)/models/turtlebot4/meshes/create3"/>
+  <xacro:property name="tb4_meshes" value="file://$(find custom_robots)/models/turtlebot4/meshes/turtlebot4"/>
+
+  <xacro:macro name="tb4_part" params="mesh xyz:='0 0 0' rpy:='0 0 0'">
+    <visual>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <geometry>
+        <mesh filename="${tb4_meshes}/${mesh}.dae"/>
+      </geometry>
+    </visual>
+  </xacro:macro>
+
+  <!-- Geometry and inertia from irobot_create_description and turtlebot4_description, TurtleBot 4 Standard -->
+  <xacro:macro name="turtlebot4" params="namespace">
+    <link name="base_footprint"/>
+
+    <!-- The Create 3 base_link is on the ground -->
+    <joint name="base_footprint_joint" type="fixed">
+      <parent link="base_footprint"/>
+      <child link="base_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <link name="base_link">
+      <visual>
+        <origin xyz="0 0 0.0392" rpy="0 0 ${pi/2}"/>
+        <geometry>
+          <mesh filename="${create3_meshes}/body_visual.dae"/>
+        </geometry>
+      </visual>
+      <visual>
+        <origin xyz="0 0 0.0392" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${create3_meshes}/bumper_visual.dae"/>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <origin xyz="0 0 0.0492" rpy="0 0 0"/>
+        <geometry>
+          <cylinder length="0.06" radius="0.164"/>
+        </geometry>
+      </collision>
+      <collision name="bumper_collision">
+        <origin xyz="0 0 0.0392" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${create3_meshes}/bumper_collision.dae"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0.0228 0 0.0742" rpy="0 0 0"/>
+        <mass value="2.4"/>
+        <inertia ixx="0.0168" ixy="0" ixz="0" iyy="0.0168" iyz="0" izz="0.0323"/>
+      </inertial>
+    </link>
+
+    <xacro:tb4_wheel side="left" y="0.1165"/>
+    <xacro:tb4_wheel side="right" y="-0.1165"/>
+
+    <joint name="front_caster_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="front_caster_link"/>
+      <origin xyz="0.125 0 0.01" rpy="0 0 0"/>
+    </joint>
+
+    <link name="front_caster_link">
+      <collision>
+        <geometry>
+          <sphere radius="0.01"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="0.01"/>
+        <inertia ixx="4e-7" ixy="0" ixz="0" iyy="4e-7" iyz="0" izz="4e-7"/>
+      </inertial>
+    </link>
+
+    <!-- The ball caster slides freely so it does not brake the turns -->
+    <gazebo reference="front_caster_link">
+      <mu1>0.0</mu1>
+      <mu2>0.0</mu2>
+    </gazebo>
+
+    <joint name="imu_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="imu_link"/>
+      <origin xyz="0.050613 0.043673 0.0844" rpy="0 0 0"/>
+    </joint>
+
+    <link name="imu_link"/>
+
+    <!-- Shell with the tower, weights and camera bracket of the Standard model -->
+    <joint name="shell_link_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="shell_link"/>
+      <origin xyz="0 0 0.0942" rpy="0 0 0"/>
+    </joint>
+
+    <link name="shell_link">
+      <xacro:tb4_part mesh="shell" rpy="${pi/2} 0 ${pi/2}"/>
+      <xacro:tb4_part mesh="weight_block" xyz="0.060053 0.087588 0.003685"/>
+      <xacro:tb4_part mesh="weight_block" xyz="0.060053 0.087588 0.012685"/>
+      <xacro:tb4_part mesh="weight_block" xyz="0.060053 -0.087588 0.003685" rpy="${pi} 0 0"/>
+      <xacro:tb4_part mesh="weight_block" xyz="0.060053 -0.087588 0.012685" rpy="${pi} 0 0"/>
+      <xacro:tb4_part mesh="tower_standoff" xyz="0.03063 0.11431 0.14757" rpy="0 ${pi/2} 0"/>
+      <xacro:tb4_part mesh="tower_standoff" xyz="0.03063 -0.11431 0.14757" rpy="0 ${pi/2} 0"/>
+      <xacro:tb4_part mesh="tower_standoff" xyz="-0.07607 0.09066 0.14757" rpy="0 ${pi/2} 0"/>
+      <xacro:tb4_part mesh="tower_standoff" xyz="-0.07607 -0.09066 0.14757" rpy="0 ${pi/2} 0"/>
+      <xacro:tb4_part mesh="tower_sensor_plate" xyz="0 0 0.25257"/>
+      <xacro:tb4_part mesh="camera_bracket" xyz="-0.118 0 0.05257"/>
+      <collision name="shell_collision">
+        <origin xyz="0 0 0.02" rpy="0 0 0"/>
+        <geometry>
+          <cylinder length="0.04" radius="0.12"/>
+        </geometry>
+      </collision>
+      <collision name="tower_plate_collision">
+        <origin xyz="0 0 0.25357" rpy="0 0 0"/>
+        <geometry>
+          <cylinder length="0.003" radius="0.137"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 0.12" rpy="0 0 0"/>
+        <mass value="2.04"/>
+        <inertia ixx="0.0226" ixy="0" ixz="0" iyy="0.0226" iyz="0" izz="0.0147"/>
+      </inertial>
+    </link>
+
+    <!-- RPLIDAR as mounted on the robot, turned 90 degrees -->
+    <joint name="rplidar_joint" type="fixed">
+      <parent link="shell_link"/>
+      <child link="rplidar_link"/>
+      <origin xyz="-0.04 0 0.098715" rpy="0 0 ${pi/2}"/>
+    </joint>
+
+    <link name="rplidar_link">
+      <xacro:tb4_part mesh="rplidar"/>
+      <collision>
+        <origin xyz="0 0.013 -0.019" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.071 0.1 0.06"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="0.17"/>
+        <inertia ixx="1.93e-4" ixy="0" ixz="0" iyy="1.23e-4" iyz="0" izz="2.13e-4"/>
+      </inertial>
+    </link>
+
+    <!-- Scan frame facing forward so the ranges start at the front of the robot, like the other robots -->
+    <joint name="laser_joint" type="fixed">
+      <parent link="rplidar_link"/>
+      <child link="laser_link"/>
+      <origin xyz="0 0 0" rpy="0 0 ${-pi/2}"/>
+    </joint>
+
+    <link name="laser_link"/>
+
+    <joint name="oakd_joint" type="fixed">
+      <parent link="shell_link"/>
+      <child link="oakd_link"/>
+      <origin xyz="-0.0596 0 0.14933" rpy="0 0 0"/>
+    </joint>
+
+    <link name="oakd_link">
+      <xacro:tb4_part mesh="oakd_pro"/>
+      <collision>
+        <origin xyz="-0.011 0 -0.005" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.0225 0.097 0.03"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="0.091"/>
+        <inertia ixx="7.8e-5" ixy="0" ixz="0" iyy="1.1e-5" iyz="0" izz="7.5e-5"/>
+      </inertial>
+    </link>
+
+    <xacro:turtlebot4_lidar namespace="${namespace}"/>
+    <xacro:turtlebot4_imu namespace="${namespace}"/>
+    <xacro:turtlebot4_drive namespace="${namespace}"/>
+  </xacro:macro>
+
+  <xacro:macro name="tb4_wheel" params="side y">
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${side}_wheel"/>
+      <origin xyz="0 ${y} 0.03575" rpy="${-pi/2} 0 0"/>
+      <axis xyz="0 0 1"/>
+      <limit effort="20" velocity="100"/>
+    </joint>
+
+    <link name="${side}_wheel">
+      <visual>
+        <geometry>
+          <cylinder length="0.015" radius="0.03575"/>
+        </geometry>
+        <material name="tb4_wheel">
+          <color rgba="0.1 0.1 0.1 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <cylinder length="0.015" radius="0.03575"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <mass value="0.2"/>
+        <inertia ixx="6.77e-5" ixy="0" ixz="0" iyy="6.77e-5" iyz="0" izz="1.28e-4"/>
+      </inertial>
+    </link>
+
+    <gazebo reference="${side}_wheel">
+      <mu1>1.0</mu1>
+      <mu2>1.0</mu2>
+    </gazebo>
+  </xacro:macro>
+</robot>
