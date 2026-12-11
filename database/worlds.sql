@@ -242,6 +242,7 @@ COPY public.worlds (id, name, scene_id) FROM stdin;
 117	F1 Race Easy	108
 118	F1 Race Medium	109
 119	F1 Race Hard	110
+120	Pick And Place SCHUNK SGB 40 World	111
 \.
 
 --
@@ -360,6 +361,7 @@ COPY public.worlds_robots (id, world_id, robot_id, poses) FROM stdin;
 107	118	64	{{0.790,0.680,0.004,0,0,-1.57}}
 108	119	63	{{-0.710,0.680,0.004,0,0,-1.57}}
 109	119	64	{{0.790,0.680,0.004,0,0,-1.57}}
+110	120	65	{{0.0,0.0,0.9,0.0,0.0,0.0}}
 \.
 
 --
@@ -439,6 +441,7 @@ COPY public.scenes (id, name, launch_file_path, tools_config, ros_version, type,
 108	F1 Race Easy	/opt/jderobot/Launchers/f1_race_easy.launch.py	None	ROS2	gz	simple_circuit_obstacles.urdf
 109	F1 Race Medium	/opt/jderobot/Launchers/f1_race_medium.launch.py	None	ROS2	gz	simple_circuit_obstacles.urdf
 110	F1 Race Hard	/opt/jderobot/Launchers/f1_race_hard.launch.py	None	ROS2	gz	simple_circuit_obstacles.urdf
+111	Pick And Place SCHUNK SGB 40	/opt/jderobot/Launchers/pick_place_sgb40.launch.py	{"rviz":"/opt/jderobot/Launchers/rviz/pick_place_sgb40_harmonic.launch.py"}	ROS2	gz	pick_place.urdf
 \.
 
 --
@@ -509,6 +512,7 @@ COPY public.robots (id, name, launch_file_path, entity, extra_config, model_path
 62	Mir100 Laser Mapping	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=low namespace:=do150	mir100/models/mir100/mir100.urdf.xacro
 63	F1 Race Laser	/home/ws/src/CustomRobots/f1/launch/f1.launch.py	f1	mode:=holo sensor:=laser namespace:=f1 visibility_flags:=0x1 laser_mask:=0xfffffffd collide_bitmask:=0x1	f1/models/f1/f1.urdf.xacro
 64	F1 Race Rival	/home/ws/src/CustomRobots/f1/launch/f1.launch.py	f1_rival	mode:=holo sensor:=none namespace:=f1_rival color:=blue visibility_flags:=0x2 collide_bitmask:=0x2	f1/models/f1/f1.urdf.xacro
+65	Ur5 SCHUNK SGB 40	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_sgb40	end_effector:=schunk_sgb40	robot_arms/models/ur5/ur5_sgb40.urdf.xacro
 \.
 
 --

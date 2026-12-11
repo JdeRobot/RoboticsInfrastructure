@@ -48,6 +48,7 @@ install(
 
     dobot_gripper
     onrobot_rg2
+    schunk_sgb40
 
   DESTINATION
     share/${PROJECT_NAME}

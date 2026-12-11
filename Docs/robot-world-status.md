@@ -87,9 +87,9 @@ Launch files live in `/opt/jderobot/Launchers`. "Robots" lists the robots the da
 | F1 Pursuit Montmelo Easy |   ok   | <img src="media/scenes/f1_pursuit_montmelo.jpg" width="160"> |  | f1_pursuit_montmelo_easy.launch.py | 2x F1                     |       |
 | F1 Pursuit Montmelo Medium |   ok   | <img src="media/scenes/f1_pursuit_montmelo.jpg" width="160"> |  | f1_pursuit_montmelo_medium.launch.py | 2x F1                     |       |
 | F1 Pursuit Montmelo Hard |   ok   | <img src="media/scenes/f1_pursuit_montmelo.jpg" width="160"> |  | f1_pursuit_montmelo_hard.launch.py | 2x F1                     |       |
-| F1 Race Easy |   ok   | <img src="media/scenes/obstacle_avoidance.jpg" width="160"> |  | f1_race_easy.launch.py | 2x F1 (laser)             |       |
-| F1 Race Medium |   ok   | <img src="media/scenes/obstacle_avoidance.jpg" width="160"> |  | f1_race_medium.launch.py | 2x F1 (laser)             |       |
-| F1 Race Hard |   ok   | <img src="media/scenes/obstacle_avoidance.jpg" width="160"> |  | f1_race_hard.launch.py | 2x F1 (laser)             |       |
+| F1 Race Easy |   ok   | <img src="media/scenes/obstacle_avoidance.jpg" width="160"> |  | f1_race_easy.launch.py | F1 (laser) + F1 rival     |       |
+| F1 Race Medium |   ok   | <img src="media/scenes/obstacle_avoidance.jpg" width="160"> |  | f1_race_medium.launch.py | F1 (laser) + F1 rival     |       |
+| F1 Race Hard |   ok   | <img src="media/scenes/obstacle_avoidance.jpg" width="160"> |  | f1_race_hard.launch.py | F1 (laser) + F1 rival     |       |
 | City Large          |   ok   | <img src="media/scenes/city_large.jpg" width="160"> | [YouTube](https://www.youtube.com/watch?v=mOqtXiUAny0) | basic_city.launch.py          | Autonomous car            |       |
 | Car Junction        |   ok   | <img src="media/scenes/car_junction.jpg" width="160"> | [YouTube](https://www.youtube.com/watch?v=VBmhHapRpw4) | car_junction.launch.py        | Autonomous car            |       |
 | Autopark_line       |   ok   | <img src="media/scenes/autopark_line.jpg" width="160"> | [YouTube](https://www.youtube.com/watch?v=vQbbNEC_Dc8) | autopark_line.launch.py       | Autonomous car            |       |
