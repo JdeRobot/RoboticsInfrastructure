@@ -152,9 +152,11 @@ def generate_launch_description():
         DeclareLaunchArgument("entity", default_value="f1"),
         DeclareLaunchArgument("color", default_value=""),
         # Bits that hide two cars from each other's laser and let them overlap
-        DeclareLaunchArgument("visibility_flags", default_value="4294967295"),
-        DeclareLaunchArgument("laser_mask", default_value="4294967295"),
-        DeclareLaunchArgument("collide_bitmask", default_value="65535"),
+        DeclareLaunchArgument(
+            "visibility_flags", default_value=str(int("ffffffff", 16))
+        ),
+        DeclareLaunchArgument("laser_mask", default_value=str(int("ffffffff", 16))),
+        DeclareLaunchArgument("collide_bitmask", default_value=str(int("ffff", 16))),
     ]
 
     return LaunchDescription(

@@ -3,7 +3,7 @@
   xmlns:xacro="http://ros.org/wiki/xacro">
   <xacro:include filename="$(find custom_robots)/models/f1/f1_gz.urdf.xacro" />
 
-  <xacro:macro name="holonomic" params="namespace color:='' visibility_flags:=4294967295 collide_bitmask:=65535">
+  <xacro:macro name="holonomic" params="namespace color:='' visibility_flags:=0xffffffff collide_bitmask:=0xffff">
 
     <link name="base">
       <origin rpy="0 0 0" xyz="0 0 0" />

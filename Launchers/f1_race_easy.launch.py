@@ -13,6 +13,8 @@ def generate_launch_description():
 
     # Rival speed, one launcher per level, same world as obstacle avoidance
     level = "easy"
+    # Seconds the rival takes for one lap, what the student has to beat
+    par = "142.51"
 
     world_file_name = "obstacle_avoidance_h.world"
     worlds_dir = "/opt/jderobot/Scenes"
@@ -45,24 +47,31 @@ def generate_launch_description():
     )
 
     # Latched, because the rival is started well after the world is
-    level_cmd = ExecuteProcess(
-        cmd=[
-            "ros2",
-            "topic",
-            "pub",
-            "--qos-durability",
-            "transient_local",
-            "/f1_race/level",
-            "std_msgs/msg/String",
-            f"data: {level}",
-        ],
-        output="screen",
-    )
+    race_cmds = [
+        ExecuteProcess(
+            cmd=[
+                "ros2",
+                "topic",
+                "pub",
+                "--qos-durability",
+                "transient_local",
+                topic,
+                "std_msgs/msg/String",
+                f"data: '{value}'",
+            ],
+            output="screen",
+        )
+        for topic, value in (
+            ("/f1_race/level", level),
+            ("/f1_race/par", par),
+        )
+    ]
 
     ld = LaunchDescription()
     ld.add_action(gazebo_server)
     ld.add_action(world_entity_cmd)
     ld.add_action(gz_ros2_bridge)
-    ld.add_action(level_cmd)
+    for cmd in race_cmds:
+        ld.add_action(cmd)
 
     return ld

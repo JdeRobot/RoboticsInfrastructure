@@ -11,10 +11,10 @@
   <xacro:arg name="color" default=""/>
   <xacro:property name="color" value="$(arg color)"/>
   <!-- A lidar only sees visuals whose flags share a bit with its mask, all bits by default -->
-  <xacro:arg name="visibility_flags" default="4294967295"/>
-  <xacro:arg name="laser_mask" default="4294967295"/>
+  <xacro:arg name="visibility_flags" default="0xffffffff"/>
+  <xacro:arg name="laser_mask" default="0xffffffff"/>
   <!-- Two cars only collide when their bitmasks share a bit -->
-  <xacro:arg name="collide_bitmask" default="65535"/>
+  <xacro:arg name="collide_bitmask" default="0xffff"/>
 
   <xacro:include filename="$(find custom_robots)/models/f1/f1_gz.urdf.xacro"/>
   <xacro:include filename="$(find custom_robots)/models/f1/f1_common.urdf.xacro"/>

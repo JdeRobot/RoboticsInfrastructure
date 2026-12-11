@@ -45,7 +45,7 @@
     </gazebo>
   </xacro:macro>
 
-  <xacro:macro name="f1_laser" params="xyz rpy name parent namespace mask:=4294967295 visibility_flags:=4294967295">
+  <xacro:macro name="f1_laser" params="xyz rpy name parent namespace mask:=0xffffffff visibility_flags:=0xffffffff">
     <link name="${name}_link">
       <visual>
         <geometry>

@@ -507,8 +507,8 @@ COPY public.robots (id, name, launch_file_path, entity, extra_config, model_path
 60	F1 Pursuit Rival	/home/ws/src/CustomRobots/f1/launch/f1.launch.py	f1_rival	mode:=holo sensor:=none namespace:=f1_rival color:=blue	f1/models/f1/f1.urdf.xacro
 61	Ur5 OnRobot RG2	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_rg2	end_effector:=onrobot_rg2	robot_arms/models/ur5/ur5_rg2.urdf.xacro
 62	Mir100 Laser Mapping	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=low namespace:=do150	mir100/models/mir100/mir100.urdf.xacro
-63	F1 Race Laser	/home/ws/src/CustomRobots/f1/launch/f1.launch.py	f1	mode:=holo sensor:=laser namespace:=f1 visibility_flags:=1 laser_mask:=4294967293 collide_bitmask:=1	f1/models/f1/f1.urdf.xacro
-64	F1 Race Rival	/home/ws/src/CustomRobots/f1/launch/f1.launch.py	f1_rival	mode:=holo sensor:=laser namespace:=f1_rival color:=blue visibility_flags:=2 laser_mask:=4294967294 collide_bitmask:=2	f1/models/f1/f1.urdf.xacro
+63	F1 Race Laser	/home/ws/src/CustomRobots/f1/launch/f1.launch.py	f1	mode:=holo sensor:=laser namespace:=f1 visibility_flags:=0x1 laser_mask:=0xfffffffd collide_bitmask:=0x1	f1/models/f1/f1.urdf.xacro
+64	F1 Race Rival	/home/ws/src/CustomRobots/f1/launch/f1.launch.py	f1_rival	mode:=holo sensor:=none namespace:=f1_rival color:=blue visibility_flags:=0x2 collide_bitmask:=0x2	f1/models/f1/f1.urdf.xacro
 \.
 
 --
