@@ -2,8 +2,8 @@
 <sdf version="1.10">
   <world name="default">
 
-    <physics default="true" type="ignored" name="16ms">
-      <max_step_size>0.016</max_step_size>
+    <physics default="true" type="ignored" name="4ms">
+      <max_step_size>0.004</max_step_size>
       <real_time_factor>1.0</real_time_factor>
     </physics>
 
@@ -21,7 +21,7 @@
     <atmosphere type="adiabatic"/>
 
     <scene>
-      <ambient>0.74 0.74 0.74 1</ambient>
+      <ambient>0.50 0.47 0.42 1</ambient>
       <background>0.55 0.72 0.90 1</background>
       <shadows>false</shadows>
       <grid>false</grid>
@@ -39,12 +39,97 @@
       <pose>0 0 0 0 0 0</pose>
     </include>
 
-    <!-- Single shadow-free Mediterranean Sunlight (keeps Ogre2 software shader at 1x pass for ~1.00 RTF) -->
+    <!-- Warm Mediterranean Sunlight (nearly vertical so zero sunlight leaks onto vertical tunnel interior walls) -->
     <light name="sun" type="directional">
       <pose>0 0 100 0 0 0</pose>
-      <diffuse>0.92 0.90 0.85 1</diffuse>
-      <specular>0.25 0.25 0.25 1</specular>
-      <direction>-0.45 0.20 -0.85</direction>
+      <diffuse>1.00 0.88 0.68 1</diffuse>
+      <specular>0.28 0.24 0.18 1</specular>
+      <direction>-0.08 0.06 -0.995</direction>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <!-- Dynamic Artificial Tunnel LED Lights (OFF when car is outside -> cool ice-white LEDs ON inside tunnel) -->
+    <light name="tunnel_led_0" type="point">
+      <pose>96.05 109.40 3.55 0 0 0</pose>
+      <diffuse>0.0 0.0 0.0 1</diffuse>
+      <specular>0.0 0.0 0.0 1</specular>
+      <intensity>0.0</intensity>
+      <attenuation>
+        <range>24</range>
+        <constant>0.2</constant>
+        <linear>0.04</linear>
+        <quadratic>0.012</quadratic>
+      </attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <light name="tunnel_led_1" type="point">
+      <pose>94.20 91.00 3.68 0 0 0</pose>
+      <diffuse>0.0 0.0 0.0 1</diffuse>
+      <specular>0.0 0.0 0.0 1</specular>
+      <intensity>0.0</intensity>
+      <attenuation>
+        <range>24</range>
+        <constant>0.2</constant>
+        <linear>0.04</linear>
+        <quadratic>0.012</quadratic>
+      </attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <light name="tunnel_led_2" type="point">
+      <pose>89.80 71.50 3.60 0 0 0</pose>
+      <diffuse>0.0 0.0 0.0 1</diffuse>
+      <specular>0.0 0.0 0.0 1</specular>
+      <intensity>0.0</intensity>
+      <attenuation>
+        <range>24</range>
+        <constant>0.2</constant>
+        <linear>0.04</linear>
+        <quadratic>0.012</quadratic>
+      </attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <light name="tunnel_led_3" type="point">
+      <pose>83.80 53.00 3.20 0 0 0</pose>
+      <diffuse>0.0 0.0 0.0 1</diffuse>
+      <specular>0.0 0.0 0.0 1</specular>
+      <intensity>0.0</intensity>
+      <attenuation>
+        <range>24</range>
+        <constant>0.2</constant>
+        <linear>0.04</linear>
+        <quadratic>0.012</quadratic>
+      </attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <light name="tunnel_led_4" type="point">
+      <pose>75.50 36.50 2.75 0 0 0</pose>
+      <diffuse>0.0 0.0 0.0 1</diffuse>
+      <specular>0.0 0.0 0.0 1</specular>
+      <intensity>0.0</intensity>
+      <attenuation>
+        <range>24</range>
+        <constant>0.2</constant>
+        <linear>0.04</linear>
+        <quadratic>0.012</quadratic>
+      </attenuation>
+      <cast_shadows>false</cast_shadows>
+    </light>
+
+    <light name="tunnel_led_5" type="point">
+      <pose>61.50 24.50 2.35 0 0 0</pose>
+      <diffuse>0.0 0.0 0.0 1</diffuse>
+      <specular>0.0 0.0 0.0 1</specular>
+      <intensity>0.0</intensity>
+      <attenuation>
+        <range>24</range>
+        <constant>0.2</constant>
+        <linear>0.04</linear>
+        <quadratic>0.012</quadratic>
+      </attenuation>
       <cast_shadows>false</cast_shadows>
     </light>
 

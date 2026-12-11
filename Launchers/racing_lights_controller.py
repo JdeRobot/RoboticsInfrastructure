@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-Ultra-lightweight Racing Lights & Tunnel Panels Controller for Monaco Circuit (Gazebo Sim 10).
-Controls ONLY 2 merged visuals (zero CPU overhead, ~0.1% CPU, preserves ~1.00 RTF!):
+Ultra-lightweight Racing Lights & Tunnel LED Controller for Monaco Circuit.
+Controls:
   - racing_light_pods   (all 20 start/sector lights -> Standby RED -> Racing GREEN on race start)
-  - tunnel_light_panels (all 8 tunnel ceiling LED panels -> Dim -> Full Bright White when car enters tunnel)
+  - tunnel_light_panels (8 tunnel ceiling LED fixtures -> Dark OFF outside -> Cool Ice-White LED ON inside)
+  - tunnel_led_0..5     (6 real Gazebo point LED lights inside tunnel -> OFF/dark outside -> Cool 7500K LED ON
+                         when the car enters the tunnel, contrasting clearly with warm exterior sunlight)
 """
 
 import math
@@ -14,6 +16,7 @@ import gz.transport as gzt
 from gz.msgs.empty_pb2 import Empty
 from gz.msgs.scene_pb2 import Scene
 from gz.msgs.visual_pb2 import Visual
+from gz.msgs.light_pb2 import Light
 from gz.msgs.boolean_pb2 import Boolean
 from gz.msgs.material_color_pb2 import MaterialColor
 from gz.msgs.twist_pb2 import Twist
@@ -28,18 +31,41 @@ RACING_VIS = "racing_light_pods"
 TUNNEL_VIS = "tunnel_light_panels"
 
 TUNNEL_ANCHORS = [
-    (96.4, 116.6),
-    (95.0, 96.0),
-    (91.0, 74.0),
-    (84.0, 52.0),
-    (73.0, 33.0),
-    (57.0, 22.8),
+    (96.1, 111.5),
+    (95.2, 100.0),
+    (93.4, 88.0),
+    (90.7, 75.0),
+    (87.0, 62.0),
+    (82.4, 49.0),
+    (76.6, 37.5),
+    (68.5, 28.0),
+    (59.0, 23.5),
 ]
+
+TUNNEL_LIGHTS = [
+    ("tunnel_led_0", (96.05, 109.40, 3.55)),
+    ("tunnel_led_1", (94.20, 91.00, 3.68)),
+    ("tunnel_led_2", (89.80, 71.50, 3.60)),
+    ("tunnel_led_3", (83.80, 53.00, 3.20)),
+    ("tunnel_led_4", (75.50, 36.50, 2.75)),
+    ("tunnel_led_5", (61.50, 24.50, 2.35)),
+]
+
+# Enter/exit hysteresis: tunnel stays visibly dark right up to the portal, then snaps ON as the car enters
+TUNNEL_ENTER_DIST = 7.5
+TUNNEL_EXIT_DIST = 11.5
 
 COLOR_STANDBY_RED = (0.95, 0.08, 0.05, 1.0)
 COLOR_RACING_GREEN = (0.04, 1.00, 0.16, 1.0)
-COLOR_TUNNEL_DIM = (0.45, 0.45, 0.42, 1.0)
-COLOR_TUNNEL_BRIGHT = (1.00, 0.99, 0.94, 1.0)
+
+# Unlit dark ceiling fixtures when outside vs crisp cool artificial LEDs inside tunnel
+COLOR_TUNNEL_PANEL_OFF = (0.04, 0.05, 0.07, 1.0)
+COLOR_TUNNEL_PANEL_ON = (0.68, 0.94, 1.00, 1.0)
+
+# Real Gazebo point-light LED parameters (cool 7500K cyan-white contrasting with warm golden sun)
+LED_DIFFUSE_ON = (0.42, 0.84, 1.00, 1.0)
+LED_SPECULAR_ON = (0.60, 0.92, 1.00, 1.0)
+LED_INTENSITY_ON = 4.0
 
 
 class RacingLightsController:
@@ -47,8 +73,9 @@ class RacingLightsController:
         self.node = gzt.Node()
         self.lock = threading.Lock()
         self.race_state = "STANDBY"
-        self.tunnel_bright = False
+        self.tunnel_lit = False
         self.vis_meta = {}  # vis_name -> (id, parent_id)
+        self.light_ids = {}  # light_name -> id
         self.last_cmd_time = 0.0
         self.last_odom_check = 0.0
         self.stopped_at_start_since = None
@@ -72,45 +99,106 @@ class RacingLightsController:
                     for vis in link.visual:
                         if vis.name in (RACING_VIS, TUNNEL_VIS):
                             self.vis_meta[vis.name] = (vis.id, vis.parent_id)
+        for light in resp.light:
+            if light.name.startswith("tunnel_led_"):
+                self.light_ids[light.name] = light.id
         return RACING_VIS in self.vis_meta
 
-    def set_visual_color(self, vis_name, rgba):
+    def set_visual_color(self, vis_name, rgba, emissive_scale=1.0):
         if vis_name not in self.vis_meta:
             self.discover_scene()
         r, g, b, a = rgba
+        er, eg, eb = r * emissive_scale, g * emissive_scale, b * emissive_scale
         if vis_name in self.vis_meta:
             vis_id, parent_id = self.vis_meta[vis_name]
             vmsg = Visual()
             vmsg.id = vis_id
             vmsg.name = vis_name
             vmsg.parent_id = parent_id
-            for ch in (
-                vmsg.material.ambient,
-                vmsg.material.diffuse,
-                vmsg.material.emissive,
-            ):
+            for ch in (vmsg.material.ambient, vmsg.material.diffuse):
                 ch.r, ch.g, ch.b, ch.a = r, g, b, a
+            vmsg.material.emissive.r = er
+            vmsg.material.emissive.g = eg
+            vmsg.material.emissive.b = eb
+            vmsg.material.emissive.a = a
             vmsg.material.specular.r = 0.35
             vmsg.material.specular.g = 0.35
             vmsg.material.specular.b = 0.35
             vmsg.material.specular.a = 1.0
             try:
-                self.node.request(
+                ok, _ = self.node.request(
                     f"/world/{WORLD_NAME}/visual_config", vmsg, Visual, Boolean, 400
                 )
+                if ok:
+                    return
             except Exception:
                 pass
 
         mc = MaterialColor()
         mc.entity.name = f"{MODEL_NAME}::{LINK_NAME}::{vis_name}"
         mc.entity_match = MaterialColor.ALL
-        for ch in (mc.ambient, mc.diffuse, mc.emissive):
+        for ch in (mc.ambient, mc.diffuse):
             ch.r, ch.g, ch.b, ch.a = r, g, b, a
+        mc.emissive.r = er
+        mc.emissive.g = eg
+        mc.emissive.b = eb
+        mc.emissive.a = a
         mc.specular.r = 0.35
         mc.specular.g = 0.35
         mc.specular.b = 0.35
         mc.specular.a = 1.0
         self.mat_pub.publish(mc)
+
+    def set_tunnel_lights(self, enabled):
+        if not self.light_ids:
+            self.discover_scene()
+
+        # 1. Update merged ceiling LED strip fixtures
+        if enabled:
+            self.set_visual_color(TUNNEL_VIS, COLOR_TUNNEL_PANEL_ON, emissive_scale=1.0)
+        else:
+            self.set_visual_color(
+                TUNNEL_VIS, COLOR_TUNNEL_PANEL_OFF, emissive_scale=0.15
+            )
+
+        # 2. Toggle real Gazebo point LED lights inside the tunnel
+        for light_name, (lx, ly, lz) in TUNNEL_LIGHTS:
+            lmsg = Light()
+            lmsg.name = light_name
+            if light_name in self.light_ids:
+                lmsg.id = self.light_ids[light_name]
+            lmsg.type = Light.POINT
+            lmsg.pose.position.x = lx
+            lmsg.pose.position.y = ly
+            lmsg.pose.position.z = lz
+            lmsg.pose.orientation.w = 1.0
+            lmsg.attenuation_constant = 0.2
+            lmsg.attenuation_linear = 0.04
+            lmsg.attenuation_quadratic = 0.012
+            lmsg.cast_shadows = False
+            if enabled:
+                lmsg.range = 24.0
+                lmsg.diffuse.r, lmsg.diffuse.g, lmsg.diffuse.b, lmsg.diffuse.a = (
+                    LED_DIFFUSE_ON
+                )
+                lmsg.specular.r, lmsg.specular.g, lmsg.specular.b, lmsg.specular.a = (
+                    LED_SPECULAR_ON
+                )
+                lmsg.intensity = LED_INTENSITY_ON
+            else:
+                # Non-zero epsilon values so gz-sim LightConfig applies the update instead of ignoring 0
+                lmsg.range = 0.05
+                lmsg.diffuse.r = lmsg.diffuse.g = lmsg.diffuse.b = 0.001
+                lmsg.diffuse.a = 1.0
+                lmsg.specular.r = lmsg.specular.g = lmsg.specular.b = 0.001
+                lmsg.specular.a = 1.0
+                lmsg.intensity = 0.001
+            try:
+                self.node.request(
+                    f"/world/{WORLD_NAME}/light_config", lmsg, Light, Boolean, 400
+                )
+            except Exception:
+                pass
 
     def _on_cmd_vel(self, msg):
         if abs(msg.linear.x) + abs(msg.linear.y) + abs(msg.angular.z) > 0.02:
@@ -162,29 +250,33 @@ class RacingLightsController:
                 else:
                     self.stopped_at_start_since = None
 
-            want_bright = dist_tunnel < 26.0
-            if want_bright != self.tunnel_bright:
-                self.tunnel_bright = want_bright
-                col = COLOR_TUNNEL_BRIGHT if want_bright else COLOR_TUNNEL_DIM
+            if not self.tunnel_lit and dist_tunnel < TUNNEL_ENTER_DIST:
+                self.tunnel_lit = True
                 threading.Thread(
-                    target=self.set_visual_color, args=(TUNNEL_VIS, col), daemon=True
+                    target=self.set_tunnel_lights, args=(True,), daemon=True
+                ).start()
+            elif self.tunnel_lit and dist_tunnel > TUNNEL_EXIT_DIST:
+                self.tunnel_lit = False
+                threading.Thread(
+                    target=self.set_tunnel_lights, args=(False,), daemon=True
                 ).start()
 
     def run(self):
         for _ in range(60):
             if self.discover_scene():
                 print(
-                    f"[racing_lights_controller] Ready with merged visuals: {list(self.vis_meta.keys())}",
+                    f"[racing_lights_controller] Ready with visuals={list(self.vis_meta.keys())}, "
+                    f"tunnel_lights={len(self.light_ids)}",
                     flush=True,
                 )
                 self.set_visual_color(RACING_VIS, COLOR_STANDBY_RED)
-                self.set_visual_color(TUNNEL_VIS, COLOR_TUNNEL_DIM)
+                self.set_tunnel_lights(False)
                 break
             time.sleep(0.5)
 
         while True:
             time.sleep(2.0)
-            if RACING_VIS not in self.vis_meta:
+            if RACING_VIS not in self.vis_meta or not self.light_ids:
                 if self.discover_scene():
                     self.set_visual_color(
                         RACING_VIS,
@@ -194,10 +286,7 @@ class RacingLightsController:
                             else COLOR_STANDBY_RED
                         ),
                     )
-                    self.set_visual_color(
-                        TUNNEL_VIS,
-                        COLOR_TUNNEL_BRIGHT if self.tunnel_bright else COLOR_TUNNEL_DIM,
-                    )
+                    self.set_tunnel_lights(self.tunnel_lit)
 
 
 if __name__ == "__main__":

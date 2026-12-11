@@ -8,38 +8,38 @@
     <link name="base">
       <origin rpy="0 0 0" xyz="0 0 0" />
       <inertial>
-        <mass value="150" />
-        <inertia ixx="15" ixy="0.0" ixz="0.0" iyy="15" iyz="0.0" izz="15.0" />
+        <mass value="20" />
+        <inertia ixx="2.0" ixy="0.0" ixz="0.0" iyy="2.0" iyz="0.0" izz="2.0" />
       </inertial>
 
       <collision name="chassis_collision">
-        <origin xyz="0 0 0.18" rpy="0 0 0" />
+        <origin xyz="0 0 0.20" rpy="0 0 0" />
         <geometry>
           <box size="0.62 0.30 0.10" />
         </geometry>
       </collision>
       <collision name="wheel_fl">
-        <origin xyz="0.32 0.16 0.066" rpy="0 0 0" />
+        <origin xyz="0.32 0.16 0.08" rpy="0 0 0" />
         <geometry>
-          <sphere radius="0.066" />
+          <sphere radius="0.08" />
         </geometry>
       </collision>
       <collision name="wheel_fr">
-        <origin xyz="0.32 -0.16 0.066" rpy="0 0 0" />
+        <origin xyz="0.32 -0.16 0.08" rpy="0 0 0" />
         <geometry>
-          <sphere radius="0.066" />
+          <sphere radius="0.08" />
         </geometry>
       </collision>
       <collision name="wheel_rl">
-        <origin xyz="-0.32 0.16 0.066" rpy="0 0 0" />
+        <origin xyz="-0.32 0.16 0.08" rpy="0 0 0" />
         <geometry>
-          <sphere radius="0.066" />
+          <sphere radius="0.08" />
         </geometry>
       </collision>
       <collision name="wheel_rr">
-        <origin xyz="-0.32 -0.16 0.066" rpy="0 0 0" />
+        <origin xyz="-0.32 -0.16 0.08" rpy="0 0 0" />
         <geometry>
-          <sphere radius="0.066" />
+          <sphere radius="0.08" />
         </geometry>
       </collision>
       <!-- Same car, the color picks a repainted livery like Car_blue.obj -->
@@ -49,6 +49,11 @@
         </geometry>
       </visual>
     </link>
+
+    <gazebo reference="base">
+      <mu1>0.01</mu1>
+      <mu2>0.01</mu2>
+    </gazebo>
 
     <xacro:f1_velocity topic="/${namespace}/cmd_vel" />
     <xacro:f1_odom topic="/${namespace}/odom" freq="50" />
