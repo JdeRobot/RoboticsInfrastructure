@@ -48,6 +48,18 @@ def launch_setup(context):
         output="screen",
         parameters=[os.path.join(package_dir, "config", "burger_physical.yaml")],
         arguments=["-i", usb_port],
+        remappings=[("cmd_vel", "cmd_vel_safe")],
+    )
+
+    # Stops the robot when the exercise pauses or resets and cmd_vel goes quiet
+    cmd_vel_watchdog_node = Node(
+        package="custom_robots",
+        executable="cmd_vel_watchdog",
+        namespace=gz_namespace,
+        output="screen",
+        # Without it the OpenCR keeps the last speed it got, so it must never stay down
+        respawn=True,
+        respawn_delay=0.5,
     )
 
     # The namespace is not passed as a parameter since the drivers would prefix the frame ids with it
@@ -82,7 +94,13 @@ def launch_setup(context):
         arguments=["odom", "odom_noisy"],
     )
 
-    return [robot_state_publisher_node, turtlebot3_node, lidar_node, odom_relay_node]
+    return [
+        robot_state_publisher_node,
+        turtlebot3_node,
+        cmd_vel_watchdog_node,
+        lidar_node,
+        odom_relay_node,
+    ]
 
 
 def generate_launch_description():

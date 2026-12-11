@@ -153,6 +153,12 @@ install(PROGRAMS
   DESTINATION lib/${PROJECT_NAME}
   RENAME palletizing_scene)
 
+# Real TurtleBot3 Burger cmd_vel watchdog
+install(PROGRAMS
+    turtlebot3/scripts/cmd_vel_watchdog.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME cmd_vel_watchdog)
+
 # install(
 #   FILES ${RI_ROOT_DIR}/Launchers/follow_road.launch.py
 #         ${RI_ROOT_DIR}/Launchers/rescue_people.launch.py
