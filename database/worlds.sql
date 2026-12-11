@@ -269,6 +269,7 @@ COPY public.robots (id, name, launch_file_path, entity, extra_config, model_path
 37	Mir100 Low Noise	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=low namespace:=mir100	mir100/models/mir100/mir100.urdf.xacro
 38	Mir100 Medium Noise	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=med namespace:=mir100	mir100/models/mir100/mir100.urdf.xacro
 39	Mir100 High Noise	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=high namespace:=mir100	mir100/models/mir100/mir100.urdf.xacro
+58	TurtleBot3 Burger Physical Laser Mapping	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger_physical.launch.py	turtlebot3	namespace:=do150	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
 \.
 
 
@@ -537,6 +538,9 @@ COPY public.scenes_supported_tools (id, scene_id, tool_id, config) FROM stdin;
 206	80	state_monitor	None
 207	80	simulator	/opt/jderobot/Launchers/visualization/follow_turtlebot.config
 208	80	rviz	None
+209	92	console	None
+210	92	web_gui	None
+211	92	state_monitor	None
 \.
 
 
