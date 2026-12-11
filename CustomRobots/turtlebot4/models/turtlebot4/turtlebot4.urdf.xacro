@@ -1,0 +1,26 @@
+<?xml version="1.0" ?>
+<robot name="turtlebot4"
+  xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:arg name="noise_level" default="none"/>
+  <xacro:arg name="namespace" default="turtlebot4"/>
+  <xacro:property name="noise_level" value="$(arg noise_level)"/>
+  <xacro:property name="namespace" value="$(arg namespace)"/>
+
+  <xacro:include filename="$(find custom_robots)/models/turtlebot4/turtlebot4_common.urdf.xacro"/>
+
+  <xacro:turtlebot4 namespace="${namespace}"/>
+
+  <!-- Odometry noise per difficulty (drift std ~ alpha*sqrt(distance)). -->
+  <xacro:if value="${noise_level == 'low'}">
+    <xacro:turtlebot4_noise_odom namespace="${namespace}" alpha="0.01"/>
+  </xacro:if>
+
+  <xacro:if value="${noise_level == 'med'}">
+    <xacro:turtlebot4_noise_odom namespace="${namespace}" alpha="0.05"/>
+  </xacro:if>
+
+  <xacro:if value="${noise_level == 'high'}">
+    <xacro:turtlebot4_noise_odom namespace="${namespace}" alpha="0.25"/>
+  </xacro:if>
+</robot>

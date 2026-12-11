@@ -21,6 +21,7 @@
 | TurtleBot 3        |               CustomRobots/Turtlebot2/launch/turtlebot2.launch.py               |        turtlebot3        |               noise=(none/low/med/high)                | camera or laser, IMU   | differential drive                                |             |   URDF   |                                       |
 | Dingo              |                    CustomRobots/dingo/launch/dingo.launch.py                    |          do150           |               noise=(none/low/med/high)                | laser, IMU             | mecanum drive (omnidirectional)                   |             |   URDF   |                                       |
 | MiR100             |                   CustomRobots/mir100/launch/mir100.launch.py                   |          mir100          |     noise=(none/low/med/high) basket=(true/false)      | 2x laser, IMU          | differential drive                                |             |   URDF   | Branch `mir100-robot`, not merged    |
+| TurtleBot 4        |               CustomRobots/turtlebot4/launch/turtlebot4.launch.py               |        turtlebot4        |               noise=(none/low/med/high)                | laser, IMU             | differential drive                                |     ok      |   URDF   |                                       |
 
 ## Scenes
 
@@ -40,6 +41,7 @@
 | Follow Person Teleop                 |          follow_person_teleop_harmonic.launch.py          |      -1.0,10.0,0.1,0,0,0       |       No       |         ok         |              |
 | Laser Mapping Warehouse              |                  laser_mapping.launch.py                  |   14.25,-10.75,0.1,0,-0,3.14   |       No       |         ok         |              |
 | Small Laser Mapping Warehouse        |               small_laser_mapping.launch.py               |          0,0,0,0,0,0           |       No       |         ok         |              |
+| UDC Lab Grid World                   |                     udc_lab.launch.py                     |     -0.2,1.8,0,0,0,-1.5708     |       No       |         ok         |              |
 | Simple Circuit                       |                 simple_circuit.launch.py                  | 53.462,-10.734,0.004,0,0,-1.57 |       No       |         ok         |              |
 | Montmelo Circuit                     |                montmelo_circuit.launch.py                 |  27.18,-31.55,0,0,0.01,-3.12   |       No       |         ok         |              |
 | Montreal Circuit                     |                montreal_circuit.launch.py                 |   -200.88,-90.72,0,0,0,-2.83   |       No       |         ok         |              |
