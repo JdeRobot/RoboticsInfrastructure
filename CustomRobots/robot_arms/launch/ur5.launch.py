@@ -45,6 +45,14 @@ def launch_setup(context):
 
     sensor = gz_sensor.perform(context)
 
+    valid_sensors = ["none", "camera", "rgbd"]
+
+    if sensor not in valid_sensors:
+        raise ValueError(
+            f"Sensor '{sensor}' no valido. "
+            f"Valores permitidos: {valid_sensors}"
+        )
+
     nodes = []
 
     # =========================
@@ -76,7 +84,7 @@ def launch_setup(context):
             "hmi": "false",
             "EE": "true",
             "EE_name": end_effector,
-            "camera": "true" if sensor == "camera" else "false",
+            "camera_type": sensor,
         },
     ).toxml()
 
@@ -260,17 +268,24 @@ def launch_setup(context):
     nodes.append(spawn_robot)
     nodes.append(clock_bridge)
 
+    # =========================
+    # CAMERAS
+    # =========================
+
     if sensor == "camera":
+
+        # CameraInfo RGB
         camera_bridge = Node(
             package="ros_gz_bridge",
             executable="parameter_bridge",
             arguments=[
-                "/hand_camera/camera_info@sensor_msgs/msg/CameraInfo@gz.msgs.CameraInfo",
-                "/base_camera/camera_info@sensor_msgs/msg/CameraInfo@gz.msgs.CameraInfo",
+                "/hand_camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo",
+                "/base_camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo",
             ],
             output="screen",
         )
 
+        # Imagen RGB camara de la mano
         gz_ros2_image_bridge = Node(
             package="ros_gz_image",
             executable="image_bridge",
@@ -278,6 +293,7 @@ def launch_setup(context):
             output="screen",
         )
 
+        # Imagen RGB camara de la base
         gz_ros2_base_image_bridge = Node(
             package="ros_gz_image",
             executable="image_bridge",
@@ -288,6 +304,46 @@ def launch_setup(context):
         nodes.append(camera_bridge)
         nodes.append(gz_ros2_image_bridge)
         nodes.append(gz_ros2_base_image_bridge)
+
+
+    elif sensor == "rgbd":
+
+        # CameraInfo RGB-D
+        rgbd_camera_bridge = Node(
+            package="ros_gz_bridge",
+            executable="parameter_bridge",
+            arguments=[
+                "/hand_camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo",
+                "/base_camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo",
+            ],
+            output="screen",
+        )
+
+        # Imagen RGB + profundidad camara de la mano
+        hand_rgbd_image_bridge = Node(
+            package="ros_gz_image",
+            executable="image_bridge",
+            arguments=[
+                "/hand_camera/image",
+                "/hand_camera/depth_image",
+            ],
+            output="screen",
+        )
+
+        # Imagen RGB + profundidad camara de la base
+        base_rgbd_image_bridge = Node(
+            package="ros_gz_image",
+            executable="image_bridge",
+            arguments=[
+                "/base_camera/image",
+                "/base_camera/depth_image",
+            ],
+            output="screen",
+        )
+
+        nodes.append(rgbd_camera_bridge)
+        nodes.append(hand_rgbd_image_bridge)
+        nodes.append(base_rgbd_image_bridge)
 
     # =========================
     # CONTROLLERS

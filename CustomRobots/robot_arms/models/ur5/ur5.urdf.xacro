@@ -10,20 +10,42 @@
   <xacro:arg name="sim_gazebo" default="false"/>
   <xacro:arg name="sim_gz" default="true"/>
   <xacro:arg name="simulation_controllers" default=""/>
-  <xacro:arg name="camera" default="false"/>
+  <xacro:arg name="camera_type" default="none"/>
 
   <xacro:include filename="$(find custom_robots)/models/ur5/ur.urdf.xacro" />
   <xacro:include filename="$(find robotiq_description)/urdf/robotiq_85_gripper.urdf.xacro" />
   <xacro:include filename="$(find robotiq_description)/urdf/robotiq_85_gripper.ros2_control.xacro" />
   <xacro:include filename="$(find custom_robots)/models/ur5/ur.ros2_control.xacro" />
 
-  <xacro:if value="$(arg camera)">
-    <xacro:include filename="$(find ros2srrc_ur5_gazebo)/urdf/common_properties.xacro"/>
-    <xacro:include filename="$(find ros2srrc_ur5_gazebo)/urdf/cam_on_hand_params_gz.xacro"/>
-    <xacro:include filename="$(find ros2srrc_ur5_gazebo)/urdf/cam_on_hand_gz.xacro"/>
+  <!-- ================================================= -->
+  <!-- CAMARAS RGB -->
+  <!-- ================================================= -->
 
-    <xacro:include filename="$(find ros2srrc_ur5_gazebo)/urdf/cam_on_base_params_gz.xacro"/>
-    <xacro:include filename="$(find ros2srrc_ur5_gazebo)/urdf/cam_on_base_gz.xacro"/>
+  <xacro:if value="$(eval arg('camera_type') == 'camera')">
+
+      <xacro:include filename="$(find ros2srrc_ur5_gazebo)/urdf/common_properties.xacro"/>
+
+      <xacro:include filename="$(find ros2srrc_ur5_gazebo)/urdf/cam_on_hand_params_gz.xacro"/>
+      <xacro:include filename="$(find ros2srrc_ur5_gazebo)/urdf/cam_on_hand_gz.xacro"/>
+
+      <xacro:include filename="$(find ros2srrc_ur5_gazebo)/urdf/cam_on_base_params_gz.xacro"/>
+      <xacro:include filename="$(find ros2srrc_ur5_gazebo)/urdf/cam_on_base_gz.xacro"/>
+
+  </xacro:if>
+
+
+  <!-- ================================================= -->
+  <!-- CAMARAS RGB-D -->
+  <!-- ================================================= -->
+
+  <xacro:if value="$(eval arg('camera_type') == 'rgbd')">
+
+      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_hand_rgbd_params_gz.xacro"/>
+      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_hand_rgbd_gz.xacro"/>
+
+      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_base_rgbd_params_gz.xacro"/>
+      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_base_rgbd_gz.xacro"/>
+
   </xacro:if>
 
   <!-- Coupler -->
