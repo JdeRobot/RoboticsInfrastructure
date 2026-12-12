@@ -84,7 +84,8 @@ def launch_setup(context):
             "hmi": "false",
             "EE": "true",
             "EE_name": end_effector,
-            "camera_type": sensor,
+            "camera": "true" if sensor == "camera" else "false",
+            "rgbd": "true" if sensor == "rgbd" else "false",
         },
     ).toxml()
 

@@ -10,7 +10,8 @@
   <xacro:arg name="sim_gazebo" default="false"/>
   <xacro:arg name="sim_gz" default="true"/>
   <xacro:arg name="simulation_controllers" default=""/>
-  <xacro:arg name="camera_type" default="none"/>
+  <xacro:arg name="camera" default="false"/>
+  <xacro:arg name="rgbd" default="false"/>
 
   <xacro:include filename="$(find custom_robots)/models/ur5/ur.urdf.xacro" />
   <xacro:include filename="$(find robotiq_description)/urdf/robotiq_85_gripper.urdf.xacro" />
@@ -21,7 +22,7 @@
   <!-- CAMARAS RGB -->
   <!-- ================================================= -->
 
-  <xacro:if value="$(eval arg('camera_type') == 'camera')">
+  <xacro:if value="$(arg camera)">
 
       <xacro:include filename="$(find ros2srrc_ur5_gazebo)/urdf/common_properties.xacro"/>
 
@@ -38,7 +39,7 @@
   <!-- CAMARAS RGB-D -->
   <!-- ================================================= -->
 
-  <xacro:if value="$(eval arg('camera_type') == 'rgbd')">
+  <xacro:if value="$(arg rgbd)">
 
       <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_hand_rgbd_params_gz.xacro"/>
       <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_hand_rgbd_gz.xacro"/>
