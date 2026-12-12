@@ -47,10 +47,6 @@
   <xacro:arg name="EE_name" default="none"/>
   <xacro:property name="EE_name" value="$(arg EE_name)"/>
 
-  <!-- Camera configuration: none, camera or rgbd -->
-  <xacro:arg name="camera_type" default="none"/>
-  <xacro:property name="camera_type" value="$(arg camera_type)"/>
-
   <!-- UR5 Control ARGUMENTS -->
   <xacro:arg name="script_filename" default="none"/>
   <xacro:property name="script_filename" value="$(arg script_filename)"/>
@@ -71,37 +67,6 @@
     input_recipe_filename="${input_recipe_filename}"
     output_recipe_filename="${output_recipe_filename}"
   />
-
-  <!-- ================================================= -->
-  <!-- CAMERAS -->
-  <!-- ================================================= -->
-
-  <!-- RGB CAMERAS -->
-  <xacro:if value="${camera_type == 'camera'}">
-
-      <!-- HAND RGB CAMERA -->
-      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_hand_params_gz.xacro"/>
-      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_hand_gz.xacro"/>
-
-      <!-- BASE RGB CAMERA -->
-      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_base_params_gz.xacro"/>
-      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_base_gz.xacro"/>
-
-  </xacro:if>
-
-
-  <!-- RGB-D CAMERAS -->
-  <xacro:if value="${camera_type == 'rgbd'}">
-
-      <!-- HAND RGB-D CAMERA -->
-      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_hand_rgbd_params_gz.xacro"/>
-      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_hand_rgbd_gz.xacro"/>
-
-      <!-- BASE RGB-D CAMERA -->
-      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_base_rgbd_params_gz.xacro"/>
-      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_base_rgbd_gz.xacro"/>
-
-  </xacro:if>
 
   <!-- Load ROS 2 Gazebo Plugin -->
   <xacro:unless value="${bringup}">

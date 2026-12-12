@@ -35,16 +35,15 @@ def launch_setup(context):
     P = LaunchConfiguration("P")
     Y = LaunchConfiguration("Y")
     gz_sensor = LaunchConfiguration("sensor")
+    end_effector = LaunchConfiguration("end_effector").perform(context)
+    # Model, controllers and entity suffix of each gripper, the Robotiq has none
+    suffix = {"robotiq_2f85": "", "onrobot_rg2": "_rg2", "schunk_sgb40": "_sgb40"}[
+        end_effector
+    ]
 
     package_dir = get_package_share_directory("custom_robots")
 
     sensor = gz_sensor.perform(context)
-
-    if sensor not in ("none", "camera", "rgbd"):
-        raise ValueError(
-            f"Valor de sensor no válido: '{sensor}'. "
-            "Valores permitidos: none, camera, rgbd."
-        )
 
     nodes = []
 
@@ -55,10 +54,14 @@ def launch_setup(context):
         package_dir,
         "models",
         "ur5",
-        "ur5.urdf.xacro",
+        f"ur5{suffix}.urdf.xacro",
     )
 
-    controllers_file = os.path.join(package_dir, "config", "ur5_controllers.yaml")
+    controllers_file = os.path.join(
+        package_dir,
+        "config",
+        f"ur5{suffix}_controllers.yaml",
+    )
 
     robot_description_content = xacro.process_file(
         xacro_file,
@@ -72,8 +75,8 @@ def launch_setup(context):
             "simulation_controllers": controllers_file,
             "hmi": "false",
             "EE": "true",
-            "EE_name": "robotiq_2f85",
-            "camera_type": sensor,
+            "EE_name": end_effector,
+            "camera": "true" if sensor == "camera" else "false",
         },
     ).toxml()
 
@@ -84,7 +87,7 @@ def launch_setup(context):
     # =========================
     robot_description_semantic = {
         "robot_description_semantic": load_file(
-            "ros2srrc_ur5_moveit2", "config/ur5robotiq_2f85.srdf"
+            "ros2srrc_ur5_moveit2", f"config/ur5{end_effector}.srdf"
         )
     }
 
@@ -101,7 +104,7 @@ def launch_setup(context):
     # CONTROLLERS (MoveIt)
     # =========================
     moveit_controllers = load_yaml(
-        "ur5_gripper_moveit_config", "config/moveit_controllers.yaml"
+        "ur5_gripper_moveit_config", f"config/moveit_controllers{suffix}.yaml"
     )
 
     ompl_planning = load_yaml("ur5_gripper_moveit_config", "config/ompl_planning.yaml")
@@ -159,7 +162,7 @@ def launch_setup(context):
             },
             {"use_sim_time": True},
             {"ROB_PARAM": "ur5"},
-            {"EE_PARAM": "robotiq_2f85"},
+            {"EE_PARAM": end_effector},
             {"ROB_GROUP": "ur5_manipulator"},
         ],
     )
@@ -228,7 +231,7 @@ def launch_setup(context):
             "-topic",
             "robot_description",
             "-name",
-            "ur5_robotiq",
+            f"ur5{suffix}" if suffix else "ur5_robotiq",
             "-x",
             x,
             "-y",
@@ -257,13 +260,7 @@ def launch_setup(context):
     nodes.append(spawn_robot)
     nodes.append(clock_bridge)
 
-    # =========================
-    # CAMERA BRIDGES
-    # =========================
-
     if sensor == "camera":
-
-        # RGB CAMERA INFO
         camera_bridge = Node(
             package="ros_gz_bridge",
             executable="parameter_bridge",
@@ -274,7 +271,6 @@ def launch_setup(context):
             output="screen",
         )
 
-        # HAND RGB IMAGE
         gz_ros2_image_bridge = Node(
             package="ros_gz_image",
             executable="image_bridge",
@@ -282,7 +278,6 @@ def launch_setup(context):
             output="screen",
         )
 
-        # BASE RGB IMAGE
         gz_ros2_base_image_bridge = Node(
             package="ros_gz_image",
             executable="image_bridge",
@@ -293,45 +288,6 @@ def launch_setup(context):
         nodes.append(camera_bridge)
         nodes.append(gz_ros2_image_bridge)
         nodes.append(gz_ros2_base_image_bridge)
-
-    elif sensor == "rgbd":
-
-        # RGB-D CAMERA INFO
-        rgbd_camera_info_bridge = Node(
-            package="ros_gz_bridge",
-            executable="parameter_bridge",
-            arguments=[
-                "/hand_camera/camera_info@sensor_msgs/msg/CameraInfo@gz.msgs.CameraInfo",
-                "/base_camera/camera_info@sensor_msgs/msg/CameraInfo@gz.msgs.CameraInfo",
-            ],
-            output="screen",
-        )
-
-        # HAND RGB IMAGE + DEPTH IMAGE
-        hand_rgbd_image_bridge = Node(
-            package="ros_gz_image",
-            executable="image_bridge",
-            arguments=[
-                "/hand_camera/image",
-                "/hand_camera/depth_image",
-            ],
-            output="screen",
-        )
-
-        # BASE RGB IMAGE + DEPTH IMAGE
-        base_rgbd_image_bridge = Node(
-            package="ros_gz_image",
-            executable="image_bridge",
-            arguments=[
-                "/base_camera/image",
-                "/base_camera/depth_image",
-            ],
-            output="screen",
-        )
-
-        nodes.append(rgbd_camera_info_bridge)
-        nodes.append(hand_rgbd_image_bridge)
-        nodes.append(base_rgbd_image_bridge)
 
     # =========================
     # CONTROLLERS
@@ -397,6 +353,7 @@ def generate_launch_description():
         DeclareLaunchArgument("P", default_value="0"),
         DeclareLaunchArgument("Y", default_value="0"),
         DeclareLaunchArgument("sensor", default_value="none"),
+        DeclareLaunchArgument("end_effector", default_value="robotiq_2f85"),
     ]
 
     return LaunchDescription(
