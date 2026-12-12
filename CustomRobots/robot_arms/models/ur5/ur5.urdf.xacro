@@ -41,11 +41,11 @@
 
   <xacro:if value="$(arg rgbd)">
 
-      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_hand_rgbd_params_gz.xacro"/>
-      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_hand_rgbd_gz.xacro"/>
+      <xacro:include filename="$(find ros2srrc_ur5_gazebo)/urdf/cam_on_hand_rgbd_params_gz.xacro"/>
+      <xacro:include filename="$(find ros2srrc_ur5_gazebo)/urdf/cam_on_hand_rgbd_gz.xacro"/>
 
-      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_base_rgbd_params_gz.xacro"/>
-      <xacro:include filename="$(find custom_robots)/models/ur5/cam_on_base_rgbd_gz.xacro"/>
+      <xacro:include filename="$(find ros2srrc_ur5_gazebo)/urdf/cam_on_base_rgbd_params_gz.xacro"/>
+      <xacro:include filename="$(find ros2srrc_ur5_gazebo)/urdf/cam_on_base_rgbd_gz.xacro"/>
 
   </xacro:if>
 
