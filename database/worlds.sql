@@ -379,6 +379,7 @@ COPY public.scenes (id, name, launch_file_path, ros_version, type, model_path) F
 111	Pick And Place SCHUNK SGB 40	/opt/jderobot/Launchers/pick_place_sgb40.launch.py	ROS2	gz	pick_place.urdf
 112	TurtleBot3 Burger Physical	/opt/jderobot/Launchers/physical.launch.py	ROS2	physical	turtlebot3_burger.urdf
 115	UDC Lab Grid World	/opt/jderobot/Launchers/udc_lab.launch.py	ROS2	gz	udc_lab.urdf
+118	Autopark Gas Station Line	/opt/jderobot/Launchers/gas_station_line_ackermann.launch.py	ROS2	gz	gas_station_line_ackermann.urdf
 \.
 
 
@@ -761,6 +762,11 @@ COPY public.scenes_supported_tools (id, scene_id, tool_id, config) FROM stdin;
 371	110	state_monitor	None
 372	110	simulator	None
 373	110	rviz	None
+379	118	console	None
+380	118	web_gui	None
+381	118	state_monitor	None
+382	118	simulator	/opt/jderobot/Launchers/visualization/gas_station.config
+383	118	rviz	None
 \.
 
 
@@ -882,6 +888,7 @@ COPY public.worlds (id, name, scene_id) FROM stdin;
 120	Pick And Place SCHUNK SGB 40 World	111
 121	Laser Mapping TurtleBot3 Burger Physical	112
 125	UDC Lab Grid World TurtleBot4	115
+128	Autopark Gas Station Line	118
 \.
 
 
@@ -1003,6 +1010,7 @@ COPY public.worlds_robots (id, world_id, robot_id, poses) FROM stdin;
 110	120	65	{{0.0,0.0,0.9,0.0,0.0,0.0}}
 112	121	66	{{0.0,0.0,0.0,0.0,0.0,0.0}}
 115	125	70	{{-0.2,1.8,0.0,0.0,0.0,-1.5708}}
+118	128	8	{{1.54,-54.45,0.004,0.0,0.0,1.5708}}
 \.
 
 
