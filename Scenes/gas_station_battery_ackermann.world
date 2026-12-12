@@ -1,46 +1,46 @@
-<?xml version="1.0"?>
-<sdf version="1.5">
+<?xml version="1.0" ?>
+<sdf version="1.10">
   <world name="default">
-  
-    <gui fullscreen='1'>
-      <camera name='user_camera'>
-        <pose >3.25 8.57 3.23 0 0.3 -2.17</pose>
-        <view_controller>orbit</view_controller>
-        <projection_type>perspective</projection_type>
-      </camera>
-    </gui>
+    <plugin name="gz::sim::systems::Physics" filename="gz-sim-physics-system"/>
+    <plugin name="gz::sim::systems::SceneBroadcaster" filename="gz-sim-scene-broadcaster-system"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands">
+    </plugin>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <gravity>0 0 -9.8</gravity>
+    <atmosphere type="adiabatic"/>
 
     <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>true</shadows>
       <grid>false</grid>
     </scene>
 
-    <!-- Autonomous car -->
-    <include>
-      <uri>model://prius_ackermann_3laser</uri>
-      <pose>-1.64 0 0 0 0 -3.1416</pose> 
-    </include>
-  
     <!-- A global light source -->
     <include>
       <uri>model://sun</uri>
       <pose>1.5 -30 100 0 0 0</pose>
     </include>
-    
+
     <!-- Stop signs -->
     <include>
       <static>true</static>
       <uri>model://stop_sign</uri>
+      <name>stop_1</name>
       <pose>3.5 -3.5 0 0 0 0</pose>
     </include>
-    
+
     <include>
       <static>true</static>
       <uri>model://stop_sign</uri>
+      <name>stop_2</name>
       <pose>-3 3 0 0 0 3.15</pose>
     </include>
-    
-    
-     <!-- Houses -->
+
+    <!-- Houses -->
     <include>
       <uri>model://house_3</uri>
       <name>house3_2</name>
@@ -58,36 +58,34 @@
       <name>house3_4</name>
       <pose>-14 -40 0 0 0 1.55</pose>
     </include>
-    
-    
+
     <!-- A gas station -->
     <include>
       <uri>model://gas_station</uri>
       <pose>14 16 0 0 0 1.57</pose>
     </include>
-    
-    
-    <!-- Lamps -->    
+
+    <!-- Lamps -->
     <include>
       <uri>model://lamp_post</uri>
       <name>lamp2</name>
       <pose>5.6 23 0 0 0 -1.55</pose>
-    </include>        
+    </include>
     <include>
       <uri>model://lamp_post</uri>
       <name>lamp4</name>
       <pose>-10 -6 0 0 0 1.55</pose>
-    </include>    
+    </include>
     <include>
       <uri>model://lamp_post</uri>
       <name>lamp6</name>
       <pose>-10 -23 0 0 0 1.55</pose>
-    </include>    
+    </include>
     <include>
       <uri>model://lamp_post</uri>
       <name>lamp8</name>
       <pose>6 5.6 0 0 0 0</pose>
-    </include>    
+    </include>
     <include>
       <uri>model://lamp_post</uri>
       <name>lamp10</name>
@@ -97,75 +95,75 @@
       <uri>model://lamp_post</uri>
       <name>lamp12</name>
       <pose>-13 5.6 0 0 0 0</pose>
-    </include>    
+    </include>
     <include>
       <uri>model://lamp_post</uri>
       <name>lamp14</name>
       <pose>-33 5.6 0 0 0 0</pose>
     </include>
-    
+
     <!-- Cars -->
-    <!--Battery-->
+    <!-- Battery: the opel mesh is Y-up, so a roll of 1.57 stands it upright -->
     <include>
       <uri>model://opel</uri>
       <name>car1</name>
-      <pose>30 1.5 0 0 0 -1.57</pose>
+      <pose>30 1.5 0 1.57 0 -1.57</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://opel</uri>
       <name>car2</name>
-      <pose>-6.5 -7.7 0 0 0 -1.14</pose>
+      <pose>-6.5 -7.7 0 1.57 0 -1.14</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://opel</uri>
       <name>car3</name>
-      <pose>-6.7 -11 0 0 0 -1.14</pose>
+      <pose>-6.7 -11 0 1.57 0 -1.14</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://opel</uri>
       <name>car4</name>
-      <pose>-6.7 -14.2 0 0 0 -1.14</pose>
+      <pose>-6.7 -14.2 0 1.57 0 -1.14</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://opel</uri>
       <name>car5</name>
-      <pose>-6.7 -20 0 0 0 -1.14</pose>
+      <pose>-6.7 -20 0 1.57 0 -1.14</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://opel</uri>
       <name>car6</name>
-      <pose>-6.7 -23 0 0 0 -1.14</pose>
+      <pose>-6.7 -23 0 1.57 0 -1.14</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://opel</uri>
       <name>car7</name>
-      <pose>-6.7 -28.5 0 0 0 -1.14</pose>
+      <pose>-6.7 -28.5 0 1.57 0 -1.14</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://opel</uri>
       <name>car8</name>
-      <pose>-6.7 -31 0 0 0 -1.14</pose>
+      <pose>-6.7 -31 0 1.57 0 -1.14</pose>
       <static>true</static>
     </include>
 
     <include>
       <uri>model://opel</uri>
       <name>car9</name>
-      <pose>-6.7 -33.5 0 0 0 -1.14</pose>
+      <pose>-6.7 -33.5 0 1.57 0 -1.14</pose>
       <static>true</static>
     </include>
 
@@ -174,6 +172,6 @@
       <uri>model://parking</uri>
       <pose>0 0 0 0 0 -1.5708</pose>
     </include>
-    
+
   </world>
 </sdf>
