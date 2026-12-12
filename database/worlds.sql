@@ -242,6 +242,7 @@ COPY public.worlds (id, name, scene_id) FROM stdin;
 120	Pick And Place SCHUNK SGB 40 World	111
 126	Autopark Gas Station Line	116
 127	Autopark Gas Station Battery	117
+128	Autopark Gas Station Parking	118
 \.
 
 --
@@ -357,6 +358,7 @@ COPY public.worlds_robots (id, world_id, robot_id, poses) FROM stdin;
 110	120	65	{{0.0,0.0,0.9,0.0,0.0,0.0}}
 116	126	8	{{1.54,-54.45,0.004,0.0,0.0,1.5708}}
 117	127	8	{{-1.64,0,0.004,0.0,0.0,-1.5708}}
+118	128	8	{{15.91,-6.3,0.004,0.0,0.0,-1.5708}}
 \.
 
 --
@@ -436,6 +438,7 @@ COPY public.scenes (id, name, launch_file_path, tools_config, ros_version, type,
 111	Pick And Place SCHUNK SGB 40	/opt/jderobot/Launchers/pick_place_sgb40.launch.py	{"rviz":"/opt/jderobot/Launchers/rviz/pick_place_sgb40_harmonic.launch.py"}	ROS2	gz	pick_place.urdf
 116	Autopark Gas Station Line	/opt/jderobot/Launchers/gas_station_line_ackermann.launch.py	{"gzsim":"/opt/jderobot/Launchers/visualization/gas_station.config"}	ROS2	gz	gas_station_line_ackermann.urdf
 117	Autopark Gas Station Battery	/opt/jderobot/Launchers/gas_station_battery_ackermann.launch.py	{"gzsim":"/opt/jderobot/Launchers/visualization/gas_station.config"}	ROS2	gz	gas_station_battery_ackermann.urdf
+118	Autopark Gas Station Parking	/opt/jderobot/Launchers/gas_station_parking_ackermann.launch.py	{"gzsim":"/opt/jderobot/Launchers/visualization/gas_station.config"}	ROS2	gz	gas_station_parking_ackermann.urdf
 \.
 
 --
