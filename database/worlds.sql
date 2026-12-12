@@ -319,7 +319,7 @@ COPY public.worlds_robots (id, world_id, robot_id, poses) FROM stdin;
 80	102	59	{{4.6,0.0,0.0,0.0,0.0,3.1416}}
 81	103	59	{{0.0,0.0,0.0,0.0,0.0,0.0}}
 82	104	59	{{7.0,0.0,0.0,0.0,0.0,3.1416}}
-83	105	24	{{0.0,0.0,0.9,0.0,0.0,0.0}}
+83	105	60	{{0.0,0.0,0.9,0.0,0.0,0.0}}
 \.
 
 --
@@ -451,6 +451,7 @@ COPY public.robots (id, name, launch_file_path, entity, extra_config, model_path
 57	Ur5 Physical	/home/ws/src/CustomRobots/robot_arms/launch/ur5_physical.launch.py	ur5_robotiq	None	robot_arms/models/ur5/ur5_physical.urdf.xacro
 58	Ur3 Camera Servo	/home/ws/src/CustomRobots/robot_arms/launch/ur3_servo.launch.py	ur3_robotiq	sensor:=camera	robot_arms/models/ur3/ur3_servo.urdf.xacro
 59	MMO-500 Harvester	/home/ws/src/CustomRobots/mmo500/launch/mmo500.launch.py	mmo500	namespace:=mmo500 end_effector:=harvest	mmo500/models/mmo500/mmo500.urdf.xacro
+60	Ur5 RBGD	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_robotiq	sensor:=rgbd	robot_arms/models/ur5/ur5.urdf.xacro
 \.
 
 --

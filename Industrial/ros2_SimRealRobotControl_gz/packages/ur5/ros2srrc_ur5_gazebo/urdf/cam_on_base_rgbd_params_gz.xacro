@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+
+    <xacro:property name="cam_base_rgbd_px" value="1.0" />
+    <xacro:property name="cam_base_rgbd_py" value="0.0" />
+    <xacro:property name="cam_base_rgbd_pz" value="1.4" />
+
+    <xacro:property name="cam_base_rgbd_or" value="1.57" />
+    <xacro:property name="cam_base_rgbd_op" value="0.4" />
+    <xacro:property name="cam_base_rgbd_oy" value="3.14" />
+
+    <xacro:property name="parent_base_rgbd" value="base_link" />
+
+</robot>
