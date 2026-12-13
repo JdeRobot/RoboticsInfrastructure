@@ -21,7 +21,7 @@ class rectangularPieceSpawner(Node):
         # CONFIGURACION GENERAL
         # ==========================================
 
-        self.NUM_PIECES = 6
+        self.NUM_PIECES = 10
 
         # Separacion minima aproximada entre centros
         self.MIN_DISTANCE = 0.165
