@@ -48,12 +48,10 @@ class rectangularPieceSpawner(Node):
         # ORIENTACIONES
         # ==========================================
 
-        # Las piezas descansan sobre su cara grande.
-        # Roll = 90 grados.
-        # Pitch = 0 grados.
-        # Yaw = aleatorio entre 0 y 180 grados.
+        # Piezas apoyadas sobre su cara X-Y.
+        # El eje Z (88 mm) queda vertical.
 
-        self.INITIAL_ROLL = math.pi / 2.0
+        self.INITIAL_ROLL = 0.0
         self.INITIAL_PITCH = 0.0
 
         self.MIN_YAW = 0.0
@@ -74,7 +72,7 @@ class rectangularPieceSpawner(Node):
 
         # Altura vertical de la pieza al apoyarla
         # Roll = 90 grados -> PIECE_Y queda vertical
-        self.PIECE_THICKNESS = self.PIECE_Y
+        self.PIECE_THICKNESS = self.PIECE_Z
 
         # Pequeña separación inicial respecto al suelo
         self.SPAWN_CLEARANCE = 0.005
@@ -160,7 +158,7 @@ class rectangularPieceSpawner(Node):
         # El espesor vertical será 70 mm.
 
         half_x = self.PIECE_X / 2.0
-        half_y = self.PIECE_Z / 2.0
+        half_y = self.PIECE_Y / 2.0
 
         # Limites del contenedor
         min_x = self.BOX_CENTER_X - self.BOX_INNER_X / 2.0
