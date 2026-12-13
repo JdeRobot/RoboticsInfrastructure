@@ -20,14 +20,14 @@
         <mass>0.05</mass>
 
         <inertia>
-          <ixx>0.000070833</ixx>
+          <ixx>0.000081667</ixx>
           <ixy>0</ixy>
           <ixz>0</ixz>
 
-          <iyy>0.000092083</iyy>
+          <iyy>0.000058667</iyy>
           <iyz>0</iyz>
 
-          <izz>0.000062083</izz>
+          <izz>0.000046667</izz>
         </inertia>
 
       </inertial>
@@ -40,7 +40,7 @@
 
         <geometry>
           <box>
-            <size>0.100 0.070 0.110</size>
+            <size>0.080 0.056 0.088</size>
           </box>
         </geometry>
 
@@ -54,7 +54,7 @@
 
         <geometry>
           <box>
-            <size>0.100 0.070 0.110</size>
+            <size>0.080 0.056 0.088</size>
           </box>
         </geometry>
 

@@ -24,7 +24,7 @@ class rectangularPieceSpawner(Node):
         self.NUM_PIECES = 10
 
         # Separacion minima aproximada entre centros
-        self.MIN_DISTANCE = 0.165
+        self.MIN_DISTANCE = 0.125
 
         # Intentos para encontrar una posicion libre
         self.MAX_POSITION_ATTEMPTS = 1000
@@ -40,9 +40,9 @@ class rectangularPieceSpawner(Node):
         # DIMENSIONES DE LAS PIEZAS (metros)
         # ==========================================
 
-        self.PIECE_X = 0.100
-        self.PIECE_Y = 0.070
-        self.PIECE_Z = 0.110
+        self.PIECE_X = 0.080
+        self.PIECE_Y = 0.056
+        self.PIECE_Z = 0.088
 
         # ==========================================
         # ORIENTACIONES
