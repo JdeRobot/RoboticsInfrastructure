@@ -21,7 +21,20 @@ class rectangularPieceSpawner(Node):
         # CONFIGURACION GENERAL
         # ==========================================
 
-        self.NUM_PIECES = 15
+        self.NUM_PIECES = 6
+
+        # Separacion minima aproximada entre centros
+        self.MIN_DISTANCE = 0.165
+
+        # Intentos para encontrar una posicion libre
+        self.MAX_POSITION_ATTEMPTS = 1000
+
+        # Semilla aleatoria:
+        # None = posiciones diferentes en cada ejecucion
+        self.RANDOM_SEED = None
+
+        if self.RANDOM_SEED is not None:
+            random.seed(self.RANDOM_SEED)
 
         # ==========================================
         # DIMENSIONES DE LAS PIEZAS (metros)
@@ -32,12 +45,19 @@ class rectangularPieceSpawner(Node):
         self.PIECE_Z = 0.110
 
         # ==========================================
-        # ORIENTACIONES ALEATORIAS
+        # ORIENTACIONES
         # ==========================================
 
-        self.MAX_ROLL_ANGLE = math.radians(20.0)
-        self.MAX_PITCH_ANGLE = math.radians(20.0)
-        self.MAX_YAW_ANGLE = math.pi
+        # Las piezas descansan sobre su cara grande.
+        # Roll = 90 grados.
+        # Pitch = 0 grados.
+        # Yaw = aleatorio entre 0 y 180 grados.
+
+        self.INITIAL_ROLL = math.pi / 2.0
+        self.INITIAL_PITCH = 0.0
+
+        self.MIN_YAW = 0.0
+        self.MAX_YAW = math.pi
 
         # ==========================================
         # DIMENSIONES DEL CONTENEDOR
@@ -52,9 +72,12 @@ class rectangularPieceSpawner(Node):
         # Altura de la superficie interior
         self.FLOOR_Z = 0.78
 
-        # Alturas aleatorias de aparición
-        self.MIN_SPAWN_HEIGHT = 0.14
-        self.MAX_SPAWN_HEIGHT = 0.45
+        # Altura vertical de la pieza al apoyarla
+        # Roll = 90 grados -> PIECE_Y queda vertical
+        self.PIECE_THICKNESS = self.PIECE_Y
+
+        # Pequeña separación inicial respecto al suelo
+        self.SPAWN_CLEARANCE = 0.005
 
         # ==========================================
         # ARCHIVO SDF
@@ -100,6 +123,15 @@ class rectangularPieceSpawner(Node):
 
         self.spawn_all_pieces()
 
+        # Publicar periodicamente los objetos agarrables.
+        # Evita perder la primera publicacion si el HAL
+        # todavia no se ha suscrito al topic.
+
+        self.graspable_timer = self.create_timer(
+            1.0,
+            self.publish_graspable_objects
+        )
+
     # ==============================================
     # PUBLICAR PIEZAS DETECTABLES / AGARRABLES
     # ==============================================
@@ -108,105 +140,141 @@ class rectangularPieceSpawner(Node):
 
         msg = String()
 
-        # Publicar solamente las piezas creadas correctamente
-        msg.data = ",".join(
-            self.pieces.keys()
-        )
+        msg.data = ",".join(self.pieces.keys())
 
         self.graspable_pub.publish(msg)
-
-        self.get_logger().info(
-            f"Graspable objects -> {msg.data}"
-        )
 
     # ==============================================
     # GENERAR POSICIONES DE LAS PIEZAS
     # ==============================================
 
-    
     def generate_positions(self):
 
         positions = []
 
-        # Margen para evitar que las piezas aparezcan
-        # atravesando las paredes del contenedor.
-        # Se utiliza la semidiagonal espacial como margen.
-        margin = math.sqrt(
-            (self.PIECE_X / 2.0) ** 2 +
-            (self.PIECE_Y / 2.0) ** 2 +
-            (self.PIECE_Z / 2.0) ** 2
+        # Dimensiones horizontales de la pieza:
+        #
+        # X = 100 mm
+        # Y = 110 mm (antiguo eje Z)
+        #
+        # El espesor vertical será 70 mm.
+
+        half_x = self.PIECE_X / 2.0
+        half_y = self.PIECE_Z / 2.0
+
+        # Limites del contenedor
+        min_x = self.BOX_CENTER_X - self.BOX_INNER_X / 2.0
+        max_x = self.BOX_CENTER_X + self.BOX_INNER_X / 2.0
+
+        min_y = self.BOX_CENTER_Y - self.BOX_INNER_Y / 2.0
+        max_y = self.BOX_CENTER_Y + self.BOX_INNER_Y / 2.0
+
+        # Radio aproximado de la pieza en planta.
+        # Se utiliza para evitar solapamientos.
+
+        piece_radius = math.sqrt(
+            half_x ** 2 + half_y ** 2
         )
 
-        # Límites de spawn en X e Y
-        min_x = (
-            self.BOX_CENTER_X -
-            self.BOX_INNER_X / 2.0 +
-            margin
-        )
-
-        max_x = (
-            self.BOX_CENTER_X +
-            self.BOX_INNER_X / 2.0 -
-            margin
-        )
-
-        min_y = (
-            self.BOX_CENTER_Y -
-            self.BOX_INNER_Y / 2.0 +
-            margin
-        )
-
-        max_y = (
-            self.BOX_CENTER_Y +
-            self.BOX_INNER_Y / 2.0 -
-            margin
+        min_distance = max(
+            self.MIN_DISTANCE,
+            2.0 * piece_radius + 0.005
         )
 
         for i in range(self.NUM_PIECES):
 
-            # Posición aleatoria dentro de la caja
-            x = random.uniform(min_x, max_x)
-            y = random.uniform(min_y, max_y)
+            placed = False
 
-            # Altura aleatoria
-            z = self.FLOOR_Z + random.uniform(
-                self.MIN_SPAWN_HEIGHT,
-                self.MAX_SPAWN_HEIGHT
-            )
+            for attempt in range(self.MAX_POSITION_ATTEMPTS):
 
-            # Orientación aleatoria en los tres ejes
-            roll = random.uniform(
-                -self.MAX_ROLL_ANGLE,
-                self.MAX_ROLL_ANGLE
-            )
+                yaw = random.uniform(
+                    self.MIN_YAW,
+                    self.MAX_YAW
+                )
 
-            pitch = random.uniform(
-                -self.MAX_PITCH_ANGLE,
-                self.MAX_PITCH_ANGLE
-            )
+                # Dimensiones de la pieza proyectadas
+                # sobre los ejes X e Y del mundo.
 
-            yaw = random.uniform(
-                -self.MAX_YAW_ANGLE,
-                self.MAX_YAW_ANGLE
-            )
+                cos_yaw = abs(math.cos(yaw))
+                sin_yaw = abs(math.sin(yaw))
 
-            positions.append({
-                "x": x,
-                "y": y,
-                "z": z,
-                "roll": roll,
-                "pitch": pitch,
-                "yaw": yaw
-            })
+                extent_x = (
+                    half_x * cos_yaw +
+                    half_y * sin_yaw
+                )
+
+                extent_y = (
+                    half_x * sin_yaw +
+                    half_y * cos_yaw
+                )
+
+                # Posicion aleatoria respetando paredes
+
+                x = random.uniform(
+                    min_x + extent_x,
+                    max_x - extent_x
+                )
+
+                y = random.uniform(
+                    min_y + extent_y,
+                    max_y - extent_y
+                )
+
+                # Comprobar distancia respecto a las
+                # piezas que ya han sido colocadas.
+
+                valid_position = True
+
+                for previous in positions:
+
+                    dx = x - previous["x"]
+                    dy = y - previous["y"]
+
+                    distance = math.sqrt(
+                        dx ** 2 + dy ** 2
+                    )
+
+                    if distance < min_distance:
+                        valid_position = False
+                        break
+
+                if not valid_position:
+                    continue
+
+                # Altura inicial:
+                # centro de la pieza + pequeño margen.
+
+                z = (
+                    self.FLOOR_Z +
+                    self.PIECE_THICKNESS / 2.0 +
+                    self.SPAWN_CLEARANCE
+                )
+
+                positions.append({
+                    "x": x,
+                    "y": y,
+                    "z": z,
+                    "roll": self.INITIAL_ROLL,
+                    "pitch": self.INITIAL_PITCH,
+                    "yaw": yaw
+                })
+
+                placed = True
+                break
+
+            if not placed:
+
+                self.get_logger().warning(
+                    f"Could not find a free position "
+                    f"for piece {i}. Skipping."
+                )
 
         return positions
-
 
     # ==============================================
     # SPAWNEAR UNA PIEZA
     # ==============================================
 
-    
     def spawn_piece(self, name, position):
 
         x = position["x"]
@@ -287,24 +355,20 @@ class rectangularPieceSpawner(Node):
 
         return True
 
-
     # ==============================================
     # SPAWNEAR TODAS LAS PIEZAS
     # ==============================================
 
-    
     def spawn_all_pieces(self):
 
         self.get_logger().info(
             f"Starting spawn of {self.NUM_PIECES} pieces."
         )
 
-        # Generar posiciones y orientaciones aleatorias
         positions = self.generate_positions()
 
         self.get_logger().info(
-            "Spawning pieces with random positions "
-            "and orientations."
+            f"Generated {len(positions)} valid positions."
         )
 
         for i, position in enumerate(positions):
@@ -316,14 +380,15 @@ class rectangularPieceSpawner(Node):
                 position
             )
 
-        # Publicar los nombres de las piezas creadas
+            # Pequeña pausa entre spawns
+            time.sleep(0.2)
+
         self.publish_graspable_objects()
 
         self.get_logger().info(
             f"Spawn completed: {self.counter}/"
             f"{self.NUM_PIECES} pieces."
         )
-
 
 
 # ==============================================
