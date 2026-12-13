@@ -40,13 +40,17 @@ def generate_test_description():
         "turtlebot3_burger.launch.py",
     )
 
-    # Start headless Gazebo simulation
+    world_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "empty_sensors.sdf"
+    )
+
+    # Start headless Gazebo simulation with Sensors system enabled
     gazebo_server = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(ros_gz_sim, "launch", "gz_sim.launch.py")
         ),
         launch_arguments={
-            "gz_args": "-r -s -v4 empty.sdf",
+            "gz_args": f"-r -s -v4 {world_path}",
             "on_exit_shutdown": "true",
         }.items(),
     )
