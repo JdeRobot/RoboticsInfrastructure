@@ -138,6 +138,16 @@ int main(int argc, char **argv)
       param_ROB_GROUP.c_str()
   );
 
+  // MoveGroupInterface gets its own node and executor so the blocking timer callback cannot starve it
+  auto moveit_node = std::make_shared<rclcpp::Node>(
+      "moveit_helper_node_robpose",
+      rclcpp::NodeOptions().automatically_declare_parameters_from_overrides(true)
+  );
+
+  rclcpp::executors::SingleThreadedExecutor executor;
+  executor.add_node(moveit_node);
+  std::thread([&executor]() { executor.spin(); }).detach();
+
   // === MOVEIT ===
   using moveit::planning_interface::MoveGroupInterface;
   // MoveIt gets its own node and thread, the timer blocks while it waits for joint states

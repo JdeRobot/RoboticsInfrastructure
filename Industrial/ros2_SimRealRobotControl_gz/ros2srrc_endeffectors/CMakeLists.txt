@@ -45,8 +45,12 @@ install(
     
     robotiq_2f85
     robotiq_hande
-    
-  DESTINATION 
+
+    dobot_gripper
+    onrobot_rg2
+    schunk_sgb40
+
+  DESTINATION
     share/${PROJECT_NAME}
 )
 

@@ -620,7 +620,6 @@ COPY public.worlds (id, name, scene_id) FROM stdin;
 82	Visual Lander	78
 83	Visual Lander Circuit	79
 84	Follow Turtlebot	80
-100	Laser Mapping TurtleBot3 Burger Physical	92
 \.
 
 
@@ -674,7 +673,7 @@ COPY public.worlds_robots (id, world_id, robot_id, poses) FROM stdin;
 42	68	19	{{0.0,0.0,0.0,0.0,0.0,0.0}}
 43	69	20	{{0.0,0.0,0.0,0.0,0.0,0.0}}
 44	70	24	{{0.0,0.0,0.9,0.0,0.0,0.0}}
-45	71	26	{{-0.4,-0.5,0.8,0.0,0.0,0.0}}
+45	71	26	{{0.0,-0.85,0.8,0.0,0.0,0.0}}
 46	72	11	{{0,5,0,0.0,0.0,0.0}}
 47	72	32	{{8,5,0,0.0,0.0,0.0}}
 48	73	11	{{0.0,44.0,0.3,0.0,0.0,-1.57}}

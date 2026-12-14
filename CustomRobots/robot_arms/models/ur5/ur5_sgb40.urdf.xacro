@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<robot name="ur5"
+  xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="name" default="ur"/>
+  <xacro:arg name="ur_type" default="ur5"/>
+  <xacro:arg name="prefix" default=""/>
+  <xacro:arg name="use_fake_hardware" default="false"/>
+  <xacro:arg name="fake_sensor_commands" default="false"/>
+  <xacro:arg name="sim_gazebo" default="false"/>
+  <xacro:arg name="sim_gz" default="true"/>
+  <xacro:arg name="simulation_controllers" default=""/>
+
+  <xacro:include filename="$(find custom_robots)/models/ur5/ur.urdf.xacro" />
+  <xacro:include filename="$(find ros2srrc_endeffectors)/schunk_sgb40/urdf/schunk_sgb40_macro.urdf.xacro" />
+  <xacro:include filename="$(find ros2srrc_endeffectors)/schunk_sgb40/urdf/schunk_sgb40.ros2_control.xacro" />
+  <xacro:include filename="$(find custom_robots)/models/ur5/ur.ros2_control.xacro" />
+
+  <!-- Gripper on the 3D printed side adapter, it sticks out along tool0 x -->
+  <xacro:schunk_sgb40 prefix="" parent="tool0">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:schunk_sgb40>
+
+  <!-- Grasp point, tip of the MoveIt arm group so the HAL poses are where the object is grabbed -->
+  <!-- Its z points along the fingers and its x is the opening axis, like tool0 with the Robotiq -->
+  <link name="sgb_tcp"/>
+  <joint name="sgb_tcp_joint" type="fixed">
+    <origin xyz="${sgb_tcp_x} 0 ${sgb_tcp_z}" rpy="${pi/2} 0 ${pi/2}"/>
+    <parent link="tool0"/>
+    <child link="sgb_tcp"/>
+  </joint>
+
+  <!-- ros2_control GRIPPER -->
+  <xacro:schunk_sgb40_ros2_control name="schunk" prefix=""/>
+
+  <!-- ros2_control UR5 -->
+  <xacro:ur_ros2_control name="ur" prefix="" sim_gz="true" use_fake_hardware="false" script_filename="" output_recipe_filename="" input_recipe_filename="" tf_prefix="" hash_kinematics="" robot_ip="0.0.0.0" />
+
+</robot>
