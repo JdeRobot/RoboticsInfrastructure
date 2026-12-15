@@ -31,6 +31,8 @@
 // RobMove.cpp:
 
 // Required to include ROS2 and ROS2 Action Server:
+#include <algorithm>
+#include <cmath>
 #include "rclcpp/rclcpp.hpp"
 #include "rclcpp_action/rclcpp_action.hpp"
 
@@ -48,7 +50,25 @@
 #include <geometry_msgs/msg/pose.hpp>
 
 // Declaration of GLOBAL VARIABLE --> MoveIt!2 Interface:
-moveit::planning_interface::MoveGroupInterface move_group_interface_ROB = moveit::planning_interface::MoveGroupInterface(nullptr,"");
+std::shared_ptr<moveit::planning_interface::MoveGroupInterface> move_group_interface_ROB;
+
+// The controller reports success when the trajectory time is over but the arm may still be moving
+void wait_until_settled(const rclcpp::Clock::SharedPtr & clock)
+{
+    std::vector<double> prev = move_group_interface_ROB->getCurrentJointValues();
+    for (int i = 0; i < 40; ++i) {
+        clock->sleep_for(rclcpp::Duration::from_seconds(0.05));
+        std::vector<double> cur = move_group_interface_ROB->getCurrentJointValues();
+        double delta = 0.0;
+        for (size_t j = 0; j < cur.size() && j < prev.size(); ++j) {
+            delta = std::max(delta, std::abs(cur[j] - prev[j]));
+        }
+        prev = cur;
+        if (delta < 0.0005) {
+            return;
+        }
+    }
+}
 
 // Declaration of GLOBAL VARIABLE --> ROBOT PARAMETER:
 std::string param_ROB = "none";
@@ -63,7 +83,7 @@ std::string RES = "none";
 moveit::planning_interface::MoveGroupInterface::Plan plan_ROB() {
 
     moveit::planning_interface::MoveGroupInterface::Plan my_plan;
-    bool success = (move_group_interface_ROB.plan(my_plan) == moveit::core::MoveItErrorCode::SUCCESS);
+    bool success = (move_group_interface_ROB->plan(my_plan) == moveit::core::MoveItErrorCode::SUCCESS);
 
     // Execute the plan
     if (success)
@@ -106,9 +126,14 @@ public:
             param_ROB_GROUP.c_str()
         );
 
+        // The action name is a parameter because a launch remap of a fully qualified action name is ignored
+        this->declare_parameter("ACTION_NAME", "/Robmove");
+        std::string action_name = this->get_parameter("ACTION_NAME").as_string();
+        RCLCPP_INFO(this->get_logger(), "ACTION_NAME received -> %s", action_name.c_str());
+
         action_server_ = rclcpp_action::create_server<Robmove>(
             this,
-            "/Robmove",
+            action_name,
             std::bind(&ActionServer::handle_goal, this, std::placeholders::_1, std::placeholders::_2),
             std::bind(&ActionServer::handle_cancel, this, std::placeholders::_1),
             std::bind(&ActionServer::handle_accepted, this, std::placeholders::_1)
@@ -140,16 +165,18 @@ private:
     rclcpp_action::CancelResponse handle_cancel(const std::shared_ptr<GoalHandle> goal_handle)
     {
         RCLCPP_INFO(this->get_logger(), "Received a cancel request.");
-        move_group_interface_ROB.stop();
+        move_group_interface_ROB->stop();
         (void)goal_handle;
         return rclcpp_action::CancelResponse::ACCEPT;
     }
 
     void execute(const std::shared_ptr<GoalHandle> goal_handle)
     {
+        // Plan from a still arm since contacts may push it after the previous motion
+        wait_until_settled(this->get_clock());
 
         // 0. INFORMATION -> Current Robot Pose:
-        auto CP_INFO = move_group_interface_ROB.getCurrentPose();
+        auto CP_INFO = move_group_interface_ROB->getCurrentPose();
         RCLCPP_INFO(get_logger(), "INFORMATION -> Current Robot Pose:");
         RCLCPP_INFO(get_logger(), "POSITION -> (x: %.3f, y: %.3f, z: %.3f)", CP_INFO.pose.position.x, CP_INFO.pose.position.y, CP_INFO.pose.position.z);
         RCLCPP_INFO(get_logger(), "ORIENTATION -> (qx: %.3f, qy: %.3f, qz: %.3f, qw: %.3f)", CP_INFO.pose.orientation.x, CP_INFO.pose.orientation.y, CP_INFO.pose.orientation.z, CP_INFO.pose.orientation.w);
@@ -164,7 +191,7 @@ private:
 
         moveit::planning_interface::MoveGroupInterface::Plan MyPlan;
 
-        auto CURRENT_POSE = move_group_interface_ROB.getCurrentPose();
+        auto CURRENT_POSE = move_group_interface_ROB->getCurrentPose();
 
         geometry_msgs::msg::Pose TARGET_POSE;
         TARGET_POSE.position.x = GOAL->x;
@@ -175,22 +202,22 @@ private:
         TARGET_POSE.orientation.z = GOAL->qz;
         TARGET_POSE.orientation.w = GOAL->qw;
 
-        move_group_interface_ROB.setPoseTarget(TARGET_POSE);
+        move_group_interface_ROB->setPoseTarget(TARGET_POSE);
 
-        move_group_interface_ROB.setStartStateToCurrentState(); 
+        move_group_interface_ROB->setStartStateToCurrentState(); 
 
-        move_group_interface_ROB.setPlannerId(GOAL->type);
-        move_group_interface_ROB.setMaxVelocityScalingFactor(GOAL->speed);
+        move_group_interface_ROB->setPlannerId(GOAL->type);
+        move_group_interface_ROB->setMaxVelocityScalingFactor(GOAL->speed);
 
         MyPlan = plan_ROB();
 
         if (RES == "PLANNING: OK"){
             robot_trajectory::RobotTrajectory rt(
-                move_group_interface_ROB.getRobotModel(),
+                move_group_interface_ROB->getRobotModel(),
                 param_ROB_GROUP
             );
 
-            moveit::core::RobotStatePtr current_state = move_group_interface_ROB.getCurrentState();
+            moveit::core::RobotStatePtr current_state = move_group_interface_ROB->getCurrentState();
 
             rt.setRobotTrajectoryMsg(
                 *current_state,
@@ -206,7 +233,7 @@ private:
 
             rt.getRobotTrajectoryMsg(MyPlan.trajectory);
 
-            bool ExecSUCCESS = (move_group_interface_ROB.execute(MyPlan) == moveit::core::MoveItErrorCode::SUCCESS);
+            bool ExecSUCCESS = (move_group_interface_ROB->execute(MyPlan) == moveit::core::MoveItErrorCode::SUCCESS);
 
             if (goal_handle->is_canceling()) {
                 RCLCPP_INFO(this->get_logger(), "ROBOT MOVEMENT (%s) has been CANCELED.", GOAL->type.c_str());
@@ -217,6 +244,7 @@ private:
             } 
 
             if (ExecSUCCESS){
+                wait_until_settled(this->get_clock());
                 RCLCPP_INFO(this->get_logger(), "ROBOT MOVEMENT (%s) successfully executed.", GOAL->type.c_str());
                 RESULT->success = true;
                 RESULT->message = "RobMove: SUCCESS";
@@ -237,7 +265,7 @@ private:
 
         RES = "none";
 
-        move_group_interface_ROB.setStartStateToCurrentState(); 
+        move_group_interface_ROB->setStartStateToCurrentState(); 
 
     }
 
@@ -283,10 +311,10 @@ int main(int argc, char **argv)
 
     using moveit::planning_interface::MoveGroupInterface;
 
-    move_group_interface_ROB = MoveGroupInterface(moveit_node, param_ROB_GROUP);
+    move_group_interface_ROB = std::make_shared<MoveGroupInterface>(moveit_node, param_ROB_GROUP);
 
-    move_group_interface_ROB.setMaxVelocityScalingFactor(1.0);
-    move_group_interface_ROB.setMaxAccelerationScalingFactor(1.0);
+    move_group_interface_ROB->setMaxVelocityScalingFactor(1.0);
+    move_group_interface_ROB->setMaxAccelerationScalingFactor(1.0);
 
     RCLCPP_INFO(logger, "MoveGroupInterface object created for ROBOT: %s", param_ROB_GROUP.c_str());
 
