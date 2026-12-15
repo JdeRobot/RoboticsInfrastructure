@@ -31,6 +31,9 @@
   diff_drive_controller:
     ros__parameters:
 
+      # This node also reads it, without it the odometry aborts at startup
+      namespace: ""
+
       odometry:
         publish_tf: true
         use_imu: true

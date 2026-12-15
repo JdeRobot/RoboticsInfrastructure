@@ -292,6 +292,7 @@ COPY public.robots (id, name, launch_file_path, entity, extra_config, model_path
 61	Ur5 OnRobot RG2	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_rg2	end_effector:=onrobot_rg2	robot_arms/models/ur5/ur5_rg2.urdf.xacro
 62	Mir100 Laser Mapping	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=low namespace:=do150	mir100/models/mir100/mir100.urdf.xacro
 65	Ur5 SCHUNK SGB 40	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_sgb40	end_effector:=schunk_sgb40	robot_arms/models/ur5/ur5_sgb40.urdf.xacro
+66	TurtleBot3 Burger Physical Laser Mapping	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger_physical.launch.py	turtlebot3	namespace:=do150	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
 \.
 
 
@@ -963,10 +964,8 @@ COPY public.worlds_robots (id, world_id, robot_id, poses) FROM stdin;
 102	115	61	{{0.0,0.0,0.9,0.0,0.0,0.0}}
 103	116	62	{{0.0,0.0,0.1,0.0,0.0,0.0}}
 110	120	65	{{0.0,0.0,0.9,0.0,0.0,0.0}}
-112	121	58	{{0.0,0.0,0.0,0.0,0.0,0.0}}
+112	121	66	{{0.0,0.0,0.0,0.0,0.0,0.0}}
 \.
-
--- TODO:Check for robot in 112 121 58. It does not point towards the turtlebot robot
 
 
 --
