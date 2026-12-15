@@ -47,6 +47,8 @@
 #include "ros2srrc_execution/moveg.h"
 
 // Include RCLCPP and RCLCPP_ACTION:
+#include <algorithm>
+#include <cmath>
 #include "rclcpp/rclcpp.hpp"
 #include "rclcpp_action/rclcpp_action.hpp"
 
@@ -82,6 +84,24 @@ std::string param_ROB_GROUP = "none";
 // Declaration of GLOBAL VARIABLES --> MoveIt!2 Interface:
 std::shared_ptr<moveit::planning_interface::MoveGroupInterface> move_group_interface_ROB;
 std::shared_ptr<moveit::planning_interface::MoveGroupInterface> move_group_interface_EE;
+
+// The controller reports success when the trajectory time is over but the arm may still be moving
+void wait_until_settled(const rclcpp::Clock::SharedPtr & clock)
+{
+    std::vector<double> prev = move_group_interface_ROB->getCurrentJointValues();
+    for (int i = 0; i < 40; ++i) {
+        clock->sleep_for(rclcpp::Duration::from_seconds(0.05));
+        std::vector<double> cur = move_group_interface_ROB->getCurrentJointValues();
+        double delta = 0.0;
+        for (size_t j = 0; j < cur.size() && j < prev.size(); ++j) {
+            delta = std::max(delta, std::abs(cur[j] - prev[j]));
+        }
+        prev = cur;
+        if (delta < 0.0005) {
+            return;
+        }
+    }
+}
 
 // Declaration of GLOBAL VARIABLES --> JointModelGroup:
 const moveit::core::JointModelGroup* joint_model_group_ROB;
@@ -265,6 +285,11 @@ private:
         // ===== ACTION EXECUTION ===== //
         moveit::planning_interface::MoveGroupInterface::Plan MyPlan;
 
+        // Plan from a still arm since contacts may push it after the previous motion
+        if (move_group_interface_ROB) {
+            wait_until_settled(this->get_clock());
+        }
+
         if (action == "MoveJ" && param_ROB != "none"){
 
             // 1. Define JP VECTOR:
@@ -441,6 +466,7 @@ private:
             } 
 
             if (ExecSUCCESS){
+                wait_until_settled(this->get_clock());
                 RCLCPP_INFO(this->get_logger(), "%s - %s: Movement executed!", param_ROB.c_str(), action.c_str());
                 result->result = action + ":SUCCESS";
                 goal_handle->succeed(result);

@@ -31,6 +31,8 @@
 // RobMove.cpp:
 
 // Required to include ROS2 and ROS2 Action Server:
+#include <algorithm>
+#include <cmath>
 #include "rclcpp/rclcpp.hpp"
 #include "rclcpp_action/rclcpp_action.hpp"
 
@@ -49,6 +51,24 @@
 
 // Declaration of GLOBAL VARIABLE --> MoveIt!2 Interface:
 std::shared_ptr<moveit::planning_interface::MoveGroupInterface> move_group_interface_ROB;
+
+// The controller reports success when the trajectory time is over but the arm may still be moving
+void wait_until_settled(const rclcpp::Clock::SharedPtr & clock)
+{
+    std::vector<double> prev = move_group_interface_ROB->getCurrentJointValues();
+    for (int i = 0; i < 40; ++i) {
+        clock->sleep_for(rclcpp::Duration::from_seconds(0.05));
+        std::vector<double> cur = move_group_interface_ROB->getCurrentJointValues();
+        double delta = 0.0;
+        for (size_t j = 0; j < cur.size() && j < prev.size(); ++j) {
+            delta = std::max(delta, std::abs(cur[j] - prev[j]));
+        }
+        prev = cur;
+        if (delta < 0.0005) {
+            return;
+        }
+    }
+}
 
 // Declaration of GLOBAL VARIABLE --> ROBOT PARAMETER:
 std::string param_ROB = "none";
@@ -152,6 +172,8 @@ private:
 
     void execute(const std::shared_ptr<GoalHandle> goal_handle)
     {
+        // Plan from a still arm since contacts may push it after the previous motion
+        wait_until_settled(this->get_clock());
 
         // 0. INFORMATION -> Current Robot Pose:
         auto CP_INFO = move_group_interface_ROB->getCurrentPose();
@@ -222,6 +244,7 @@ private:
             } 
 
             if (ExecSUCCESS){
+                wait_until_settled(this->get_clock());
                 RCLCPP_INFO(this->get_logger(), "ROBOT MOVEMENT (%s) successfully executed.", GOAL->type.c_str());
                 RESULT->success = true;
                 RESULT->message = "RobMove: SUCCESS";
