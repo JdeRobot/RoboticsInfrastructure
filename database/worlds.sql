@@ -502,7 +502,7 @@ COPY public.scenes_supported_tools (id, scene_id, tool_id, config) FROM stdin;
 114	49	console	None
 115	49	web_gui	None
 116	49	state_monitor	None
-117	49	simulator	None
+117	49	simulator	/opt/jderobot/Launchers/visualization/monaco_circuit.config
 118	49	rviz	None
 119	55	console	None
 120	55	web_gui	None
