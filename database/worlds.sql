@@ -269,7 +269,30 @@ COPY public.robots (id, name, launch_file_path, entity, extra_config, model_path
 37	Mir100 Low Noise	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=low namespace:=mir100	mir100/models/mir100/mir100.urdf.xacro
 38	Mir100 Medium Noise	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=med namespace:=mir100	mir100/models/mir100/mir100.urdf.xacro
 39	Mir100 High Noise	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=high namespace:=mir100	mir100/models/mir100/mir100.urdf.xacro
-58	TurtleBot3 Burger Physical Laser Mapping	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger_physical.launch.py	turtlebot3	namespace:=do150	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
+40	XLeRobot	/home/ws/src/CustomRobots/xlerobot/launch/xlerobot.launch.py	xlerobot	namespace:=logistic_robot	xlerobot/models/xlerobot/xlerobot.urdf.xacro
+41	MMO-500	/home/ws/src/CustomRobots/mmo500/launch/mmo500.launch.py	mmo500	namespace:=mmo500	mmo500/models/mmo500/mmo500.urdf.xacro
+42	Mir100 Physical	/home/ws/src/CustomRobots/mir100/launch/mir100_physical.launch.py	mir100	namespace:=mir100	mir100/models/mir100/mir100.urdf.xacro
+44	Turtlebot 3 Burger	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger.launch.py	turtlebot3	sensor:=laser namespace:=turtlebot3	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
+45	Turtlebot 3 Burger Camera	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger.launch.py	turtlebot3	sensor:=camera namespace:=turtlebot3	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
+46	Turtlebot 3 Burger Low Noise	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger.launch.py	turtlebot3	sensor:=laser noise:=low namespace:=turtlebot3	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
+47	Turtlebot 3 Burger Medium Noise	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger.launch.py	turtlebot3	sensor:=laser noise:=med namespace:=turtlebot3	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
+48	Turtlebot 3 Burger High Noise	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger.launch.py	turtlebot3	sensor:=laser noise:=high namespace:=turtlebot3	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
+49	Turtlebot 3 Burger Camera Low Noise	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger.launch.py	turtlebot3	sensor:=camera noise:=low namespace:=turtlebot3	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
+50	Turtlebot 3 Burger Laser Mapping	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger.launch.py	turtlebot3	sensor:=laser noise:=low namespace:=do150	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
+51	Turtlebot 3 Burger Montecarlo	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger.launch.py	turtlebot3	sensor:=laser noise:=low namespace:=vacuum_cleaner	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
+52	Dobot Magician Physical	/home/ws/src/CustomRobots/robot_arms/launch/dobot_magician_physical.launch.py	dobot_magician_suction_cup	end_effector:=suction_cup	robot_arms/models/dobot_magician/dobot_magician.urdf.xacro
+53	Dobot Magician	/home/ws/src/CustomRobots/robot_arms/launch/dobot_magician.launch.py	dobot_magician_gripper	None	robot_arms/models/dobot_magician/dobot_magician.urdf.xacro
+54	Dobot Magician Suction Cup	/home/ws/src/CustomRobots/robot_arms/launch/dobot_magician.launch.py	dobot_magician_suction_cup	end_effector:=suction_cup	robot_arms/models/dobot_magician/dobot_magician.urdf.xacro
+55	myAGV mechArm	/home/ws/src/CustomRobots/myagv_mecharm/launch/myagv_mecharm.launch.py	myagv_mecharm	namespace:=myagv_mecharm	myagv_mecharm/models/myagv_mecharm/myagv_mecharm.urdf.xacro
+56	myAGV myCobot	/home/ws/src/CustomRobots/myagv_mycobot/launch/myagv_mycobot.launch.py	myagv_mycobot	namespace:=myagv_mycobot	myagv_mycobot/models/myagv_mycobot/myagv_mycobot.urdf.xacro
+57	Ur5 Physical	/home/ws/src/CustomRobots/robot_arms/launch/ur5_physical.launch.py	ur5_robotiq	None	robot_arms/models/ur5/ur5_physical.urdf.xacro
+58	Ur3 Camera Servo	/home/ws/src/CustomRobots/robot_arms/launch/ur3_servo.launch.py	ur3_robotiq	sensor:=camera	robot_arms/models/ur3/ur3_servo.urdf.xacro
+59	MMO-500 Harvester	/home/ws/src/CustomRobots/mmo500/launch/mmo500.launch.py	mmo500	namespace:=mmo500 end_effector:=harvest	mmo500/models/mmo500/mmo500.urdf.xacro
+60	F1 Pursuit Rival	/home/ws/src/CustomRobots/f1/launch/f1.launch.py	f1_rival	mode:=holo sensor:=none namespace:=f1_rival color:=blue	f1/models/f1/f1.urdf.xacro
+61	Ur5 OnRobot RG2	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_rg2	end_effector:=onrobot_rg2	robot_arms/models/ur5/ur5_rg2.urdf.xacro
+62	Mir100 Laser Mapping	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=low namespace:=do150	mir100/models/mir100/mir100.urdf.xacro
+65	Ur5 SCHUNK SGB 40	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_sgb40	end_effector:=schunk_sgb40	robot_arms/models/ur5/ur5_sgb40.urdf.xacro
+66	TurtleBot3 Burger Physical Laser Mapping	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger_physical.launch.py	turtlebot3	namespace:=do150	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
 \.
 
 
@@ -320,7 +343,35 @@ COPY public.scenes (id, name, launch_file_path, ros_version, type, model_path) F
 78	Visual Lander	/opt/jderobot/Launchers/visual_lander.launch.py	ROS2	gz	visual_lander.urdf
 79	Visual Lander Circuit	/opt/jderobot/Launchers/visual_lander_circuit.launch.py	ROS2	gz	visual_lander.urdf
 80	Follow Turtlebot	/opt/jderobot/Launchers/follow_turtlebot.launch.py	ROS2	gz	follow_turtlebot.urdf
-92	TurtleBot3 Burger Physical	/opt/jderobot/Launchers/physical.launch.py	ROS2	physical	turtlebot3_burger.urdf
+81	XLeRobot Home	/opt/jderobot/Launchers/xlerobot_home.launch.py	ROS2	gz	xlerobot_home.urdf
+82	Mobile Manipulation Warehouse	/opt/jderobot/Launchers/mobile_manipulation_warehouse.launch.py	ROS2	gz	mobile_manipulation_warehouse.urdf
+83	Mir100 Physical	/opt/jderobot/Launchers/physical.launch.py	ROS2	physical	mir100.urdf
+84	Vacuums Party House	/opt/jderobot/Launchers/vacuum_party_house.launch.py	ROS2	gz	small_house.urdf
+85	Vacuums Party House with cat	/opt/jderobot/Launchers/vacuum_party_house_cat.launch.py	ROS2	gz	small_house.urdf
+86	Dobot Magician Physical	/opt/jderobot/Launchers/physical.launch.py	ROS2	physical	dobot_pick_place.urdf
+87	Dobot Pick And Place	/opt/jderobot/Launchers/dobot_pick_place.launch.py	ROS2	gz	dobot_pick_place.urdf
+88	Dobot Suction Cup Pick And Place	/opt/jderobot/Launchers/dobot_suction_cup_pick_place.launch.py	ROS2	gz	dobot_pick_place.urdf
+89	Warehouse Delivery	/opt/jderobot/Launchers/warehouse_delivery.launch.py	ROS2	gz	warehouse_delivery.urdf
+90	XLeRobot Warehouse	/opt/jderobot/Launchers/xlerobot_warehouse.launch.py	ROS2	gz	xlerobot_warehouse.urdf
+91	Ur5 Physical	/opt/jderobot/Launchers/physical.launch.py	ROS2	physical	pick_place.urdf
+92	Conveyor	/opt/jderobot/Launchers/sausage_exercise_servo.launch.py	ROS2	gz	sausage_exercise_servo.urdf
+93	Warehouse 1 Nav2	/opt/jderobot/Launchers/warehouse1_nav2.launch.py	ROS2	gz	warehouse1.urdf
+94	Tomato Greenhouse	/opt/jderobot/Launchers/tomato_greenhouse.launch.py	ROS2	gz	tomato_greenhouse.urdf
+95	Tomato Harvest Bench	/opt/jderobot/Launchers/tomato_harvest_bench.launch.py	ROS2	gz	tomato_harvest_bench.urdf
+96	Tomato Greenhouse Big	/opt/jderobot/Launchers/tomato_greenhouse_big.launch.py	ROS2	gz	tomato_greenhouse_big.urdf
+97	F1 Pursuit Simple Easy	/opt/jderobot/Launchers/f1_pursuit_simple_easy.launch.py	ROS2	gz	simple_circuit.urdf
+98	F1 Pursuit Simple Medium	/opt/jderobot/Launchers/f1_pursuit_simple_medium.launch.py	ROS2	gz	simple_circuit.urdf
+99	F1 Pursuit Simple Hard	/opt/jderobot/Launchers/f1_pursuit_simple_hard.launch.py	ROS2	gz	simple_circuit.urdf
+100	Mobile Manipulation Warehouse Nav2	/opt/jderobot/Launchers/mobile_manipulation_warehouse_nav2.launch.py	ROS2	gz	mobile_manipulation_warehouse.urdf
+101	F1 Pursuit Montreal Easy	/opt/jderobot/Launchers/f1_pursuit_montreal_easy.launch.py	ROS2	gz	montreal_line.urdf
+102	F1 Pursuit Montreal Medium	/opt/jderobot/Launchers/f1_pursuit_montreal_medium.launch.py	ROS2	gz	montreal_line.urdf
+103	F1 Pursuit Montreal Hard	/opt/jderobot/Launchers/f1_pursuit_montreal_hard.launch.py	ROS2	gz	montreal_line.urdf
+104	F1 Pursuit Montmelo Easy	/opt/jderobot/Launchers/f1_pursuit_montmelo_easy.launch.py	ROS2	gz	montmelo_line.urdf
+105	F1 Pursuit Montmelo Medium	/opt/jderobot/Launchers/f1_pursuit_montmelo_medium.launch.py	ROS2	gz	montmelo_line.urdf
+106	F1 Pursuit Montmelo Hard	/opt/jderobot/Launchers/f1_pursuit_montmelo_hard.launch.py	ROS2	gz	montmelo_line.urdf
+107	Pick And Place OnRobot RG2	/opt/jderobot/Launchers/pick_place_rg2.launch.py	ROS2	gz	pick_place.urdf
+111	Pick And Place SCHUNK SGB 40	/opt/jderobot/Launchers/pick_place_sgb40.launch.py	ROS2	gz	pick_place.urdf
+112	TurtleBot3 Burger Physical	/opt/jderobot/Launchers/physical.launch.py	ROS2	physical	turtlebot3_burger.urdf
 \.
 
 
@@ -538,9 +589,151 @@ COPY public.scenes_supported_tools (id, scene_id, tool_id, config) FROM stdin;
 206	80	state_monitor	None
 207	80	simulator	/opt/jderobot/Launchers/visualization/follow_turtlebot.config
 208	80	rviz	None
-209	92	console	None
-210	92	web_gui	None
-211	92	state_monitor	None
+214	81	console	None
+215	81	web_gui	None
+216	81	state_monitor	None
+217	81	simulator	/opt/jderobot/Launchers/visualization/xlerobot_home.config
+218	81	rviz	None
+219	82	console	None
+220	82	web_gui	None
+221	82	state_monitor	None
+222	82	simulator	/opt/jderobot/Launchers/visualization/mobile_manipulation_warehouse.config
+223	82	rviz	None
+224	83	console	None
+225	83	web_gui	None
+226	83	state_monitor	None
+227	83	simulator	None
+228	83	rviz	None
+229	84	console	None
+230	84	web_gui	None
+231	84	state_monitor	None
+232	84	simulator	/opt/jderobot/Launchers/visualization/vacuum_party_house.config
+233	84	rviz	None
+234	85	console	None
+235	85	web_gui	None
+236	85	state_monitor	None
+237	85	simulator	/opt/jderobot/Launchers/visualization/vacuum_party_house.config
+238	85	rviz	None
+239	86	console	None
+240	86	web_gui	None
+241	86	state_monitor	None
+242	86	simulator	None
+243	86	rviz	/opt/jderobot/Launchers/rviz/dobot_physical_harmonic.launch.py
+244	87	console	None
+245	87	web_gui	None
+246	87	state_monitor	None
+247	87	simulator	None
+248	87	rviz	/opt/jderobot/Launchers/rviz/dobot_pick_place_harmonic.launch.py
+249	88	console	None
+250	88	web_gui	None
+251	88	state_monitor	None
+252	88	simulator	None
+253	88	rviz	/opt/jderobot/Launchers/rviz/dobot_suction_cup_pick_place_harmonic.launch.py
+254	89	console	None
+255	89	web_gui	None
+256	89	state_monitor	None
+257	89	simulator	/opt/jderobot/Launchers/visualization/warehouse_delivery.config
+258	89	rviz	None
+259	90	console	None
+260	90	web_gui	None
+261	90	state_monitor	None
+262	90	simulator	/opt/jderobot/Launchers/visualization/xlerobot_warehouse.config
+263	90	rviz	None
+264	91	console	None
+265	91	web_gui	None
+266	91	state_monitor	None
+267	91	simulator	None
+268	91	rviz	/opt/jderobot/Launchers/rviz/ur5_physical_harmonic.launch.py
+269	92	console	None
+270	92	web_gui	None
+271	92	state_monitor	None
+272	92	simulator	None
+273	92	rviz	/opt/jderobot/Launchers/rviz/sausage_exercise.launch.py
+274	93	console	None
+275	93	web_gui	None
+276	93	state_monitor	None
+277	93	simulator	/opt/jderobot/Launchers/visualization/amazon_robot_harmonic.config
+278	93	rviz	/opt/jderobot/Launchers/rviz/warehouse1.launch.py
+279	94	console	None
+280	94	web_gui	None
+281	94	state_monitor	None
+282	94	simulator	/opt/jderobot/Launchers/visualization/tomato_greenhouse.config
+283	94	rviz	None
+284	95	console	None
+285	95	web_gui	None
+286	95	state_monitor	None
+287	95	simulator	/opt/jderobot/Launchers/visualization/tomato_harvest_bench.config
+288	95	rviz	None
+289	96	console	None
+290	96	web_gui	None
+291	96	state_monitor	None
+292	96	simulator	/opt/jderobot/Launchers/visualization/tomato_greenhouse_big.config
+293	96	rviz	None
+294	97	console	None
+295	97	web_gui	None
+296	97	state_monitor	None
+297	97	simulator	/opt/jderobot/Launchers/visualization/simple_circuit.config
+298	97	rviz	None
+299	98	console	None
+300	98	web_gui	None
+301	98	state_monitor	None
+302	98	simulator	/opt/jderobot/Launchers/visualization/simple_circuit.config
+303	98	rviz	None
+304	99	console	None
+305	99	web_gui	None
+306	99	state_monitor	None
+307	99	simulator	/opt/jderobot/Launchers/visualization/simple_circuit.config
+308	99	rviz	None
+309	100	console	None
+310	100	web_gui	None
+311	100	state_monitor	None
+312	100	simulator	/opt/jderobot/Launchers/visualization/mobile_manipulation_warehouse.config
+313	100	rviz	/opt/jderobot/Launchers/rviz/mobile_manipulation.launch.py
+314	101	console	None
+315	101	web_gui	None
+316	101	state_monitor	None
+317	101	simulator	/opt/jderobot/Launchers/visualization/montreal_circuit.config
+318	101	rviz	None
+319	102	console	None
+320	102	web_gui	None
+321	102	state_monitor	None
+322	102	simulator	/opt/jderobot/Launchers/visualization/montreal_circuit.config
+323	102	rviz	None
+324	103	console	None
+325	103	web_gui	None
+326	103	state_monitor	None
+327	103	simulator	/opt/jderobot/Launchers/visualization/montreal_circuit.config
+328	103	rviz	None
+329	104	console	None
+330	104	web_gui	None
+331	104	state_monitor	None
+332	104	simulator	/opt/jderobot/Launchers/visualization/montmelo_circuit.config
+333	104	rviz	None
+334	105	console	None
+335	105	web_gui	None
+336	105	state_monitor	None
+337	105	simulator	/opt/jderobot/Launchers/visualization/montmelo_circuit.config
+338	105	rviz	None
+339	106	console	None
+340	106	web_gui	None
+341	106	state_monitor	None
+342	106	simulator	/opt/jderobot/Launchers/visualization/montmelo_circuit.config
+343	106	rviz	None
+344	107	console	None
+345	107	web_gui	None
+346	107	state_monitor	None
+347	107	simulator	None
+348	107	rviz	/opt/jderobot/Launchers/rviz/pick_place_rg2_harmonic.launch.py
+349	111	console	None
+350	111	web_gui	None
+351	111	state_monitor	None
+352	111	simulator	None
+353	111	rviz	/opt/jderobot/Launchers/rviz/pick_place_sgb40_harmonic.launch.py
+354	112	console	None
+355	112	web_gui	None
+356	112	state_monitor	None
+357	112	simulator	None
+358	112	rviz	None
 \.
 
 
@@ -624,7 +817,40 @@ COPY public.worlds (id, name, scene_id) FROM stdin;
 82	Visual Lander	78
 83	Visual Lander Circuit	79
 84	Follow Turtlebot	80
-100	Laser Mapping TurtleBot3 Burger Physical	92
+85	XLeRobot Warehouse	90
+86	XLeRobot Home	81
+87	MMO-500 Warehouse	82
+88	Mir100 Physical	83
+89	Vacuums House Markers Burger	25
+90	Small Laser Mapping Warehouse Burger	33
+91	Vacuums House Burger	24
+92	Warehouse 1 Mir100	58
+93	Vacuums Party House	84
+94	Vacuums Party House with cat	85
+95	Dobot Magician Physical	86
+96	Dobot Pick And Place World	87
+97	Dobot Suction Cup Pick And Place World	88
+98	myAGV mechArm Warehouse Delivery	89
+99	Ur5 Physical	91
+100	Sausage exercise servo	92
+101	Warehouse 1 Nav2 Holo	93
+102	MMO-500 Tomato Greenhouse	94
+103	MMO-500 Tomato Harvest Bench	95
+104	MMO-500 Tomato Greenhouse Big	96
+105	F1 Pursuit Simple Easy	97
+106	F1 Pursuit Simple Medium	98
+107	F1 Pursuit Simple Hard	99
+108	MMO-500 Warehouse Nav2	100
+109	F1 Pursuit Montreal Easy	101
+110	F1 Pursuit Montreal Medium	102
+111	F1 Pursuit Montreal Hard	103
+112	F1 Pursuit Montmelo Easy	104
+113	F1 Pursuit Montmelo Medium	105
+114	F1 Pursuit Montmelo Hard	106
+115	Pick And Place OnRobot RG2 World	107
+116	Small Laser Mapping Warehouse Mir100	33
+120	Pick And Place SCHUNK SGB 40 World	111
+121	Laser Mapping TurtleBot3 Burger Physical	112
 \.
 
 
@@ -696,7 +922,49 @@ COPY public.worlds_robots (id, world_id, robot_id, poses) FROM stdin;
 60	83	11	{{0,-8,0.3,0.0,0.0,0.0}}
 61	84	11	{{0.0,0.0,0.3,0.0,0.0,0.0}}
 62	84	35	{{7.0,-4.0,0.1,0.0,0.0,2.76}}
-78	100	58	{{0.0,0.0,0.0,0.0,0.0,0.0}}
+63	85	40	{{0.0,0.0,0.1,0.0,0.0,0.0}}
+64	86	40	{{-1.6,0.3,0.1,0.0,0.0,3.14}}
+65	87	41	{{0.0,0.0,0.02,0.0,0.0,0.0}}
+66	88	42	{{0.0,0.0,0.0,0.0,0.0,0.0}}
+67	89	49	{{1,-1.5,0.43,0,0,0}}
+68	90	50	{{0.0,0.0,0.0,0.0,0.0,0.0}}
+69	91	51	{{-1,1.5,0,0.0,0.0,0.0}}
+70	92	36	{{0.0,0.0,0.1,0.0,0.0,0.0}}
+71	93	9	{{-1,1.5,0,0.0,0.0,0.0}}
+72	94	9	{{-1,1.5,0,0.0,0.0,0.0}}
+73	95	52	{{0.0,0.0,0.131305,0.0,0.0,0.0}}
+74	96	53	{{0.0,0.0,0.131305,0.0,0.0,0.0}}
+75	97	54	{{0.0,0.0,0.131305,0.0,0.0,0.0}}
+76	98	55	{{1.0,0.0,0.01,0.0,0.0,0.0}}
+77	99	57	{{0.0,0.0,0.0,0.0,0.0,0.0}}
+78	100	58	{{0.4,-0.4,0.8,0.0,0.0,1.5708}}
+79	101	13	{{0.0,0.0,0.1,0.0,0.0,0.0}}
+80	102	59	{{4.6,0.0,0.0,0.0,0.0,3.1416}}
+81	103	59	{{0.0,0.0,0.0,0.0,0.0,0.0}}
+82	104	59	{{7.0,0.0,0.0,0.0,0.0,3.1416}}
+83	105	2	{{53.462,-10.734,0.004,0,0,-1.57}}
+84	105	60	{{-51.936,-1.368,0.004,0,0,1.2747}}
+85	106	2	{{53.462,-10.734,0.004,0,0,-1.57}}
+86	106	60	{{-51.936,-1.368,0.004,0,0,1.2747}}
+87	107	2	{{53.462,-10.734,0.004,0,0,-1.57}}
+88	107	60	{{-51.936,-1.368,0.004,0,0,1.2747}}
+89	108	41	{{0.0,0.0,0.02,0.0,0.0,0.0}}
+90	109	2	{{-200.88,-90.72,0.0,0.0,0.0,-2.83}}
+91	109	60	{{146.418,78.667,0.004,0,0,-0.1215}}
+92	110	2	{{-200.88,-90.72,0.0,0.0,0.0,-2.83}}
+93	110	60	{{146.418,78.667,0.004,0,0,-0.1215}}
+94	111	2	{{-200.88,-90.72,0.0,0.0,0.0,-2.83}}
+95	111	60	{{146.418,78.667,0.004,0,0,-0.1215}}
+96	112	2	{{27.18,-31.55,0.0,0.0,0.01,-3.12}}
+97	112	60	{{-36.373,-18.590,0.004,0,0,0.0}}
+98	113	2	{{27.18,-31.55,0.0,0.0,0.01,-3.12}}
+99	113	60	{{-36.373,-18.590,0.004,0,0,0.0}}
+100	114	2	{{27.18,-31.55,0.0,0.0,0.01,-3.12}}
+101	114	60	{{-36.373,-18.590,0.004,0,0,0.0}}
+102	115	61	{{0.0,0.0,0.9,0.0,0.0,0.0}}
+103	116	62	{{0.0,0.0,0.1,0.0,0.0,0.0}}
+110	120	65	{{0.0,0.0,0.9,0.0,0.0,0.0}}
+112	121	66	{{0.0,0.0,0.0,0.0,0.0,0.0}}
 \.
 
 
