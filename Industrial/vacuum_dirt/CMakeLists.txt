@@ -19,8 +19,8 @@ endif()
 # ============================
 find_package(ament_cmake REQUIRED)
 
-find_package(gz-sim8 REQUIRED)
-find_package(gz-plugin2 REQUIRED)
+find_package(gz-sim REQUIRED)
+find_package(gz-plugin REQUIRED)
 
 # ============================
 # Plugin
@@ -28,8 +28,8 @@ find_package(gz-plugin2 REQUIRED)
 foreach(plugin vacuum_dirt cat_walker)
   add_library(${plugin} SHARED src/${plugin}.cpp)
   target_link_libraries(${plugin}
-    gz-sim8::gz-sim8
-    gz-plugin2::gz-plugin2
+    gz-sim::gz-sim
+    gz-plugin::gz-plugin
   )
 endforeach()
 
@@ -49,6 +49,6 @@ install(
 # Export
 # ============================
 ament_export_libraries(vacuum_dirt cat_walker)
-ament_export_dependencies(gz-sim8 gz-plugin2)
+ament_export_dependencies(gz-sim gz-plugin)
 
 ament_package()
