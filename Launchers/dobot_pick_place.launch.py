@@ -26,7 +26,7 @@ def generate_launch_description():
         + ":"
         + gz_mimic_joint_path
         + ":"
-        + "/opt/ros/humble/lib"
+        + "/opt/ros/lyrical/lib"
     )
 
     resource_path = os.path.dirname(package_dir) + ":" + gazebo_models_path

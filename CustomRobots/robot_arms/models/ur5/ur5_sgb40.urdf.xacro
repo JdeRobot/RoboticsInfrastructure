@@ -33,7 +33,4 @@
   <!-- ros2_control GRIPPER -->
   <xacro:schunk_sgb40_ros2_control name="schunk" prefix=""/>
 
-  <!-- ros2_control UR5 -->
-  <xacro:ur_ros2_control name="ur" prefix="" sim_gz="true" use_fake_hardware="false" script_filename="" output_recipe_filename="" input_recipe_filename="" tf_prefix="" hash_kinematics="" robot_ip="0.0.0.0" />
-
 </robot>
