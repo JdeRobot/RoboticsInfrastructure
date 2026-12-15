@@ -295,6 +295,7 @@ COPY public.robots (id, name, launch_file_path, entity, extra_config, model_path
 64	F1 Race Rival	/home/ws/src/CustomRobots/f1/launch/f1.launch.py	f1_rival	mode:=holo sensor:=none namespace:=f1_rival color:=blue visibility_flags:=0x2 collide_bitmask:=0x2	f1/models/f1/f1.urdf.xacro
 65	Ur5 SCHUNK SGB 40	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_sgb40	end_effector:=schunk_sgb40	robot_arms/models/ur5/ur5_sgb40.urdf.xacro
 66	TurtleBot3 Burger Physical Laser Mapping	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger_physical.launch.py	turtlebot3	namespace:=do150	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
+70	TurtleBot 4 Laser Mapping	/home/ws/src/CustomRobots/turtlebot4/launch/turtlebot4.launch.py	turtlebot4	noise:=low namespace:=do150	turtlebot4/models/turtlebot4/turtlebot4.urdf.xacro
 \.
 
 
@@ -377,6 +378,7 @@ COPY public.scenes (id, name, launch_file_path, ros_version, type, model_path) F
 110	F1 Race Hard	/opt/jderobot/Launchers/f1_race_hard.launch.py	ROS2	gz	simple_circuit_obstacles.urdf
 111	Pick And Place SCHUNK SGB 40	/opt/jderobot/Launchers/pick_place_sgb40.launch.py	ROS2	gz	pick_place.urdf
 112	TurtleBot3 Burger Physical	/opt/jderobot/Launchers/physical.launch.py	ROS2	physical	turtlebot3_burger.urdf
+115	UDC Lab Grid World	/opt/jderobot/Launchers/udc_lab.launch.py	ROS2	gz	udc_lab.urdf
 \.
 
 
@@ -594,6 +596,11 @@ COPY public.scenes_supported_tools (id, scene_id, tool_id, config) FROM stdin;
 206	80	state_monitor	None
 207	80	simulator	/opt/jderobot/Launchers/visualization/follow_turtlebot.config
 208	80	rviz	None
+209	115	console	None
+210	115	web_gui	None
+211	115	state_monitor	None
+212	115	simulator	/opt/jderobot/Launchers/visualization/udc_lab.config
+213	115	rviz	None
 214	81	console	None
 215	81	web_gui	None
 216	81	state_monitor	None
@@ -874,6 +881,7 @@ COPY public.worlds (id, name, scene_id) FROM stdin;
 119	F1 Race Hard	110
 120	Pick And Place SCHUNK SGB 40 World	111
 121	Laser Mapping TurtleBot3 Burger Physical	112
+125	UDC Lab Grid World TurtleBot4	115
 \.
 
 
@@ -994,6 +1002,7 @@ COPY public.worlds_robots (id, world_id, robot_id, poses) FROM stdin;
 109	119	64	{{0.790,0.680,0.004,0,0,-1.57}}
 110	120	65	{{0.0,0.0,0.9,0.0,0.0,0.0}}
 112	121	66	{{0.0,0.0,0.0,0.0,0.0,0.0}}
+115	125	70	{{-0.2,1.8,0.0,0.0,0.0,-1.5708}}
 \.
 
 

@@ -23,6 +23,7 @@ Launch paths are relative to `CustomRobots/`. Every noise/sensor variant is a ro
 | MiR100             |   ok   | <img src="media/robots/mir100.jpg" width="160"> |  | mir100/launch/mir100.launch.py                             | mir100                   | noise=(none/low/med/high)              | 2x laser, IMU                   | differential drive              |                                    |
 | Logistic Holonomic |   ok   | <img src="media/robots/logistic_holonomic.jpg" width="160"> | [YouTube](https://www.youtube.com/watch?v=t-sJ1vK8yGk) | logistic_holonomic_robot/launch/logistic_holonomic_robot.launch.py | logistic_holonomic_robot |                                | none                            | holonomic drive                 | Ball joint fails in URDF           |
 | Logistic Ackermann |   ok   | <img src="media/robots/logistic_ackermann.jpg" width="160"> |  | logistic_ackermann_robot/launch/logistic_ackermann_robot.launch.py | logistic_ackermann_robot |                                | none                            | ackermann steering              |                                    |
+| TurtleBot 4        |               CustomRobots/turtlebot4/launch/turtlebot4.launch.py               |        turtlebot4        |               noise=(none/low/med/high)                | laser, IMU             | differential drive                                |     ok      |   URDF   |                                       |
 
 ### Simulated drones
 
