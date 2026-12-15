@@ -291,7 +291,10 @@ COPY public.robots (id, name, launch_file_path, entity, extra_config, model_path
 60	F1 Pursuit Rival	/home/ws/src/CustomRobots/f1/launch/f1.launch.py	f1_rival	mode:=holo sensor:=none namespace:=f1_rival color:=blue	f1/models/f1/f1.urdf.xacro
 61	Ur5 OnRobot RG2	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_rg2	end_effector:=onrobot_rg2	robot_arms/models/ur5/ur5_rg2.urdf.xacro
 62	Mir100 Laser Mapping	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=low namespace:=do150	mir100/models/mir100/mir100.urdf.xacro
+63	F1 Race Laser	/home/ws/src/CustomRobots/f1/launch/f1.launch.py	f1	mode:=holo sensor:=laser namespace:=f1 visibility_flags:=0x1 laser_mask:=0xfffffffd collide_bitmask:=0x1	f1/models/f1/f1.urdf.xacro
+64	F1 Race Rival	/home/ws/src/CustomRobots/f1/launch/f1.launch.py	f1_rival	mode:=holo sensor:=none namespace:=f1_rival color:=blue visibility_flags:=0x2 collide_bitmask:=0x2	f1/models/f1/f1.urdf.xacro
 65	Ur5 SCHUNK SGB 40	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_sgb40	end_effector:=schunk_sgb40	robot_arms/models/ur5/ur5_sgb40.urdf.xacro
+66	TurtleBot3 Burger Physical Laser Mapping	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger_physical.launch.py	turtlebot3	namespace:=do150	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
 70	TurtleBot 4 Laser Mapping	/home/ws/src/CustomRobots/turtlebot4/launch/turtlebot4.launch.py	turtlebot4	noise:=low namespace:=do150	turtlebot4/models/turtlebot4/turtlebot4.urdf.xacro
 \.
 
@@ -370,6 +373,9 @@ COPY public.scenes (id, name, launch_file_path, ros_version, type, model_path) F
 105	F1 Pursuit Montmelo Medium	/opt/jderobot/Launchers/f1_pursuit_montmelo_medium.launch.py	ROS2	gz	montmelo_line.urdf
 106	F1 Pursuit Montmelo Hard	/opt/jderobot/Launchers/f1_pursuit_montmelo_hard.launch.py	ROS2	gz	montmelo_line.urdf
 107	Pick And Place OnRobot RG2	/opt/jderobot/Launchers/pick_place_rg2.launch.py	ROS2	gz	pick_place.urdf
+108	F1 Race Easy	/opt/jderobot/Launchers/f1_race_easy.launch.py	ROS2	gz	simple_circuit_obstacles.urdf
+109	F1 Race Medium	/opt/jderobot/Launchers/f1_race_medium.launch.py	ROS2	gz	simple_circuit_obstacles.urdf
+110	F1 Race Hard	/opt/jderobot/Launchers/f1_race_hard.launch.py	ROS2	gz	simple_circuit_obstacles.urdf
 111	Pick And Place SCHUNK SGB 40	/opt/jderobot/Launchers/pick_place_sgb40.launch.py	ROS2	gz	pick_place.urdf
 112	TurtleBot3 Burger Physical	/opt/jderobot/Launchers/physical.launch.py	ROS2	physical	turtlebot3_burger.urdf
 115	UDC Lab Grid World	/opt/jderobot/Launchers/udc_lab.launch.py	ROS2	gz	udc_lab.urdf
@@ -498,7 +504,7 @@ COPY public.scenes_supported_tools (id, scene_id, tool_id, config) FROM stdin;
 114	49	console	None
 115	49	web_gui	None
 116	49	state_monitor	None
-117	49	simulator	None
+117	49	simulator	/opt/jderobot/Launchers/visualization/monaco_circuit.config
 118	49	rviz	None
 119	55	console	None
 120	55	web_gui	None
@@ -740,6 +746,21 @@ COPY public.scenes_supported_tools (id, scene_id, tool_id, config) FROM stdin;
 356	112	state_monitor	None
 357	112	simulator	None
 358	112	rviz	None
+359	108	console	None
+360	108	web_gui	None
+361	108	state_monitor	None
+362	108	simulator	None
+363	108	rviz	None
+364	109	console	None
+365	109	web_gui	None
+366	109	state_monitor	None
+367	109	simulator	None
+368	109	rviz	None
+369	110	console	None
+370	110	web_gui	None
+371	110	state_monitor	None
+372	110	simulator	None
+373	110	rviz	None
 \.
 
 
@@ -855,6 +876,9 @@ COPY public.worlds (id, name, scene_id) FROM stdin;
 114	F1 Pursuit Montmelo Hard	106
 115	Pick And Place OnRobot RG2 World	107
 116	Small Laser Mapping Warehouse Mir100	33
+117	F1 Race Easy	108
+118	F1 Race Medium	109
+119	F1 Race Hard	110
 120	Pick And Place SCHUNK SGB 40 World	111
 121	Laser Mapping TurtleBot3 Burger Physical	112
 125	UDC Lab Grid World TurtleBot4	115
@@ -970,12 +994,16 @@ COPY public.worlds_robots (id, world_id, robot_id, poses) FROM stdin;
 101	114	60	{{-36.373,-18.590,0.004,0,0,0.0}}
 102	115	61	{{0.0,0.0,0.9,0.0,0.0,0.0}}
 103	116	62	{{0.0,0.0,0.1,0.0,0.0,0.0}}
+104	117	63	{{-0.710,0.680,0.004,0,0,-1.57}}
+105	117	64	{{0.790,0.680,0.004,0,0,-1.57}}
+106	118	63	{{-0.710,0.680,0.004,0,0,-1.57}}
+107	118	64	{{0.790,0.680,0.004,0,0,-1.57}}
+108	119	63	{{-0.710,0.680,0.004,0,0,-1.57}}
+109	119	64	{{0.790,0.680,0.004,0,0,-1.57}}
 110	120	65	{{0.0,0.0,0.9,0.0,0.0,0.0}}
-112	121	58	{{0.0,0.0,0.0,0.0,0.0,0.0}}
+112	121	66	{{0.0,0.0,0.0,0.0,0.0,0.0}}
 115	125	70	{{-0.2,1.8,0.0,0.0,0.0,-1.5708}}
 \.
-
--- TODO:Check for robot in 112 121 58. It does not point towards the turtlebot robot
 
 
 --

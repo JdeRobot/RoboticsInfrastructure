@@ -26,25 +26,28 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 
 ### Run it on the Raspberry Pi
 
-Use your usual compose file and add the two devices to the `robotics-academy` service:
+Start the lyrical arm64 Robotics Backend with both devices. It only serves the backend port 7163, the web page runs on your laptop:
 
-```yaml
-    devices:
-      - /dev/ttyACM0:/dev/ttyACM0
-      - /dev/ttyUSB0:/dev/ttyUSB0
+```bash
+docker run -d --name robotics-backend \
+  --device /dev/ttyACM0 --device /dev/ttyUSB0 \
+  -p 127.0.0.1:7163:7163 \
+  jderobot/robotics-backend:<tag>-arm64
 ```
 
-For an LDS-02 lidar also add `environment: [LDS_MODEL=LDS-02]`. The default is LDS-01.
+For an LDS-02 lidar also add `-e LDS_MODEL=LDS-02`. The default is LDS-01.
 
 ### Connect from your laptop
 
-The frontend talks to `127.0.0.1`, so forward the two backend ports:
+Run RoboticsAcademy (lyrical) on your laptop with only the web server (`-s`), since the backend is the one on the Pi. The frontend talks to `127.0.0.1:7163`, so forward that port to the Pi:
 
 ```bash
-ssh -L 7163:localhost:7163 -L 7164:localhost:7164 <user>@<raspberry ip>
+ssh -N -L 7163:127.0.0.1:7163 <user>@<raspberry ip>
 ```
 
 Open http://localhost:7164, go to Laser Mapping and choose **Laser Mapping TurtleBot3 Burger Physical**.
+
+When commands stop for more than 0.3 s, for example on pause or reset, the robot stops by itself.
 
 ### Possible errors
 
@@ -53,3 +56,5 @@ Open http://localhost:7164, go to Laser Mapping and choose **Laser Mapping Turtl
 | `Failed to open the port` in the turtlebot3_node log | `/dev/ttyACM0` not passed to the container or the udev rule is missing |
 | Laser data always empty | Wrong `LDS_MODEL` or `/dev/ttyUSB0` not passed to the container |
 | The robot does not move | OpenCR firmware is not the ROS 2 Burger one |
+| The container does not start after `docker restart` | Stale X lock, remove the container and run it again |
+| The lidar keeps spinning after stopping the container | The driver does not stop its motor, power cycle the lidar |
