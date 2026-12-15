@@ -252,11 +252,6 @@ def dist3(a, b):
     return math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2)
 
 
-def score_for(seconds):
-    left = 1.0 - seconds / LIMIT
-    return max(10, int(round(100 * left)))
-
-
 takeoff(TAKEOFF_HEIGHT)
 
 gate_index = 0
@@ -290,7 +285,6 @@ while True:
         caught = True
         print("", flush=True)
         print("CAUGHT after %.1f of %.0f seconds" % (elapsed, LIMIT), flush=True)
-        print("SCORE %d out of 100" % score_for(elapsed), flush=True)
         print("", flush=True)
 
     if not caught and elapsed > LIMIT:
@@ -305,7 +299,6 @@ while True:
             % (closest, CATCH_RADIUS),
             flush=True,
         )
-        print("SCORE 0 out of 100", flush=True)
         print("", flush=True)
 
     if caught:
