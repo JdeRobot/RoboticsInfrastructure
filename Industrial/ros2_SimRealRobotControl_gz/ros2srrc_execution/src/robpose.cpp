@@ -43,15 +43,15 @@
 using namespace std::chrono_literals;
 
 // Include MoveIt!2:
-#include <moveit/move_group_interface/move_group_interface_improved.h>
-#include <moveit/planning_scene_interface/planning_scene_interface.h>
+#include "moveit/move_group_interface/move_group_interface.hpp"
+#include <moveit/planning_scene_interface/planning_scene_interface.hpp>
 
 // Include the Robpose ROS2 Message:
 #include "ros2srrc_data/msg/robpose.hpp"
 #include "std_msgs/msg/float64_multi_array.hpp"
 
 // Declaration of GLOBAL VARIABLE --> MoveIt!2 Interface:
-moveit::planning_interface::MoveGroupInterface move_group_interface_ROB;
+std::shared_ptr<moveit::planning_interface::MoveGroupInterface> move_group_interface_ROB;
 
 // Declaration of GLOBAL VARIABLE --> ROBOT PARAMETER:
 std::string param_ROB = "none";
@@ -80,11 +80,11 @@ private:
 
   void timer_callback()
   {
-    if (!move_group_interface_ROB.getRobotModel()) {
+    if (!move_group_interface_ROB || !move_group_interface_ROB->getRobotModel()) {
       return;
     }
 
-    auto CP_INFO = move_group_interface_ROB.getCurrentPose();
+    auto CP_INFO = move_group_interface_ROB->getCurrentPose();
 
     POSE.x = CP_INFO.pose.position.x;
     POSE.y = CP_INFO.pose.position.y;
@@ -96,7 +96,7 @@ private:
 
     publisher_->publish(POSE);
 
-    JOINTS.data = move_group_interface_ROB.getCurrentJointValues();
+    JOINTS.data = move_group_interface_ROB->getCurrentJointValues();
     for (auto& value : JOINTS.data) {
       value = value * 180.0 / M_PI;
     }
@@ -138,21 +138,17 @@ int main(int argc, char **argv)
       param_ROB_GROUP.c_str()
   );
 
-  // MoveGroupInterface gets its own node and executor so the blocking timer callback cannot starve it
+  // === MOVEIT ===
+  using moveit::planning_interface::MoveGroupInterface;
+  // MoveIt gets its own node and thread, the timer blocks while it waits for joint states
   auto moveit_node = std::make_shared<rclcpp::Node>(
       "moveit_helper_node_robpose",
-      rclcpp::NodeOptions().automatically_declare_parameters_from_overrides(true)
-  );
-
+      rclcpp::NodeOptions().automatically_declare_parameters_from_overrides(true));
   rclcpp::executors::SingleThreadedExecutor executor;
   executor.add_node(moveit_node);
   std::thread([&executor]() { executor.spin(); }).detach();
 
-  // === MOVEIT ===
-  using moveit::planning_interface::MoveGroupInterface;
-  // The namespace has to go through the options or the client waits on the unnamespaced move_action
-  MoveGroupInterface::Options options(param_ROB_GROUP, MoveGroupInterface::ROBOT_DESCRIPTION, moveit_node->get_namespace());
-  move_group_interface_ROB = MoveGroupInterface(moveit_node, options);
+  move_group_interface_ROB = std::make_shared<MoveGroupInterface>(moveit_node, param_ROB_GROUP);
 
   RCLCPP_INFO(
       node->get_logger(),

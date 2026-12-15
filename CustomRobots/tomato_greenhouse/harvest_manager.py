@@ -29,15 +29,15 @@ from control_msgs.msg import JointTrajectoryControllerState
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Float32, String
 
-from gz.msgs10.boolean_pb2 import Boolean
-from gz.msgs10.clock_pb2 import Clock as GzClock
-from gz.msgs10.empty_pb2 import Empty
-from gz.msgs10.entity_factory_pb2 import EntityFactory
-from gz.msgs10.entity_factory_v_pb2 import EntityFactory_V
-from gz.msgs10.entity_pb2 import Entity
-from gz.msgs10.pose_v_pb2 import Pose_V
-from gz.msgs10.stringmsg_pb2 import StringMsg
-from gz.transport13 import Node as GzNode, SubscribeOptions
+from gz.msgs.boolean_pb2 import Boolean
+from gz.msgs.clock_pb2 import Clock as GzClock
+from gz.msgs.empty_pb2 import Empty
+from gz.msgs.entity_factory_pb2 import EntityFactory
+from gz.msgs.entity_factory_v_pb2 import EntityFactory_V
+from gz.msgs.entity_pb2 import Entity
+from gz.msgs.pose_v_pb2 import Pose_V
+from gz.msgs.stringmsg_pb2 import StringMsg
+from gz.transport import Node as GzNode, SubscribeOptions
 
 Vec3 = tuple[float, float, float]
 Quat = tuple[float, float, float, float]
