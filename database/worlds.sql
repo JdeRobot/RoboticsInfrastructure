@@ -292,6 +292,7 @@ COPY public.robots (id, name, launch_file_path, entity, extra_config, model_path
 61	Ur5 OnRobot RG2	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_rg2	end_effector:=onrobot_rg2	robot_arms/models/ur5/ur5_rg2.urdf.xacro
 62	Mir100 Laser Mapping	/home/ws/src/CustomRobots/mir100/launch/mir100.launch.py	mir100	noise:=low namespace:=do150	mir100/models/mir100/mir100.urdf.xacro
 65	Ur5 SCHUNK SGB 40	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_sgb40	end_effector:=schunk_sgb40	robot_arms/models/ur5/ur5_sgb40.urdf.xacro
+70	TurtleBot 4 Laser Mapping	/home/ws/src/CustomRobots/turtlebot4/launch/turtlebot4.launch.py	turtlebot4	noise:=low namespace:=do150	turtlebot4/models/turtlebot4/turtlebot4.urdf.xacro
 \.
 
 
@@ -371,6 +372,7 @@ COPY public.scenes (id, name, launch_file_path, ros_version, type, model_path) F
 107	Pick And Place OnRobot RG2	/opt/jderobot/Launchers/pick_place_rg2.launch.py	ROS2	gz	pick_place.urdf
 111	Pick And Place SCHUNK SGB 40	/opt/jderobot/Launchers/pick_place_sgb40.launch.py	ROS2	gz	pick_place.urdf
 112	TurtleBot3 Burger Physical	/opt/jderobot/Launchers/physical.launch.py	ROS2	physical	turtlebot3_burger.urdf
+115	UDC Lab Grid World	/opt/jderobot/Launchers/udc_lab.launch.py	ROS2	gz	udc_lab.urdf
 \.
 
 
@@ -588,6 +590,11 @@ COPY public.scenes_supported_tools (id, scene_id, tool_id, config) FROM stdin;
 206	80	state_monitor	None
 207	80	simulator	/opt/jderobot/Launchers/visualization/follow_turtlebot.config
 208	80	rviz	None
+209	115	console	None
+210	115	web_gui	None
+211	115	state_monitor	None
+212	115	simulator	/opt/jderobot/Launchers/visualization/udc_lab.config
+213	115	rviz	None
 214	81	console	None
 215	81	web_gui	None
 216	81	state_monitor	None
@@ -850,6 +857,7 @@ COPY public.worlds (id, name, scene_id) FROM stdin;
 116	Small Laser Mapping Warehouse Mir100	33
 120	Pick And Place SCHUNK SGB 40 World	111
 121	Laser Mapping TurtleBot3 Burger Physical	112
+125	UDC Lab Grid World TurtleBot4	115
 \.
 
 
@@ -964,6 +972,7 @@ COPY public.worlds_robots (id, world_id, robot_id, poses) FROM stdin;
 103	116	62	{{0.0,0.0,0.1,0.0,0.0,0.0}}
 110	120	65	{{0.0,0.0,0.9,0.0,0.0,0.0}}
 112	121	58	{{0.0,0.0,0.0,0.0,0.0,0.0}}
+115	125	70	{{-0.2,1.8,0.0,0.0,0.0,-1.5708}}
 \.
 
 -- TODO:Check for robot in 112 121 58. It does not point towards the turtlebot robot
