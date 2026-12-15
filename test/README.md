@@ -16,7 +16,7 @@
 -   source the ROS 2 environment:
 
     ```bash
-    source /opt/ros/humble/setup.bash
+    source /opt/ros/lyrical/setup.bash
     ```
 
 -   build the workspace:

@@ -9,7 +9,7 @@ on:
 
 env:
   WORLDS_DIR: /opt/jderobot
-  ROS_DISTRO: humble
+  ROS_DISTRO: lyrical
 
 jobs:
   launch-tests:
@@ -30,7 +30,7 @@ jobs:
           sudo cp -r ${{ github.workspace }}/Scenes ${{ env.WORLDS_DIR }}
           sudo cp -r ${{ github.workspace }}/jderobot_drones ${{ env.WORLDS_DIR }}
 
-      - name: Setup ROS 2 Humble
+      - name: Setup ROS 2 Lyrical
         run: |
           # Add the ROS 2 apt repository with updated key
           sudo apt-get update && sudo apt-get install -y curl gnupg lsb-release
@@ -38,7 +38,7 @@ jobs:
           echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
           sudo apt-get update
           # Install ROS 2 packages
-          sudo apt-get install -y ros-humble-ros-base python3-colcon-common-extensions
+          sudo apt-get install -y ros-lyrical-ros-base python3-colcon-common-extensions
 
       - name: "Setup Gazebo"
         uses: gazebo-tooling/setup-gazebo@v0.3.0
@@ -60,8 +60,8 @@ jobs:
 
       - name: Install aerostack2 and dependencies
         run: |
-          sudo apt-get install -y ros-humble-xacro
-          sudo apt-get install -y ros-humble-geographic-msgs libgeographic-dev ros-humble-mocap4r2-msgs
+          sudo apt-get install -y ros-lyrical-xacro
+          sudo apt-get install -y ros-lyrical-geographic-msgs libgeographic-dev ros-lyrical-mocap4r2-msgs
           sudo apt install git python3-rosdep python3-pip python3-colcon-common-extensions -y
 
           mkdir -p ./aerostack2_ws/src/ && cd ./aerostack2_ws/src/
@@ -70,7 +70,7 @@ jobs:
           sudo rosdep init
           rosdep update
           rosdep install -y -r -q --from-paths src --ignore-src
-          sudo apt install ros-humble-ros-gzharmonic
+          sudo apt install ros-lyrical-ros-gzharmonic
 
       - name: "Test Gazebo installation"
         run: "gz sim --versions"
@@ -107,7 +107,7 @@ jobs:
 
       - name: Build workspace
         run: |
-          source /opt/ros/humble/setup.bash
+          source /opt/ros/lyrical/setup.bash
           colcon build --symlink-install
 
       - name: Rename Launch Files
@@ -117,7 +117,7 @@ jobs:
 
       - name: Run launch tests
         run: |
-          source /opt/ros/humble/setup.bash
+          source /opt/ros/lyrical/setup.bash
           source install/setup.bash
           colcon test --packages-select custom_robots --event-handlers console_direct+ --return-code-on-test-failure
 

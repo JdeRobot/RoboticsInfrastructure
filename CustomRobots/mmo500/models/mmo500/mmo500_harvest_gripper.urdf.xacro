@@ -297,7 +297,7 @@
         </state_interface>
         <state_interface name="velocity"/>
       </joint>
-      <!-- Mimic params drive them in Humble, Jazzy reads the URDF mimic tag instead -->
+      <!-- Mimic params drive them in Lyrical, Jazzy reads the URDF mimic tag instead -->
       <joint name="harvest_finger_2_joint">
         <param name="mimic">harvest_finger_1_joint</param>
         <param name="multiplier">1.0</param>
