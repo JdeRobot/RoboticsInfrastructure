@@ -116,13 +116,23 @@ def launch_setup(context):
 
     planning_pipelines_config = {
         "planning_pipelines": ["ompl", "pilz_industrial_motion_planner"],
-        "default_planning_pipeline": "pilz_industrial_motion_planner",
+        # Pilz needs an IK solver and the Dobot arm only plans in joint space
+        "default_planning_pipeline": "ompl",
         "ompl": {
-            "planning_plugin": "ompl_interface/OMPLPlanner",
+            "planning_plugins": ["ompl_interface/OMPLPlanner"],
+            "request_adapters": [
+                "default_planning_request_adapters/ResolveConstraintFrames",
+                "default_planning_request_adapters/ValidateWorkspaceBounds",
+                "default_planning_request_adapters/CheckStartStateBounds",
+                "default_planning_request_adapters/CheckStartStateCollision",
+            ],
+            "response_adapters": [
+                "default_planning_response_adapters/AddTimeOptimalParameterization",
+            ],
+            "start_state_max_bounds_error": 0.1,
         },
         "pilz_industrial_motion_planner": {
-            "planning_plugin": "pilz_industrial_motion_planner/CommandPlanner",
-            "request_adapters": "",
+            "planning_plugins": ["pilz_industrial_motion_planner/CommandPlanner"],
             "start_state_max_bounds_error": 0.1,
             "default_planner_config": "PTP",
         },
@@ -156,6 +166,7 @@ def launch_setup(context):
         output="screen",
         parameters=[
             robot_description,
+            combined_planning,
             robot_description_semantic,
             kinematics_yaml,
             moveit_controllers,
@@ -177,6 +188,7 @@ def launch_setup(context):
         output="screen",
         parameters=[
             robot_description,
+            combined_planning,
             robot_description_semantic,
             kinematics_yaml,
             moveit_controllers,
@@ -224,7 +236,24 @@ def launch_setup(context):
     static_tf = Node(
         package="tf2_ros",
         executable="static_transform_publisher",
-        arguments=[x, y, z, R, P, Y, "world", "base_link"],
+        arguments=[
+            "--x",
+            x,
+            "--y",
+            y,
+            "--z",
+            z,
+            "--roll",
+            R,
+            "--pitch",
+            P,
+            "--yaw",
+            Y,
+            "--frame-id",
+            "world",
+            "--child-frame-id",
+            "base_link",
+        ],
     )
 
     spawn_robot = Node(
@@ -270,19 +299,19 @@ def launch_setup(context):
     joint_state_broadcaster = Node(
         package="controller_manager",
         executable="spawner",
-        arguments=["joint_state_broadcaster"],
+        arguments=["joint_state_broadcaster", "--param-file", controllers_file],
     )
 
     joint_trajectory_controller = Node(
         package="controller_manager",
         executable="spawner",
-        arguments=["joint_trajectory_controller"],
+        arguments=["joint_trajectory_controller", "--param-file", controllers_file],
     )
 
     gripper_controller = Node(
         package="controller_manager",
         executable="spawner",
-        arguments=["gripper_controller"],
+        arguments=["gripper_controller", "--param-file", controllers_file],
     )
 
     nodes.append(joint_state_broadcaster)

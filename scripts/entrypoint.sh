@@ -67,6 +67,9 @@ if [ $webserver == true ]; then
     runserver="python3 /RoboticsAcademy/manage.py runserver 0.0.0.0:7164"
 fi
 
+source /opt/ros/lyrical/setup.bash
+source /.venv/bin/activate
+
 if [ -d "/RoboticsApplicationManager" ]; then
   runram="python3 RoboticsApplicationManager/robotics_application_manager/manager/manager.py 0.0.0.0 7163"
 else
@@ -76,18 +79,23 @@ else
   runram="python3 /ram_entrypoint.py 0.0.0.0 7163"
 fi
 
+runras="python3 RoboticsApplicationManager/robotics_application_services/main.py"
+
 root="cd /"
+proxy="traefik"
+sshd="/usr/sbin/sshd"
+lsp="/lsp/dist/server.mjs --port 5000 --languageServers /lsp/servers.yml"
 
 # TEST LOGS
 if [ $log == true ]; then
     DATE_TIME=$(date +%F-%H-%M) # FORMAT year-month-date-hours-mins
     mkdir -p /root/.roboticsacademy/log/$DATE_TIME/
-    script -q -c "$root & $runserver & $runram ;" /root/.roboticsacademy/log/$DATE_TIME/manager.log
+    script -q -c "$root & $proxy & $lsp & $runserver & $runram & $runras & $sshd ;" /root/.roboticsacademy/log/$DATE_TIME/manager.log
     cp -r /root/.ros/log/* /root/.roboticsacademy/log/$DATE_TIME
 else
     if [ $debug == true ]; then
       { bash ; }
     else
-      { $root & $runserver & $runram ; }
+      { $root & $proxy & $lsp & $sshd & $runserver & $runram & $runras; }
     fi
 fi
