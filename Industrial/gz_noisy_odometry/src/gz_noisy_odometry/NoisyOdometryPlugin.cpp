@@ -223,7 +223,11 @@ void NoisyOdometryPlugin::PostUpdate(
   noisy_yaw_ = NormalizeAngle(noisy_yaw_ + dtheta_noisy);
 
   nav_msgs::msg::Odometry odom_msg;
-  odom_msg.header.stamp = ros_node_->now();
+  // simulation time, the same clock as the sensors of the robot
+  odom_msg.header.stamp = rclcpp::Time(
+      std::chrono::duration_cast<std::chrono::nanoseconds>(_info.simTime)
+          .count(),
+      RCL_ROS_TIME);
   odom_msg.header.frame_id = frame_id_;
   odom_msg.child_frame_id = child_frame_id_;
 
