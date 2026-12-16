@@ -15,7 +15,7 @@
     (bridged from ROS topic /conveyor/speed in palletizing.launch.py).
 
     TUNABLES (confirm against the stock demo at
-    /usr/share/gz/gz-sim8/worlds/conveyor.sdf in the Humble distrobox):
+    /usr/share/gz/gz-sim8/worlds/conveyor.sdf in the Lyrical distrobox):
       - <fdir1> : first friction direction == belt travel axis (model-local).
       - <mu>/<mu2> : along/across the belt. Stock demo uses a high cross-axis
         value so boxes don't drift sideways.

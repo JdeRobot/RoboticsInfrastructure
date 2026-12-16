@@ -47,19 +47,23 @@ DroneWrapper::DroneWrapper(const std::string &drone_id)
 
   // Service clients — assigned to the dedicated callback group so the HAL
   // background executor can drain their responses independently
+  rclcpp::ServicesQoS service_qos{
+    rclcpp::QoSInitialization::from_rmw(rmw_qos_profile_services_default)
+  };
+
   state_client_ = this->create_client<as2_msgs::srv::SetPlatformStateMachineEvent>(
       "platform/state_machine_event",
-      rmw_qos_profile_services_default,
+      service_qos,
       service_cb_group_);
 
   arm_client_ = this->create_client<std_srvs::srv::SetBool>(
       "set_arming_state",
-      rmw_qos_profile_services_default,
+      service_qos,
       service_cb_group_);
 
   offboard_client_ = this->create_client<std_srvs::srv::SetBool>(
       "set_offboard_mode",
-      rmw_qos_profile_services_default,
+      service_qos,
       service_cb_group_);
 }
 

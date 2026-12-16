@@ -55,7 +55,7 @@ ament_environment_hooks("hooks/resource_paths.sh")
 # Resources
 install(
   DIRECTORY
-    # follow_person_harmonic/models
+    follow_person_harmonic/models
     
     f1/models
     f1/launch
