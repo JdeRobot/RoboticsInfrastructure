@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 import random
 import os
-from gz.msgs10.entity_factory_pb2 import EntityFactory
+from gz.msgs.entity_factory_pb2 import EntityFactory
 from ament_index_python.packages import get_package_share_directory
-from gz.msgs10.entity_pb2 import Entity
-from gz.msgs10.boolean_pb2 import Boolean
+from gz.msgs.entity_pb2 import Entity
+from gz.msgscd .boolean_pb2 import Boolean
 from gz.transport13 import Node
 import numpy as np
 
