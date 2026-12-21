@@ -92,6 +92,8 @@ install(
 
     grid_world/models
 
+    laser_slam/models
+
     logistic_holonomic_robot/models
     logistic_holonomic_robot/launch
 
