@@ -296,6 +296,7 @@ COPY public.robots (id, name, launch_file_path, entity, extra_config, model_path
 65	Ur5 SCHUNK SGB 40	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_sgb40	end_effector:=schunk_sgb40	robot_arms/models/ur5/ur5_sgb40.urdf.xacro
 66	TurtleBot3 Burger Physical Laser Mapping	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger_physical.launch.py	turtlebot3	namespace:=do150	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
 70	TurtleBot 4 Laser Mapping	/home/ws/src/CustomRobots/turtlebot4/launch/turtlebot4.launch.py	turtlebot4	noise:=low namespace:=do150	turtlebot4/models/turtlebot4/turtlebot4.urdf.xacro
+71	Unitree G1	/home/ws/src/CustomRobots/unitree_g1/launch/unitree_g1.launch.py	g1	None	unitree_g1/models/unitree_g1/model.sdf
 \.
 
 
@@ -889,6 +890,7 @@ COPY public.worlds (id, name, scene_id) FROM stdin;
 121	Laser Mapping TurtleBot3 Burger Physical	112
 125	UDC Lab Grid World TurtleBot4	115
 127	Intel Research Lab TurtleBot4	117
+131	Simple Circuit Unitree G1	23
 \.
 
 
@@ -1011,6 +1013,7 @@ COPY public.worlds_robots (id, world_id, robot_id, poses) FROM stdin;
 112	121	66	{{0.0,0.0,0.0,0.0,0.0,0.0}}
 115	125	70	{{-0.2,1.8,0.0,0.0,0.0,-1.5708}}
 117	127	70	{{8.58,0.28,0.0,0.0,0.0,1.5708}}
+121	131	71	{{53.462,-10.734,0.8,0,0,-1.57}}
 \.
 
 
