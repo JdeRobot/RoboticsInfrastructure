@@ -87,6 +87,9 @@ install(
     turtlebot4/models
     turtlebot4/launch
 
+    unitree_g1/models
+    unitree_g1/launch
+
     grid_world/models
 
     logistic_holonomic_robot/models
