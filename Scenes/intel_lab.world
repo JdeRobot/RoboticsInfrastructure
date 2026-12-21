@@ -1,0 +1,431 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="default">
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.8 0.8 0.8 1</background>
+      <grid>false</grid>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.3 0.2 -1</direction>
+    </light>
+
+    <light type="directional" name="fill">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.45 0.45 0.45 1</diffuse>
+      <specular>0 0 0 1</specular>
+      <direction>0.6 -0.7 -0.5</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+          <material>
+            <ambient>0.55 0.55 0.53 1</ambient>
+            <diffuse>0.55 0.55 0.53 1</diffuse>
+            <specular>0.02 0.02 0.02 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://intel_lab</uri>
+    </include>
+    <!-- Office furniture, one static link so the simulator handles a single entity -->
+    <model name="office_furniture">
+      <static>true</static>
+      <link name="link">
+        <visual name="adjtable_0"><pose>-12.663 13.725 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_0_0"><pose>-13.363 13.925 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_0_1"><pose>-11.963 13.925 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_1"><pose>-12.663 12.975 0.00 0 0 3.1416</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_1_0"><pose>-12.663 12.975 0.25 0 0 3.1416</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="adjtable_2"><pose>-9.538 13.725 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_2_0"><pose>-10.238 13.925 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_2_1"><pose>-8.838 13.925 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_3"><pose>-9.538 12.975 0.00 0 0 3.1416</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_3_0"><pose>-9.538 12.975 0.25 0 0 3.1416</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_4"><pose>-13.875 12.075 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_4_0"><pose>-13.875 12.075 0.90 0 0 1.5708</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_5"><pose>-11.613 13.925 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_5_0"><pose>-11.613 13.925 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_6"><pose>-6.475 13.725 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_6_0"><pose>-7.175 13.925 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_6_1"><pose>-5.775 13.925 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_7"><pose>-6.475 12.975 0.00 0 0 3.1416</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_7_0"><pose>-6.475 12.975 0.25 0 0 3.1416</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_8"><pose>-7.625 12.075 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_8_0"><pose>-7.625 12.075 0.90 0 0 1.5708</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_9"><pose>-5.425 13.925 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_9_0"><pose>-5.425 13.925 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_10"><pose>-3.475 13.725 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_10_0"><pose>-4.175 13.925 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_10_1"><pose>-2.775 13.925 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_11"><pose>-3.475 12.975 0.00 0 0 3.1416</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_11_0"><pose>-3.475 12.975 0.25 0 0 3.1416</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_12"><pose>-4.625 12.075 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_12_0"><pose>-4.625 12.075 0.90 0 0 1.5708</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_13"><pose>-2.425 13.925 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_13_0"><pose>-2.425 13.925 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_14"><pose>-0.725 13.725 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_14_0"><pose>-1.425 13.925 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_14_1"><pose>-0.025 13.925 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_15"><pose>-0.725 12.975 0.00 0 0 3.1416</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_15_0"><pose>-0.725 12.975 0.25 0 0 3.1416</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_16"><pose>-1.625 12.075 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_16_0"><pose>-1.625 12.075 0.90 0 0 1.5708</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_17"><pose>0.325 13.925 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_17_0"><pose>0.325 13.925 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_18"><pose>1.650 13.725 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_18_0"><pose>0.950 13.925 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_18_1"><pose>2.350 13.925 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_19"><pose>1.650 12.975 0.00 0 0 3.1416</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_19_0"><pose>1.650 12.975 0.25 0 0 3.1416</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_20"><pose>0.875 12.075 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_20_0"><pose>0.875 12.075 0.90 0 0 1.5708</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="adjtable_21"><pose>-13.675 8.400 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_21_0"><pose>-13.875 7.700 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_21_1"><pose>-13.875 9.100 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_22"><pose>-12.925 8.400 0.00 0 0 4.7124</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_22_0"><pose>-12.925 8.400 0.25 0 0 4.7124</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_23"><pose>-12.025 9.425 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_23_0"><pose>-12.025 9.425 0.90 0 0 0.0000</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_24"><pose>-13.875 9.450 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_24_0"><pose>-13.875 9.450 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_25"><pose>-13.675 5.525 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_25_0"><pose>-13.875 4.825 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_25_1"><pose>-13.875 6.225 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_26"><pose>-12.925 5.525 0.00 0 0 4.7124</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_26_0"><pose>-12.925 5.525 0.25 0 0 4.7124</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_27"><pose>-12.025 6.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_27_0"><pose>-12.025 6.675 0.90 0 0 0.0000</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_28"><pose>-13.875 6.575 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_28_0"><pose>-13.875 6.575 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_29"><pose>-13.675 2.525 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_29_0"><pose>-13.875 1.825 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_29_1"><pose>-13.875 3.225 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_30"><pose>-12.925 2.525 0.00 0 0 4.7124</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_30_0"><pose>-12.925 2.525 0.25 0 0 4.7124</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_31"><pose>-12.025 3.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_31_0"><pose>-12.025 3.675 0.90 0 0 0.0000</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_32"><pose>-13.875 3.575 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_32_0"><pose>-13.875 3.575 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_33"><pose>-13.675 -0.475 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_33_0"><pose>-13.875 -1.175 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_33_1"><pose>-13.875 0.225 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_34"><pose>-12.925 -0.475 0.00 0 0 4.7124</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_34_0"><pose>-12.925 -0.475 0.25 0 0 4.7124</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_35"><pose>-12.025 0.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_35_0"><pose>-12.025 0.675 0.90 0 0 0.0000</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_36"><pose>-13.875 0.575 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_36_0"><pose>-13.875 0.575 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_37"><pose>-13.675 -3.475 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_37_0"><pose>-13.875 -4.175 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_37_1"><pose>-13.875 -2.775 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_38"><pose>-12.925 -3.475 0.00 0 0 4.7124</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_38_0"><pose>-12.925 -3.475 0.25 0 0 4.7124</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_39"><pose>-12.025 -2.325 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_39_0"><pose>-12.025 -2.325 0.90 0 0 0.0000</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_40"><pose>-13.875 -2.425 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_40_0"><pose>-13.875 -2.425 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_41"><pose>-13.675 -6.475 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_41_0"><pose>-13.875 -7.175 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_41_1"><pose>-13.875 -5.775 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_42"><pose>-12.925 -6.475 0.00 0 0 4.7124</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_42_0"><pose>-12.925 -6.475 0.25 0 0 4.7124</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_43"><pose>-12.025 -5.325 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_43_0"><pose>-12.025 -5.325 0.90 0 0 0.0000</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_44"><pose>-13.875 -5.425 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_44_0"><pose>-13.875 -5.425 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_45"><pose>-13.675 -9.725 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_45_0"><pose>-13.875 -10.425 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_45_1"><pose>-13.875 -9.025 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_46"><pose>-12.925 -9.725 0.00 0 0 4.7124</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_46_0"><pose>-12.925 -9.725 0.25 0 0 4.7124</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_47"><pose>-12.025 -8.325 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_47_0"><pose>-12.025 -8.325 0.90 0 0 0.0000</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_48"><pose>-13.875 -8.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_48_0"><pose>-13.875 -8.675 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_49"><pose>-12.663 -13.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_49_0"><pose>-13.363 -13.475 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_49_1"><pose>-11.963 -13.475 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_50"><pose>-12.663 -12.925 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_50_0"><pose>-12.663 -12.925 0.25 0 0 0.0000</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="adjtable_51"><pose>-9.538 -13.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_51_0"><pose>-10.238 -13.475 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_51_1"><pose>-8.838 -13.475 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_52"><pose>-9.538 -12.925 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_52_0"><pose>-9.538 -12.925 0.25 0 0 0.0000</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_53"><pose>-13.875 -12.175 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_53_0"><pose>-13.875 -12.175 0.90 0 0 1.5708</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_54"><pose>-11.613 -13.875 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_54_0"><pose>-11.613 -13.875 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_55"><pose>1.025 -13.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_55_0"><pose>0.325 -13.475 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_55_1"><pose>1.725 -13.475 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_56"><pose>1.025 -12.925 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_56_0"><pose>1.025 -12.925 0.25 0 0 0.0000</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="adjtable_57"><pose>3.525 -13.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_57_0"><pose>2.825 -13.475 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_57_1"><pose>4.225 -13.475 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_58"><pose>3.525 -12.925 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_58_0"><pose>3.525 -12.925 0.25 0 0 0.0000</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_59"><pose>0.125 -12.175 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_59_0"><pose>0.125 -12.175 0.90 0 0 1.5708</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_60"><pose>2.075 -13.875 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_60_0"><pose>2.075 -13.875 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_61"><pose>6.900 -13.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_61_0"><pose>6.200 -13.475 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_61_1"><pose>7.600 -13.475 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_62"><pose>6.900 -12.925 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_62_0"><pose>6.900 -12.925 0.25 0 0 0.0000</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_63"><pose>5.125 -12.175 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_63_0"><pose>5.125 -12.175 0.90 0 0 1.5708</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_64"><pose>7.950 -13.875 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_64_0"><pose>7.950 -13.875 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_65"><pose>10.300 -13.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_65_0"><pose>9.600 -13.475 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_65_1"><pose>11.000 -13.475 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_66"><pose>10.300 -12.925 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_66_0"><pose>10.300 -12.925 0.25 0 0 0.0000</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="adjtable_67"><pose>12.850 -13.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_67_0"><pose>12.150 -13.475 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_67_1"><pose>13.550 -13.475 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_68"><pose>12.850 -12.925 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_68_0"><pose>12.850 -12.925 0.25 0 0 0.0000</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_69"><pose>9.375 -12.175 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_69_0"><pose>9.375 -12.175 0.90 0 0 1.5708</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_70"><pose>11.350 -13.875 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_70_0"><pose>11.350 -13.875 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_71"><pose>13.575 2.025 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_71_0"><pose>13.375 1.325 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_71_1"><pose>13.375 2.725 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_72"><pose>12.825 2.025 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_72_0"><pose>12.825 2.025 0.25 0 0 1.5708</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_73"><pose>11.925 3.175 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_73_0"><pose>11.925 3.175 0.90 0 0 0.0000</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_74"><pose>13.775 3.075 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_74_0"><pose>13.775 3.075 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_75"><pose>13.575 -0.975 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_75_0"><pose>13.375 -1.675 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_75_1"><pose>13.375 -0.275 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_76"><pose>12.825 -0.975 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_76_0"><pose>12.825 -0.975 0.25 0 0 1.5708</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_77"><pose>11.925 0.175 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_77_0"><pose>11.925 0.175 0.90 0 0 0.0000</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_78"><pose>13.775 0.075 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_78_0"><pose>13.775 0.075 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_79"><pose>13.575 -3.975 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_79_0"><pose>13.375 -4.675 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_79_1"><pose>13.375 -3.275 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_80"><pose>12.825 -3.975 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_80_0"><pose>12.825 -3.975 0.25 0 0 1.5708</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_81"><pose>11.925 -2.825 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_81_0"><pose>11.925 -2.825 0.90 0 0 0.0000</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_82"><pose>13.775 -2.925 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_82_0"><pose>13.775 -2.925 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_83"><pose>13.575 -6.975 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_83_0"><pose>13.375 -7.675 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_83_1"><pose>13.375 -6.275 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_84"><pose>12.825 -6.975 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_84_0"><pose>12.825 -6.975 0.25 0 0 1.5708</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_85"><pose>11.925 -5.825 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_85_0"><pose>11.925 -5.825 0.90 0 0 0.0000</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_86"><pose>13.775 -5.925 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_86_0"><pose>13.775 -5.925 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_87"><pose>13.575 -9.975 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_87_0"><pose>13.375 -10.675 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_87_1"><pose>13.375 -9.275 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_88"><pose>12.825 -9.975 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_88_0"><pose>12.825 -9.975 0.25 0 0 1.5708</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_89"><pose>11.925 -8.825 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_89_0"><pose>11.925 -8.825 0.90 0 0 0.0000</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_90"><pose>13.775 -8.925 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_90_0"><pose>13.775 -8.925 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_91"><pose>-4.925 -13.075 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_91_0"><pose>-5.625 -12.875 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_91_1"><pose>-4.225 -12.875 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="adjtable_92"><pose>-3.325 -13.075 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_92_0"><pose>-4.025 -12.875 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_92_1"><pose>-2.625 -12.875 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_93"><pose>-5.725 -13.825 0.00 0 0 3.1416</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_93_0"><pose>-5.725 -13.825 0.25 0 0 3.1416</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="officechairblack_94"><pose>-4.925 -13.825 0.00 0 0 3.1416</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_94_0"><pose>-4.925 -13.825 0.25 0 0 3.1416</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="officechairblack_95"><pose>-4.125 -13.825 0.00 0 0 3.1416</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_95_0"><pose>-4.125 -13.825 0.25 0 0 3.1416</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="officechairblack_96"><pose>-3.325 -13.825 0.00 0 0 3.1416</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_96_0"><pose>-3.325 -13.825 0.25 0 0 3.1416</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="officechairblack_97"><pose>-2.525 -13.825 0.00 0 0 3.1416</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_97_0"><pose>-2.525 -13.825 0.25 0 0 3.1416</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_98"><pose>-7.475 -13.475 0.00 0 0 -1.5708</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_98_0"><pose>-7.475 -13.475 0.90 0 0 -1.5708</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="adjtable_99"><pose>5.275 12.775 0.00 0 0 -0.7854</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_99_0"><pose>4.921 13.411 0.35 0 0 -0.7854</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_99_1"><pose>5.911 12.421 0.35 0 0 -0.7854</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_100"><pose>4.725 12.225 0.00 0 0 2.3562</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_100_0"><pose>4.725 12.225 0.25 0 0 2.3562</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="adjtable_101"><pose>9.025 11.025 0.00 0 0 -0.7854</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_101_0"><pose>8.671 11.661 0.35 0 0 -0.7854</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_101_1"><pose>9.661 10.671 0.35 0 0 -0.7854</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_102"><pose>8.475 10.475 0.00 0 0 2.3562</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_102_0"><pose>8.475 10.475 0.25 0 0 2.3562</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="adjtable_103"><pose>11.025 9.025 0.00 0 0 -0.7854</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_103_0"><pose>10.671 9.661 0.35 0 0 -0.7854</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_103_1"><pose>11.661 8.671 0.35 0 0 -0.7854</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_104"><pose>10.475 8.475 0.00 0 0 2.3562</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_104_0"><pose>10.475 8.475 0.25 0 0 2.3562</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="vendingmachine_105"><pose>13.125 4.275 0.00 0 0 3.1416</pose><geometry><mesh><uri>model://VendingMachine/meshes/VendingMachine.obj</uri></mesh></geometry></visual>
+        <collision name="vendingmachine_105_0"><pose>13.125 4.275 0.90 0 0 3.1416</pose><geometry><box><size>0.9 0.8 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_coffeetable_01_106"><pose>12.325 5.775 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_coffeetable_01_106_0"><pose>12.325 5.775 0.22 0 0 1.5708</pose><geometry><box><size>1.3 0.65 0.45</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_sofab_01_107"><pose>12.325 6.775 0.00 0 0 -1.5708</pose><geometry><mesh><uri>model://aws_robomaker_residential_SofaB_01/meshes/aws_SofaB_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_sofab_01_107_0"><pose>12.325 6.775 0.45 0 0 -1.5708</pose><geometry><box><size>0.73 0.84 0.9</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_sofab_01_108"><pose>12.325 4.775 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://aws_robomaker_residential_SofaB_01/meshes/aws_SofaB_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_sofab_01_108_0"><pose>12.325 4.775 0.45 0 0 1.5708</pose><geometry><box><size>0.73 0.84 0.9</size></box></geometry></collision>
+        <visual name="adjtable_109"><pose>-7.225 6.475 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_109_0"><pose>-7.925 6.675 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_109_1"><pose>-6.525 6.675 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_110"><pose>-7.225 5.725 0.00 0 0 3.1416</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_110_0"><pose>-7.225 5.725 0.25 0 0 3.1416</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="adjtable_111"><pose>-4.725 6.475 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_111_0"><pose>-5.425 6.675 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_111_1"><pose>-4.025 6.675 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_112"><pose>-4.725 5.725 0.00 0 0 3.1416</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_112_0"><pose>-4.725 5.725 0.25 0 0 3.1416</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_113"><pose>-3.825 4.825 0.00 0 0 4.7124</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_113_0"><pose>-3.825 4.825 0.90 0 0 4.7124</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_114"><pose>-6.175 6.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_114_0"><pose>-6.175 6.675 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_115"><pose>-7.225 -8.425 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_115_0"><pose>-7.925 -8.225 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_115_1"><pose>-6.525 -8.225 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_116"><pose>-7.225 -7.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_116_0"><pose>-7.225 -7.675 0.25 0 0 0.0000</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="adjtable_117"><pose>-4.725 -8.425 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_117_0"><pose>-5.425 -8.225 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_117_1"><pose>-4.025 -8.225 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_118"><pose>-4.725 -7.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_118_0"><pose>-4.725 -7.675 0.25 0 0 0.0000</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_119"><pose>-3.825 -6.775 0.00 0 0 4.7124</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_119_0"><pose>-3.825 -6.775 0.90 0 0 4.7124</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_120"><pose>-6.175 -8.625 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_120_0"><pose>-6.175 -8.625 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_121"><pose>-2.225 -8.425 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_121_0"><pose>-2.925 -8.225 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_121_1"><pose>-1.525 -8.225 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_122"><pose>-2.225 -7.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_122_0"><pose>-2.225 -7.675 0.25 0 0 0.0000</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="adjtable_123"><pose>0.275 -8.425 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_123_0"><pose>-0.425 -8.225 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_123_1"><pose>0.975 -8.225 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_124"><pose>0.275 -7.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_124_0"><pose>0.275 -7.675 0.25 0 0 0.0000</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_125"><pose>1.175 -6.775 0.00 0 0 4.7124</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_125_0"><pose>1.175 -6.775 0.90 0 0 4.7124</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_126"><pose>-1.175 -8.625 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_126_0"><pose>-1.175 -8.625 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_127"><pose>2.900 -8.425 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_127_0"><pose>2.200 -8.225 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_127_1"><pose>3.600 -8.225 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_128"><pose>2.900 -7.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_128_0"><pose>2.900 -7.675 0.25 0 0 0.0000</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="adjtable_129"><pose>5.650 -8.425 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_129_0"><pose>4.950 -8.225 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_129_1"><pose>6.350 -8.225 0.35 0 0 0.0000</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_130"><pose>5.650 -7.675 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_130_0"><pose>5.650 -7.675 0.25 0 0 0.0000</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_131"><pose>6.675 -6.775 0.00 0 0 4.7124</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_131_0"><pose>6.675 -6.775 0.90 0 0 4.7124</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_132"><pose>3.950 -8.625 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_132_0"><pose>3.950 -8.625 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="adjtable_133"><pose>-0.725 4.225 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_133_0"><pose>-0.925 3.525 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_133_1"><pose>-0.925 4.925 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="adjtable_134"><pose>-0.725 2.625 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_134_0"><pose>-0.925 1.925 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_134_1"><pose>-0.925 3.325 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_135"><pose>-1.575 2.225 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_135_0"><pose>-1.575 2.225 0.25 0 0 1.5708</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="officechairblack_136"><pose>0.125 2.225 0.00 0 0 -1.5708</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_136_0"><pose>0.125 2.225 0.25 0 0 -1.5708</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="officechairblack_137"><pose>-1.575 3.025 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_137_0"><pose>-1.575 3.025 0.25 0 0 1.5708</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="officechairblack_138"><pose>0.125 3.025 0.00 0 0 -1.5708</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_138_0"><pose>0.125 3.025 0.25 0 0 -1.5708</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="officechairblack_139"><pose>-1.575 3.825 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_139_0"><pose>-1.575 3.825 0.25 0 0 1.5708</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="officechairblack_140"><pose>0.125 3.825 0.00 0 0 -1.5708</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_140_0"><pose>0.125 3.825 0.25 0 0 -1.5708</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="officechairblack_141"><pose>-1.575 4.625 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_141_0"><pose>-1.575 4.625 0.25 0 0 1.5708</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="officechairblack_142"><pose>0.125 4.625 0.00 0 0 -1.5708</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_142_0"><pose>0.125 4.625 0.25 0 0 -1.5708</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="adjtable_143"><pose>2.625 2.025 0.00 0 0 1.5708</pose><geometry><mesh><uri>model://AdjTable/meshes/AdjTable.obj</uri></mesh></geometry></visual>
+        <collision name="adjtable_143_0"><pose>2.425 1.325 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <collision name="adjtable_143_1"><pose>2.425 2.725 0.35 0 0 1.5708</pose><geometry><box><size>0.08 0.08 0.7</size></box></geometry></collision>
+        <visual name="officechairblack_144"><pose>3.375 2.025 0.00 0 0 -1.5708</pose><geometry><mesh><uri>model://OfficeChairBlack/meshes/OfficeChairBlack.obj</uri></mesh></geometry></visual>
+        <collision name="officechairblack_144_0"><pose>3.375 2.025 0.25 0 0 -1.5708</pose><geometry><cylinder><radius>0.1</radius><length>0.5</length></cylinder></geometry></collision>
+        <visual name="metalcabinet_145"><pose>6.125 0.175 0.00 0 0 3.1416</pose><geometry><mesh><uri>model://MetalCabinet/meshes/MetalCabinet.obj</uri></mesh></geometry></visual>
+        <collision name="metalcabinet_145_0"><pose>6.125 0.175 0.90 0 0 3.1416</pose><geometry><box><size>0.8 0.44 1.8</size></box></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_146"><pose>-10.475 -8.975 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_146_0"><pose>-10.475 -8.975 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_147"><pose>0.525 9.025 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_147_0"><pose>0.525 9.025 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="aws_robomaker_residential_trash_01_148"><pose>9.025 -10.475 0.00 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="aws_robomaker_residential_trash_01_148_0"><pose>9.025 -10.475 0.20 0 0 0.0000</pose><geometry><cylinder><radius>0.14</radius><length>0.4</length></cylinder></geometry></collision>
+        <visual name="aws_robomaker_residential_portraita_01_149"><pose>-8.640 4.525 1.15 0 0 1.5708</pose><geometry><mesh><uri>model://aws_robomaker_residential_PortraitA_01/meshes/aws_PortraitA_01_visual.DAE</uri></mesh></geometry></visual>
+        <visual name="aws_robomaker_residential_portraitd_01_150"><pose>-8.640 -7.475 1.15 0 0 4.7124</pose><geometry><mesh><uri>model://aws_robomaker_residential_PortraitD_01/meshes/aws_PortraitD_01_visual.DAE</uri></mesh></geometry></visual>
+        <visual name="aws_robomaker_residential_portraite_01_151"><pose>-5.725 -9.140 1.15 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_PortraitE_01/meshes/aws_PortraitE_01_visual.DAE</uri></mesh></geometry></visual>
+        <visual name="aws_robomaker_residential_portraita_01_152"><pose>-0.975 -9.140 1.15 0 0 -3.1416</pose><geometry><mesh><uri>model://aws_robomaker_residential_PortraitA_01/meshes/aws_PortraitA_01_visual.DAE</uri></mesh></geometry></visual>
+        <visual name="aws_robomaker_residential_portraitd_01_153"><pose>4.275 -9.140 1.15 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_PortraitD_01/meshes/aws_PortraitD_01_visual.DAE</uri></mesh></geometry></visual>
+        <visual name="aws_robomaker_residential_portraite_01_154"><pose>-5.725 7.190 1.15 0 0 3.1416</pose><geometry><mesh><uri>model://aws_robomaker_residential_PortraitE_01/meshes/aws_PortraitE_01_visual.DAE</uri></mesh></geometry></visual>
+        <visual name="aws_robomaker_residential_portraita_01_155"><pose>0.775 7.190 1.15 0 0 0.0000</pose><geometry><mesh><uri>model://aws_robomaker_residential_PortraitA_01/meshes/aws_PortraitA_01_visual.DAE</uri></mesh></geometry></visual>
+        <visual name="aws_robomaker_residential_portraitd_01_156"><pose>7.190 -3.725 1.15 0 0 1.5708</pose><geometry><mesh><uri>model://aws_robomaker_residential_PortraitD_01/meshes/aws_PortraitD_01_visual.DAE</uri></mesh></geometry></visual>
+        <visual name="aws_robomaker_residential_portraite_01_157"><pose>7.190 -6.975 1.15 0 0 1.5708</pose><geometry><mesh><uri>model://aws_robomaker_residential_PortraitE_01/meshes/aws_PortraitE_01_visual.DAE</uri></mesh></geometry></visual>
+        <visual name="aws_robomaker_residential_portraita_01_158"><pose>-4.475 -0.390 1.15 0 0 -3.1416</pose><geometry><mesh><uri>model://aws_robomaker_residential_PortraitA_01/meshes/aws_PortraitA_01_visual.DAE</uri></mesh></geometry></visual>
+        <visual name="aws_robomaker_residential_portraitd_01_159"><pose>0.525 -1.560 1.15 0 0 3.1416</pose><geometry><mesh><uri>model://aws_robomaker_residential_PortraitD_01/meshes/aws_PortraitD_01_visual.DAE</uri></mesh></geometry></visual>
+        <visual name="aws_robomaker_residential_portraite_01_160"><pose>-11.060 -8.975 1.15 0 0 1.5708</pose><geometry><mesh><uri>model://aws_robomaker_residential_PortraitE_01/meshes/aws_PortraitE_01_visual.DAE</uri></mesh></geometry></visual>
+        <visual name="aws_robomaker_residential_portraita_01_161"><pose>9.610 -5.225 1.15 0 0 1.5708</pose><geometry><mesh><uri>model://aws_robomaker_residential_PortraitA_01/meshes/aws_PortraitA_01_visual.DAE</uri></mesh></geometry></visual>
+        <visual name="aws_robomaker_residential_tv_02_162"><pose>-0.725 6.950 0.95 0 0 -1.5708</pose><geometry><mesh><uri>model://aws_robomaker_residential_TV_02/meshes/aws_TV_01_visual.DAE</uri></mesh></geometry></visual>
+        <collision name="plant_pot_0"><pose>-10.825 9.375 0.21 0 0 0</pose><geometry><cylinder><radius>0.19</radius><length>0.42</length></cylinder></geometry></collision>
+        <collision name="plant_pot_1"><pose>-10.825 -8.625 0.21 0 0 0</pose><geometry><cylinder><radius>0.19</radius><length>0.42</length></cylinder></geometry></collision>
+        <collision name="plant_pot_2"><pose>9.375 -8.625 0.21 0 0 0</pose><geometry><cylinder><radius>0.19</radius><length>0.42</length></cylinder></geometry></collision>
+        <collision name="plant_pot_3"><pose>-1.575 7.425 0.15 0 0 0</pose><geometry><cylinder><radius>0.15</radius><length>0.3</length></cylinder></geometry></collision>
+        <collision name="plant_pot_4"><pose>0.125 7.425 0.15 0 0 0</pose><geometry><cylinder><radius>0.15</radius><length>0.3</length></cylinder></geometry></collision>
+        <collision name="plant_pot_5"><pose>-4.475 -11.075 0.21 0 0 0</pose><geometry><cylinder><radius>0.19</radius><length>0.42</length></cylinder></geometry></collision>
+        <collision name="plant_pot_6"><pose>5.525 -11.075 0.21 0 0 0</pose><geometry><cylinder><radius>0.19</radius><length>0.42</length></cylinder></geometry></collision>
+        <collision name="plant_pot_7"><pose>-7.475 9.375 0.15 0 0 0</pose><geometry><cylinder><radius>0.15</radius><length>0.3</length></cylinder></geometry></collision>
+        <collision name="plant_pot_8"><pose>-1.725 9.375 0.21 0 0 0</pose><geometry><cylinder><radius>0.19</radius><length>0.42</length></cylinder></geometry></collision>
+        <collision name="plant_pot_9"><pose>7.375 -7.475 0.15 0 0 0</pose><geometry><cylinder><radius>0.15</radius><length>0.3</length></cylinder></geometry></collision>
+        <collision name="plant_pot_10"><pose>3.275 13.775 0.21 0 0 0</pose><geometry><cylinder><radius>0.19</radius><length>0.42</length></cylinder></geometry></collision>
+        <collision name="plant_pot_11"><pose>13.675 7.275 0.21 0 0 0</pose><geometry><cylinder><radius>0.19</radius><length>0.42</length></cylinder></geometry></collision>
+        <collision name="plant_pot_12"><pose>-0.625 -11.875 0.15 0 0 0</pose><geometry><cylinder><radius>0.15</radius><length>0.3</length></cylinder></geometry></collision>
+        <collision name="plant_pot_13"><pose>-0.725 -13.825 0.21 0 0 0</pose><geometry><cylinder><radius>0.19</radius><length>0.42</length></cylinder></geometry></collision>
+        <collision name="plant_pot_14"><pose>-8.375 13.925 0.21 0 0 0</pose><geometry><cylinder><radius>0.19</radius><length>0.42</length></cylinder></geometry></collision>
+        <collision name="plant_pot_15"><pose>-3.175 6.675 0.15 0 0 0</pose><geometry><cylinder><radius>0.15</radius><length>0.3</length></cylinder></geometry></collision>
+        <collision name="plant_pot_16"><pose>1.725 6.675 0.15 0 0 0</pose><geometry><cylinder><radius>0.15</radius><length>0.3</length></cylinder></geometry></collision>
+        <collision name="plant_pot_17"><pose>-8.075 -9.375 0.15 0 0 0</pose><geometry><cylinder><radius>0.15</radius><length>0.3</length></cylinder></geometry></collision>
+      </link>
+    </model>
+  </world>
+</sdf>

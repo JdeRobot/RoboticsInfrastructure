@@ -296,6 +296,7 @@ COPY public.robots (id, name, launch_file_path, entity, extra_config, model_path
 65	Ur5 SCHUNK SGB 40	/home/ws/src/CustomRobots/robot_arms/launch/ur5.launch.py	ur5_sgb40	end_effector:=schunk_sgb40	robot_arms/models/ur5/ur5_sgb40.urdf.xacro
 66	TurtleBot3 Burger Physical Laser Mapping	/home/ws/src/CustomRobots/turtlebot3/launch/turtlebot3_burger_physical.launch.py	turtlebot3	namespace:=do150	turtlebot3/models/turtlebot3/turtlebot3_burger.urdf.xacro
 70	TurtleBot 4 Laser Mapping	/home/ws/src/CustomRobots/turtlebot4/launch/turtlebot4.launch.py	turtlebot4	noise:=low namespace:=do150	turtlebot4/models/turtlebot4/turtlebot4.urdf.xacro
+71	Unitree G1	/home/ws/src/CustomRobots/unitree_g1/launch/unitree_g1.launch.py	g1	None	unitree_g1/models/unitree_g1/model.sdf
 \.
 
 
@@ -379,6 +380,7 @@ COPY public.scenes (id, name, launch_file_path, ros_version, type, model_path) F
 111	Pick And Place SCHUNK SGB 40	/opt/jderobot/Launchers/pick_place_sgb40.launch.py	ROS2	gz	pick_place.urdf
 112	TurtleBot3 Burger Physical	/opt/jderobot/Launchers/physical.launch.py	ROS2	physical	turtlebot3_burger.urdf
 115	UDC Lab Grid World	/opt/jderobot/Launchers/udc_lab.launch.py	ROS2	gz	udc_lab.urdf
+117	Intel Research Lab	/opt/jderobot/Launchers/intel_lab.launch.py	ROS2	gz	intel_lab.urdf
 \.
 
 
@@ -761,6 +763,11 @@ COPY public.scenes_supported_tools (id, scene_id, tool_id, config) FROM stdin;
 371	110	state_monitor	None
 372	110	simulator	None
 373	110	rviz	None
+374	117	console	None
+375	117	web_gui	None
+376	117	state_monitor	None
+377	117	simulator	/opt/jderobot/Launchers/visualization/intel_lab.config
+378	117	rviz	None
 \.
 
 
@@ -882,6 +889,8 @@ COPY public.worlds (id, name, scene_id) FROM stdin;
 120	Pick And Place SCHUNK SGB 40 World	111
 121	Laser Mapping TurtleBot3 Burger Physical	112
 125	UDC Lab Grid World TurtleBot4	115
+127	Intel Research Lab TurtleBot4	117
+131	Simple Circuit Unitree G1	23
 \.
 
 
@@ -1003,6 +1012,8 @@ COPY public.worlds_robots (id, world_id, robot_id, poses) FROM stdin;
 110	120	65	{{0.0,0.0,0.9,0.0,0.0,0.0}}
 112	121	66	{{0.0,0.0,0.0,0.0,0.0,0.0}}
 115	125	70	{{-0.2,1.8,0.0,0.0,0.0,-1.5708}}
+117	127	70	{{8.58,0.28,0.0,0.0,0.0,1.5708}}
+121	131	71	{{53.462,-10.734,0.8,0,0,-1.57}}
 \.
 
 
