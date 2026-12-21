@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 4.2.3)
 project(jderobot_drones_cpp)
 
 if(NOT CMAKE_CXX_STANDARD)
@@ -20,14 +20,24 @@ find_package(cv_bridge REQUIRED)
 find_package(image_transport REQUIRED)
 find_package(OpenCV REQUIRED)
 find_package(std_srvs REQUIRED)
+find_package(tf2 REQUIRED)
 
 include_directories(include)
 
 add_library(drone_lib_cpp SHARED src/drone_wrapper.cpp)
 
-ament_target_dependencies(drone_lib_cpp 
-    rclcpp as2_core as2_msgs as2_motion_reference_handlers 
-    geometry_msgs sensor_msgs std_srvs cv_bridge image_transport OpenCV)
+target_link_libraries(drone_lib_cpp 
+  rclcpp::rclcpp 
+  tf2::tf2
+  as2_core::as2_core
+  as2_msgs::as2_msgs
+  as2_motion_reference_handlers::as2_motion_reference_handlers
+  geometry_msgs::geometry_msgs
+  sensor_msgs::sensor_msgs
+  std_srvs::std_srvs
+  cv_bridge::cv_bridge
+  image_transport::image_transport
+)
 
 install(TARGETS drone_lib_cpp
   ARCHIVE DESTINATION lib
@@ -39,4 +49,17 @@ install(DIRECTORY include/ DESTINATION include)
 
 ament_export_include_directories(include)
 ament_export_libraries(drone_lib_cpp)
+ament_export_dependencies(
+  rclcpp
+  tf2
+  as2_core
+  as2_msgs
+  as2_motion_reference_handlers
+  geometry_msgs
+  sensor_msgs
+  std_srvs
+  cv_bridge
+  image_transport
+  OpenCV 
+)
 ament_package()

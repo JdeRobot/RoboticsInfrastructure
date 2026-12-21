@@ -11,8 +11,8 @@
 #include <geometry_msgs/msg/pose_stamped.hpp>
 #include <std_srvs/srv/set_bool.hpp>
 #include <rclcpp/rclcpp.hpp>
-#include <tf2/LinearMath/Quaternion.h>
-#include <tf2/LinearMath/Matrix3x3.h>
+#include <tf2/LinearMath/Quaternion.hpp>
+#include <tf2/LinearMath/Matrix3x3.hpp>
 #include <vector>
 
 class DroneWrapper : public as2::Node {

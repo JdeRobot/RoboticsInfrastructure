@@ -49,5 +49,5 @@ newer expects, `mir_driver` does that itself in `driver` mode.
 ## Dependency
 
 Needs `roslibpy`, a plain Python websocket client, not a ROS package. RADI
-installs it in `scripts/RADI/Dockerfile.dependencies_humble`. Outside RADI
+installs it in `scripts/RADI/Dockerfile.dependencies_lyrical`. Outside RADI
 use `pip install roslibpy`.

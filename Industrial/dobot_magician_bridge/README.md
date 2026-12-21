@@ -51,7 +51,7 @@ starting the container both work with:
 
 The host `/dev` goes to `/host_dev` instead of `/dev`, so the host terminals
 in `/dev/pts` never show up inside the container. Already set in
-`compose_cfg/dev_humble_*.yaml` of RoboticsAcademy. Only works on Linux hosts,
+`compose_cfg/dev_lyrical_*.yaml` of RoboticsAcademy. Only works on Linux hosts,
 Docker Desktop on Windows and macOS does not pass USB devices through.
 
 ## Not using pyserial

@@ -12,8 +12,8 @@ import json
 from std_msgs.msg import String, Float64
 from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
 
-from gz.msgs10.pose_v_pb2 import Pose_V
-from gz.transport13 import Node as GazeboNode, SubscribeOptions
+from gz.msgs.pose_v_pb2 import Pose_V
+from gz.transport import Node as GazeboNode, SubscribeOptions
 
 
 class sausageSpawner(Node):

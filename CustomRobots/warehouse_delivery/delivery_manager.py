@@ -12,8 +12,8 @@ from rclpy.qos import QoSProfile, DurabilityPolicy
 from rosgraph_msgs.msg import Clock
 from std_msgs.msg import Bool, Empty, Int32
 
-from gz.msgs10.pose_v_pb2 import Pose_V
-from gz.transport13 import Node as GzNode, SubscribeOptions
+from gz.msgs.pose_v_pb2 import Pose_V
+from gz.transport import Node as GzNode, SubscribeOptions
 
 WORLD = "default"
 MODELS_DIR = os.path.dirname(os.path.abspath(__file__))

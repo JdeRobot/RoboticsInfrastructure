@@ -112,7 +112,7 @@
     </joint>
   </xacro:macro>
 
-  <!-- Humble gz_ros2_control only drives a mimic joint through these params -->
+  <!-- Lyrical gz_ros2_control only drives a mimic joint through these params -->
   <xacro:macro name="mimic_joint_control" params="name multiplier">
     <joint name="${name}">
       <param name="mimic">gripper_base_to_gripper_left3</param>

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 4.2.3)
 project(custom_robots)
 
 # Define project root directory
@@ -35,8 +35,8 @@ foreach(dependency ${PROJECT_DEPENDENCIES})
   find_package(${dependency} REQUIRED)
 endforeach()
 
-add_subdirectory(follow_person_harmonic)
-add_subdirectory(warehouse_delivery)
+# add_subdirectory(follow_person_harmonic)
+# add_subdirectory(warehouse_delivery)
 
 # ============================================================================
 # Person plugin
@@ -84,6 +84,11 @@ install(
     turtlebot3/models
     turtlebot3/launch
 
+    turtlebot4/models
+    turtlebot4/launch
+
+    grid_world/models
+
     logistic_holonomic_robot/models
     logistic_holonomic_robot/launch
 
@@ -122,6 +127,7 @@ install(
     marker_visual_loc/models
 
     turtlebot3/urdf
+    turtlebot3/config
 
     laser_mapping/models
 
@@ -168,6 +174,12 @@ install(PROGRAMS
     palletizing/scripts/palletizing_scene.py
   DESTINATION lib/${PROJECT_NAME}
   RENAME palletizing_scene)
+
+# Real TurtleBot3 Burger cmd_vel watchdog
+install(PROGRAMS
+    turtlebot3/scripts/cmd_vel_watchdog.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME cmd_vel_watchdog)
 
 # install(
 #   FILES ${RI_ROOT_DIR}/Launchers/follow_road.launch.py
