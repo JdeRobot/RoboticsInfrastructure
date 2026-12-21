@@ -36,7 +36,7 @@ foreach(dependency ${PROJECT_DEPENDENCIES})
 endforeach()
 
 # add_subdirectory(follow_person_harmonic)
-# add_subdirectory(warehouse_delivery)
+add_subdirectory(warehouse_delivery)
 
 # ============================================================================
 # Person plugin

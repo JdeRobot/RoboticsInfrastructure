@@ -595,7 +595,9 @@ int main(int argc, char ** argv)
 
     // ROBOT
     if (param_ROB != "none"){
-        move_group_interface_ROB = std::make_shared<MoveGroupInterface>(node2, param_ROB_GROUP);
+        // MoveIt 2.15 looks for move_group in the root namespace unless it is given
+        move_group_interface_ROB = std::make_shared<MoveGroupInterface>(
+            node2, MoveGroupInterface::Options(param_ROB_GROUP, MoveGroupInterface::ROBOT_DESCRIPTION, node2->get_namespace()));
 
         move_group_interface_ROB->setMaxVelocityScalingFactor(0.5);
         move_group_interface_ROB->setMaxAccelerationScalingFactor(0.5);
@@ -615,7 +617,8 @@ int main(int argc, char ** argv)
 
     // END EFFECTOR
     if (param_EE != "none"){
-        move_group_interface_EE = std::make_shared<MoveGroupInterface>(node2, param_EE);
+        move_group_interface_EE = std::make_shared<MoveGroupInterface>(
+            node2, MoveGroupInterface::Options(param_EE, MoveGroupInterface::ROBOT_DESCRIPTION, node2->get_namespace()));
 
         move_group_interface_EE->setMaxVelocityScalingFactor(1.0);
         move_group_interface_EE->setMaxAccelerationScalingFactor(1.0);
