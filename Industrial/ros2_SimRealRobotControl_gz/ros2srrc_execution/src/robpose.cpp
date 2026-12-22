@@ -148,7 +148,9 @@ int main(int argc, char **argv)
   executor.add_node(moveit_node);
   std::thread([&executor]() { executor.spin(); }).detach();
 
-  move_group_interface_ROB = std::make_shared<MoveGroupInterface>(moveit_node, param_ROB_GROUP);
+  // MoveIt 2.15 looks for move_group in the root namespace unless it is given
+  move_group_interface_ROB = std::make_shared<MoveGroupInterface>(
+    moveit_node, MoveGroupInterface::Options(param_ROB_GROUP, MoveGroupInterface::ROBOT_DESCRIPTION, moveit_node->get_namespace()));
 
   RCLCPP_INFO(
       node->get_logger(),

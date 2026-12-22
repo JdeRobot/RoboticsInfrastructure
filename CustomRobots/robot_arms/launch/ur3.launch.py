@@ -354,7 +354,7 @@ def launch_setup(context):
 
     servo_node = Node(
         package="moveit_servo",
-        executable="servo_node_main",
+        executable="servo_node",
         parameters=[
             {"moveit_servo": servo_yaml},
             robot_description,
