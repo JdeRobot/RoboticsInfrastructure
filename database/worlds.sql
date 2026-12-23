@@ -801,6 +801,7 @@ state_monitor	None
 rviz	None
 webcam	None
 video	None
+rqt	None
 \.
 
 

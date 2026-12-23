@@ -5,6 +5,7 @@ http:
         prefixes:
           - "/sim"
           - "/rviz"
+          - "/rqt"
           - "/manager"
           - "/console"
           - "/lsp"
@@ -34,6 +35,14 @@ http:
       middlewares:
         - "api-stripprefix"
       service: rviz
+    rqt-http:
+      entryPoints:
+        - "http"
+      rule: "PathPrefix(`/rqt`)"
+      priority: 10
+      middlewares:
+        - "api-stripprefix"
+      service: rqt
     sim-http:
       entryPoints:
         - "http"
@@ -79,6 +88,11 @@ http:
         strategy: "wrr"
         servers:
           - url: "http://127.0.0.1:6081"
+    rqt:
+      loadBalancer:
+        strategy: "wrr"
+        servers:
+          - url: "http://127.0.0.1:6083"
     console:
       loadBalancer:
         strategy: "wrr"
