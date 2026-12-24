@@ -108,10 +108,34 @@ get_gpu_device() {
     return 1
 }
 
+# Remove from the container the NVIDIA cards that can not be used because the NVIDIA driver is not available.
+# Gazebo renders the sensors with the first EGL device, and in laptops with hybrid graphics that one can be
+# the NVIDIA card even if another GPU is selected, so no camera would work.
+hide_unusable_nvidia() {
+    if command -v nvidia-smi &> /dev/null && nvidia-smi &> /dev/null; then
+        return
+    fi
+
+    for node in /dev/dri/card* /dev/dri/renderD*; do
+        driver=$(basename "$(readlink "/sys/class/drm/$(basename "$node")/device/driver")")
+        if [ ! -e "$node" ] || [ "$driver" != "nvidia" ]; then
+            continue
+        fi
+
+        # Only with --device the nodes belong to the container (tmpfs), with a volume they are the ones of the host
+        if [ "$(findmnt -n -o FSTYPE -T "$node")" == "tmpfs" ] && rm "$node"; then
+            echo "INFO: Hiding $node, the NVIDIA driver is not available." >&2
+        else
+            echo "WARNING: $node can not be used and could not be hidden, the simulation may fail to render." >&2
+        fi
+    done
+}
+
 # Check if a preferred vendor is passed as an argument
 preferred_vendor="${1,,}"  # Convert to lowercase
 
 # Get the GPU device path based on priority and set DRI_NAME
 echo -e "\n--- GPU acceleration info ---"
+hide_unusable_nvidia
 get_gpu_device "$preferred_vendor"
 echo -e "-----------------------------\n"

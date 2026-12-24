@@ -1,51 +1,25 @@
 #include "common_interfaces_cpp/hal/classnet.hpp"
 
+#include <algorithm>
+#include <array>
+#include <cmath>
 #include <sstream>
 #include <stdexcept>
 
-const std::string FROZEN_GRAPH = "/resources/models/ssd_inception_v2_coco.pb";
-const std::string PB_TXT = "/resources/models/ssd_inception_v2_coco.pbtxt";
-const int SIZE = 300;
+const std::string MODEL = "/resources/models/yolo26n.onnx";
+const int SIZE = 640;
 
-const std::map<int, std::string> LABEL_MAP = {
-    {0, "unlabeled"}, {1, "person"}, {2, "bicycle"}, {3, "car"}, {4, "motorcycle"},
-    {5, "airplane"}, {6, "bus"}, {7, "train"}, {8, "truck"}, {9, "boat"},
-    {10, "traffic"}, {11, "fire"}, {12, "street"}, {13, "stop"}, {14, "parking"},
-    {15, "bench"}, {16, "bird"}, {17, "cat"}, {18, "dog"}, {19, "horse"},
-    {20, "sheep"}, {21, "cow"}, {22, "elephant"}, {23, "bear"}, {24, "zebra"},
-    {25, "giraffe"}, {26, "hat"}, {27, "backpack"}, {28, "umbrella"}, {29, "shoe"},
-    {30, "eye"}, {31, "handbag"}, {32, "tie"}, {33, "suitcase"}, {34, "frisbee"},
-    {35, "skis"}, {36, "snowboard"}, {37, "sports"}, {38, "kite"}, {39, "baseball"},
-    {40, "baseball"}, {41, "skateboard"}, {42, "surfboard"}, {43, "tennis"}, {44, "bottle"},
-    {45, "plate"}, {46, "wine"}, {47, "cup"}, {48, "fork"}, {49, "knife"},
-    {50, "spoon"}, {51, "bowl"}, {52, "banana"}, {53, "apple"}, {54, "sandwich"},
-    {55, "orange"}, {56, "broccoli"}, {57, "carrot"}, {58, "hot"}, {59, "pizza"},
-    {60, "donut"}, {61, "cake"}, {62, "chair"}, {63, "couch"}, {64, "potted"},
-    {65, "bed"}, {66, "mirror"}, {67, "dining"}, {68, "window"}, {69, "desk"},
-    {70, "toilet"}, {71, "door"}, {72, "tv"}, {73, "laptop"}, {74, "mouse"},
-    {75, "remote"}, {76, "keyboard"}, {77, "cell"}, {78, "microwave"}, {79, "oven"},
-    {80, "toaster"}, {81, "sink"}, {82, "refrigerator"}, {83, "blender"}, {84, "book"},
-    {85, "clock"}, {86, "vase"}, {87, "scissors"}, {88, "teddy"}, {89, "hair"},
-    {90, "toothbrush"}, {91, "hair"}, {92, "banner"}, {93, "blanket"}, {94, "branch"},
-    {95, "bridge"}, {96, "building"}, {97, "bush"}, {98, "cabinet"}, {99, "cage"},
-    {100, "cardboard"}, {101, "carpet"}, {102, "ceiling"}, {103, "ceiling"}, {104, "cloth"},
-    {105, "clothes"}, {106, "clouds"}, {107, "counter"}, {108, "cupboard"}, {109, "curtain"},
-    {110, "desk"}, {111, "dirt"}, {112, "door"}, {113, "fence"}, {114, "floor"},
-    {115, "floor"}, {116, "floor"}, {117, "floor"}, {118, "floor"}, {119, "flower"},
-    {120, "fog"}, {121, "food"}, {122, "fruit"}, {123, "furniture"}, {124, "grass"},
-    {125, "gravel"}, {126, "ground"}, {127, "hill"}, {128, "house"}, {129, "leaves"},
-    {130, "light"}, {131, "mat"}, {132, "metal"}, {133, "mirror"}, {134, "moss"},
-    {135, "mountain"}, {136, "mud"}, {137, "napkin"}, {138, "net"}, {139, "paper"},
-    {140, "pavement"}, {141, "pillow"}, {142, "plant"}, {143, "plastic"}, {144, "platform"},
-    {145, "playingfield"}, {146, "railing"}, {147, "railroad"}, {148, "river"}, {149, "road"},
-    {150, "rock"}, {151, "roof"}, {152, "rug"}, {153, "salad"}, {154, "sand"},
-    {155, "sea"}, {156, "shelf"}, {157, "sky"}, {158, "skyscraper"}, {159, "snow"},
-    {160, "solid"}, {161, "stairs"}, {162, "stone"}, {163, "straw"}, {164, "structural"},
-    {165, "table"}, {166, "tent"}, {167, "textile"}, {168, "towel"}, {169, "tree"},
-    {170, "vegetable"}, {171, "wall"}, {172, "wall"}, {173, "wall"}, {174, "wall"},
-    {175, "wall"}, {176, "wall"}, {177, "wall"}, {178, "water"}, {179, "waterdrops"},
-    {180, "window"}, {181, "window"}, {182, "wood"}
+static const std::array<const char*, 80> classes = {
+    "person", "bicycle", "car", "motorcycle", "airplane", "bus", "train", "truck", "boat", "traffic light",
+    "fire hydrant", "stop sign", "parking meter", "bench", "bird", "cat", "dog", "horse", "sheep", "cow",
+    "elephant", "bear", "zebra", "giraffe", "backpack", "umbrella", "handbag", "tie", "suitcase", "frisbee",
+    "skis", "snowboard", "sports ball", "kite", "baseball bat", "baseball glove", "skateboard", "surfboard", "tennis racket", "bottle",
+    "wine glass", "cup", "fork", "knife", "spoon", "bowl", "banana", "apple", "sandwich", "orange",
+    "broccoli", "carrot", "hot dog", "pizza", "donut", "cake", "chair", "couch", "potted plant", "bed",
+    "dining table", "toilet", "tv", "laptop", "mouse", "remote", "keyboard", "cell phone", "microwave", "oven",
+    "toaster", "sink", "refrigerator", "book", "clock", "vase", "scissors", "teddy bear", "hair drier", "toothbrush"
 };
+
 
 BoundingBox::BoundingBox(
     int identifier,
@@ -82,40 +56,69 @@ std::string BoundingBox::to_string() const
 
 NeuralNetwork::NeuralNetwork()
 {
-    net = cv::dnn::readNetFromTensorflow(FROZEN_GRAPH, PB_TXT);
+    net = cv::dnn::readNetFromONNX(MODEL);
 
     if (net.empty()) {
         throw std::runtime_error("Failed to load neural network model");
     }
 }
 
-cv::Mat NeuralNetwork::detect(const cv::Mat& img)
+std::vector<BoundingBox> NeuralNetwork::detect(const cv::Mat& image)
 {
-    if (img.empty()) {
-        return cv::Mat();
+    std::vector<BoundingBox> bounding_boxes;
+
+    if (image.empty()) {
+        return bounding_boxes;
     }
 
-    cv::Mat blob = cv::dnn::blobFromImage(
-        img,
-        1.0 / 127.5,
-        cv::Size(SIZE, SIZE),
-        cv::Scalar(127.5, 127.5, 127.5),
-        true,
-        false
-    );
+    // Letterbox to 640 x 640, matching the Python example.
+    const double gain = std::min(double(SIZE) / image.cols, double(SIZE) / image.rows);
+    // nearbyint uses ties-to-even rounding, as Python round() does.
+    const int newWidth = int(std::nearbyint(image.cols * gain));
+    const int newHeight = int(std::nearbyint(image.rows * gain));
+    const int left = (SIZE - newWidth) / 2, top = (SIZE - newHeight) / 2;
+    cv::Mat resized, padded;
+    cv::resize(image, resized, cv::Size(newWidth, newHeight));
+    cv::copyMakeBorder(resized, padded, top, SIZE - newHeight - top,
+        left, SIZE - newWidth - left, cv::BORDER_CONSTANT, cv::Scalar(114, 114, 114));
+    cv::Mat blob = cv::dnn::blobFromImage(padded, 1.0 / 255.0,
+        cv::Size(), cv::Scalar(), true, false, CV_32F);
 
     std::lock_guard<std::mutex> lock(net_mutex_);
 
     net.setInput(blob);
-    cv::Mat cv_out = net.forward();
+    cv::Mat output = net.forward();
 
-    if (cv_out.empty() || cv_out.dims < 4) {
-        return cv::Mat();
+    // Model output is [1, detections, 6]: x1, y1, x2, y2, score, class
+    if (output.empty() || output.dims != 3 || output.size[2] < 6) {
+        return bounding_boxes;
     }
 
-    // cvOut dimension is typically [1, 1, N, 7]. Reshape to [N, 7] to mimic cvOut[0, 0, :, :]
-    cv::Mat detections(cv_out.size[2], cv_out.size[3], CV_32F, cv_out.ptr<float>());
-    return detections.clone();
+    for (int i = 0; i < output.size[1]; ++i) {
+        const float* row = output.ptr<float>(0, i);
+        if (row[4] < 0.35) continue;
+        const int classId = int(row[5]);
+        if (classId < 0 || classId >= int(classes.size()))
+            throw std::runtime_error("Unexpected class ID in model output.");
+        const float x1 = std::clamp(float((row[0] - left) / gain), 0.0f, float(image.cols));
+        const float y1 = std::clamp(float((row[1] - top) / gain), 0.0f, float(image.rows));
+        const float x2 = std::clamp(float((row[2] - left) / gain), 0.0f, float(image.cols));
+        const float y2 = std::clamp(float((row[3] - top) / gain), 0.0f, float(image.rows));
+
+        BoundingBox bounding_box(
+            classId,
+            classes[classId],
+            row[4],
+            int(std::nearbyint(x1)),
+            int(std::nearbyint(y1)),
+            int(std::nearbyint(x2)),
+            int(std::nearbyint(y2))
+        );
+    
+        bounding_boxes.push_back(bounding_box);
+    }
+
+    return bounding_boxes;
 }
 
 // Get bounding boxes function
@@ -127,43 +130,7 @@ std::vector<BoundingBox> NeuralNetwork::getBoundingBoxes(const cv::Mat& img)
         return bounding_boxes;
     }
 
-    const int rows = img.rows;
-    const int cols = img.cols;
+    std::vector<BoundingBox> detections = detect(img);
 
-    cv::Mat detections = detect(img);
-
-    if (detections.empty()) {
-        return bounding_boxes;
-    }
-
-    for (int i = 0; i < detections.rows; ++i) {
-        int identifier = static_cast<int>(detections.at<float>(i, 1));
-        float score = detections.at<float>(i, 2);
-
-        float xmin = detections.at<float>(i, 3) * cols;
-        float ymin = detections.at<float>(i, 4) * rows;
-        float xmax = detections.at<float>(i, 5) * cols;
-        float ymax = detections.at<float>(i, 6) * rows;
-
-        std::string class_name;
-
-        auto it = LABEL_MAP.find(identifier);
-        if (it != LABEL_MAP.end()) {
-            class_name = it->second;
-        }
-
-        BoundingBox bounding_box(
-            identifier,
-            class_name,
-            score,
-            xmin,
-            ymin,
-            xmax,
-            ymax
-        );
-
-        bounding_boxes.push_back(bounding_box);
-    }
-
-    return bounding_boxes;
+    return detections;
 }
