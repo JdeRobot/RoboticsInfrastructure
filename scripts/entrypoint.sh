@@ -14,7 +14,6 @@ optional arguments:\n
 debug=false
 log=false
 webserver=true
-secure=false
 btstudio=false
 freeze=false
 
@@ -35,9 +34,6 @@ while [[ "$1" =~ ^- && ! "$1" == "--" ]]; do case $1 in
     ;;
   -f | --freeze )
     freeze=true
-    ;;
-  --secure )
-    secure=true
     ;;
   -s | --server )
     webserver=true
@@ -69,13 +65,6 @@ fi
 
 if [ $webserver == true ]; then
     runserver="python3 /RoboticsAcademy/manage.py runserver 0.0.0.0:7164"
-fi
-
-if [ $secure == true ]; then
-    rm /etc/traefik/routes.yaml
-    mv /etc/traefik/routes_secure.yaml /etc/traefik/routes.yaml
-else
-    rm /etc/traefik/routes_secure.yaml /etc/traefik/traefik_secure.yaml
 fi
 
 source /opt/ros/lyrical/setup.bash

@@ -10,12 +10,25 @@ http:
           - "/console"
           - "/lsp"
           - "/ras"
+
   routers:
     app-http:
       entryPoints:
         - "http"
       rule: "PathPrefix(`/manager`)"
       priority: 11
+      service: app
+      middlewares:
+        - "api-stripprefix"
+    # Same route using TLS. Without certs in /etc/certs only app-http is usable.
+    # If the certs are added or renewed while running, reload them with:
+    #   touch /etc/traefik/routes.yaml
+    app-https:
+      entryPoints:
+        - "http"
+      rule: "PathPrefix(`/manager`)"
+      priority: 11
+      tls: {}
       service: app
       middlewares:
         - "api-stripprefix"
@@ -103,3 +116,10 @@ http:
         strategy: "wrr"
         servers:
           - url: "http://127.0.0.1:5000"
+
+tls:
+  stores:
+    default:
+      defaultCertificate:
+        certFile: "/etc/certs/cert.pem"
+        keyFile: "/etc/certs/privkey.pem"
