@@ -3,16 +3,12 @@
 
 #include <string>
 #include <vector>
-#include <map>
 #include <mutex>
 #include <opencv2/opencv.hpp>
 #include <opencv2/dnn.hpp>
 
-extern const std::string FROZEN_GRAPH;
-extern const std::string PB_TXT;
+extern const std::string MODEL;
 extern const int SIZE;
-
-extern const std::map<int, std::string> LABEL_MAP;
 
 class BoundingBox {
 public:
@@ -41,7 +37,7 @@ class NeuralNetwork {
 public:
     NeuralNetwork();
 
-    cv::Mat detect(const cv::Mat& img);
+    std::vector<BoundingBox> detect(const cv::Mat& img);
     // Get bounding boxes function
     std::vector<BoundingBox> getBoundingBoxes(const cv::Mat& img);
 
