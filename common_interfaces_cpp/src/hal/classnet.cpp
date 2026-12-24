@@ -1,5 +1,8 @@
 #include "common_interfaces_cpp/hal/classnet.hpp"
 
+#include <algorithm>
+#include <array>
+#include <cmath>
 #include <sstream>
 #include <stdexcept>
 
@@ -53,7 +56,7 @@ std::string BoundingBox::to_string() const
 
 NeuralNetwork::NeuralNetwork()
 {
-    net = cv::dnn::readNetFromTensorflow(FROZEN_GRAPH, PB_TXT);
+    net = cv::dnn::readNetFromONNX(MODEL);
 
     if (net.empty()) {
         throw std::runtime_error("Failed to load neural network model");
@@ -86,7 +89,8 @@ std::vector<BoundingBox> NeuralNetwork::detect(const cv::Mat& image)
     net.setInput(blob);
     cv::Mat output = net.forward();
 
-    if (output.empty() || output.dims < 4) {
+    // Model output is [1, detections, 6]: x1, y1, x2, y2, score, class
+    if (output.empty() || output.dims != 3 || output.size[2] < 6) {
         return bounding_boxes;
     }
 

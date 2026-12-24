@@ -3,16 +3,12 @@
 
 #include <string>
 #include <vector>
-#include <map>
 #include <mutex>
 #include <opencv2/opencv.hpp>
 #include <opencv2/dnn.hpp>
 
-extern const std::string FROZEN_GRAPH;
-extern const std::string PB_TXT;
+extern const std::string MODEL;
 extern const int SIZE;
-
-extern const std::map<int, std::string> LABEL_MAP;
 
 class BoundingBox {
 public:
