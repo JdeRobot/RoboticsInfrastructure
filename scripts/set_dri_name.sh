@@ -43,6 +43,18 @@ get_gpu_device() {
 
                 # Check if we found any GPU device paths
                 if [ ${#files[@]} -eq 0 ]; then
+                    # Docker Desktop only exposes /dev/dxg and hides the vendor, so ask Mesa which GPU it can render with
+                    # DRI_NAME stays unset because VirtualGL is not needed there
+                    for name in NVIDIA AMD Intel; do
+                        if MESA_D3D12_DEFAULT_ADAPTER_NAME="$name" GALLIUM_DRIVER=d3d12 timeout 10 eglinfo -B -p surfaceless 2> /dev/null | grep -q "D3D12 ($name"; then
+                            export DRI_VENDOR="${name,,}"
+                            export GALLIUM_DRIVER="d3d12"
+                            export MESA_D3D12_DEFAULT_ADAPTER_NAME="$name"
+                            echo "GPU selected:"
+                            echo -e "\tDRI_VENDOR: $DRI_VENDOR (WSL /dev/dxg)"
+                            return 0
+                        fi
+                    done
                     echo "WARNING: 'Microsoft' vendor found, but no GPU in /dev/dri directory." >&2
                     continue
                 fi
