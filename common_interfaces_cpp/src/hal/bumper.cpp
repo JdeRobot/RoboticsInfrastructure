@@ -2,6 +2,15 @@
 #include <sstream>
 #include <functional>
 
+// Gazebo only publishes while there is contact, so without
+// messages for this long (s) the bumper is released
+static const double RELEASE_TIME = 0.5;
+
+static rclcpp::Time steady_now() {
+    static rclcpp::Clock clock(RCL_STEADY_TIME);
+    return clock.now();
+}
+
 BumperData::BumperData() {
     state = 0;
     bumper = CENTER_BUMPER;
@@ -39,23 +48,35 @@ BumperNode::BumperNode(const std::vector<std::string>& topics_list, const std::s
 
     for (size_t i = 0; i < topics.size(); ++i) {
         subs_.push_back(this->create_subscription<ros_gz_interfaces::msg::Contacts>(
-            topics[i], 10, callbacks_[i]
+            topics[i], 1, callbacks_[i]
         ));
     }
 }
 
 void BumperNode::right_callback(const ros_gz_interfaces::msg::Contacts::SharedPtr contact) {
     contact_states_[0] = *contact;
+    contact_states_[0].header.stamp = steady_now();
 }
 
 void BumperNode::center_callback(const ros_gz_interfaces::msg::Contacts::SharedPtr contact) {
     contact_states_[1] = *contact;
+    contact_states_[1].header.stamp = steady_now();
 }
 
 void BumperNode::left_callback(const ros_gz_interfaces::msg::Contacts::SharedPtr contact) {
     contact_states_[2] = *contact;
+    contact_states_[2].header.stamp = steady_now();
 }
 
 BumperData BumperNode::getBumperData() const {
-    return contactsToBumperData(contact_states_);
+    // The stamp is the arrival time, set in the callbacks. A new member would
+    // break the exercise libraries that are already compiled
+    auto states = contact_states_;
+    for (auto & state : states) {
+        rclcpp::Time stamp(state.header.stamp, RCL_STEADY_TIME);
+        if ((steady_now() - stamp).seconds() > RELEASE_TIME) {
+            state.contacts.clear();
+        }
+    }
+    return contactsToBumperData(states);
 }
