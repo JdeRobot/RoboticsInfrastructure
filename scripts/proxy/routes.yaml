@@ -5,16 +5,30 @@ http:
         prefixes:
           - "/sim"
           - "/rviz"
+          - "/rqt"
           - "/manager"
           - "/console"
           - "/lsp"
           - "/ras"
+
   routers:
     app-http:
       entryPoints:
         - "http"
       rule: "PathPrefix(`/manager`)"
       priority: 11
+      service: app
+      middlewares:
+        - "api-stripprefix"
+    # Same route using TLS. Without certs in /etc/certs only app-http is usable.
+    # If the certs are added or renewed while running, reload them with:
+    #   touch /etc/traefik/routes.yaml
+    app-https:
+      entryPoints:
+        - "http"
+      rule: "PathPrefix(`/manager`)"
+      priority: 11
+      tls: {}
       service: app
       middlewares:
         - "api-stripprefix"
@@ -34,6 +48,14 @@ http:
       middlewares:
         - "api-stripprefix"
       service: rviz
+    rqt-http:
+      entryPoints:
+        - "http"
+      rule: "PathPrefix(`/rqt`)"
+      priority: 10
+      middlewares:
+        - "api-stripprefix"
+      service: rqt
     sim-http:
       entryPoints:
         - "http"
@@ -79,6 +101,11 @@ http:
         strategy: "wrr"
         servers:
           - url: "http://127.0.0.1:6081"
+    rqt:
+      loadBalancer:
+        strategy: "wrr"
+        servers:
+          - url: "http://127.0.0.1:6083"
     console:
       loadBalancer:
         strategy: "wrr"
@@ -89,3 +116,10 @@ http:
         strategy: "wrr"
         servers:
           - url: "http://127.0.0.1:5000"
+
+tls:
+  stores:
+    default:
+      defaultCertificate:
+        certFile: "/etc/certs/cert.pem"
+        keyFile: "/etc/certs/privkey.pem"

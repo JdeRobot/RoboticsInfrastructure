@@ -305,23 +305,27 @@ def launch_setup(context):
     # CONTROLLERS
     # =========================
 
-    joint_state_broadcaster = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["joint_state_broadcaster", "--param-file", controllers_file],
-    )
+    def controller_spawner(controller_name):
+        return Node(
+            package="controller_manager",
+            executable="spawner",
+            # Long timeouts because the simulation stays paused after a reset
+            arguments=[
+                controller_name,
+                "--param-file",
+                controllers_file,
+                "--switch-timeout",
+                "3600",
+                "--controller-manager-timeout",
+                "3600",
+                "--service-call-timeout",
+                "3660",
+            ],
+        )
 
-    joint_trajectory_controller = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["joint_trajectory_controller", "--param-file", controllers_file],
-    )
-
-    gripper_controller = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["gripper_controller", "--param-file", controllers_file],
-    )
+    joint_state_broadcaster = controller_spawner("joint_state_broadcaster")
+    joint_trajectory_controller = controller_spawner("joint_trajectory_controller")
+    gripper_controller = controller_spawner("gripper_controller")
 
     nodes.append(joint_state_broadcaster)
     nodes.append(joint_trajectory_controller)

@@ -35,7 +35,7 @@ foreach(dependency ${PROJECT_DEPENDENCIES})
   find_package(${dependency} REQUIRED)
 endforeach()
 
-# add_subdirectory(follow_person_harmonic)
+add_subdirectory(follow_person_harmonic)
 add_subdirectory(warehouse_delivery)
 
 # ============================================================================

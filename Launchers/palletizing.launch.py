@@ -66,7 +66,7 @@ def generate_launch_description():
     )
 
     gz = ExecuteProcess(
-        cmd=["gz", "sim", "-r", "-v", "4", world_path],
+        cmd=["gz", "sim", "-r", "-s", "-v", "4", world_path],
         output="screen",
     )
 
