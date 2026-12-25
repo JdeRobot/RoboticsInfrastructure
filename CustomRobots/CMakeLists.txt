@@ -116,6 +116,8 @@ install(
     # AMAZON HOSPITAL
     amazon_hospital/models
 
+    aws_small_house/models
+
     autopark_harmonic/models
 
     drone_assets/models
