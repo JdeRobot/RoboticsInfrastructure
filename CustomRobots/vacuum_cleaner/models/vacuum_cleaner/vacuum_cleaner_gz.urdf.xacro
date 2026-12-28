@@ -90,6 +90,11 @@
   </xacro:macro>
 
   <xacro:macro name="bumper" params="topic name namespace">
+    <!-- Keep the bumper as its own link, merging it into the base renames its collision -->
+    <gazebo reference="${name}_joint">
+      <preserveFixedJoint>true</preserveFixedJoint>
+    </gazebo>
+
     <gazebo reference="${name}">
       <mu1>0.1</mu1>
       <mu2>0.1</mu2>
