@@ -530,12 +530,10 @@ COPY public.scenes_supported_tools (id, scene_id, tool_id, config) FROM stdin;
 135	58	web_gui	None
 136	58	state_monitor	None
 137	58	simulator	/opt/jderobot/Launchers/visualization/amazon_robot_harmonic.config
-138	58	rviz	None
 139	59	console	None
 140	59	web_gui	None
 141	59	state_monitor	None
 142	59	simulator	/opt/jderobot/Launchers/visualization/amazon_robot_harmonic.config
-143	59	rviz	None
 144	66	console	None
 145	66	web_gui	None
 146	66	state_monitor	None
