@@ -2,14 +2,14 @@
 <sdf version="1.10">
   <world name="default">
 
-    <physics default="true" type="ignored" name="4ms">
-      <max_step_size>0.004</max_step_size>
+    <physics default="true" type="ignored" name="6ms">
+      <max_step_size>0.006</max_step_size>
       <real_time_factor>1.0</real_time_factor>
     </physics>
 
     <plugin name="gz::sim::systems::Physics" filename="gz-sim-physics-system"/>
     <plugin name="gz::sim::systems::SceneBroadcaster" filename="gz-sim-scene-broadcaster-system">
-      <state_hertz>12</state_hertz>
+      <state_hertz>10</state_hertz>
     </plugin>
     <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands">
     </plugin>
@@ -48,87 +48,45 @@
       <cast_shadows>false</cast_shadows>
     </light>
 
-    <!-- Dynamic Artificial Tunnel LED Lights (OFF when car is outside -> cool ice-white LEDs ON inside tunnel) -->
+    <!-- Dynamic Artificial Tunnel LED Lights (3 well-spaced lights for dark-outside -> cool-LED contrast & ~1.0 RTF) -->
     <light name="tunnel_led_0" type="point">
-      <pose>96.05 109.40 3.55 0 0 0</pose>
+      <pose>95.20 100.00 3.65 0 0 0</pose>
       <diffuse>0.0 0.0 0.0 1</diffuse>
       <specular>0.0 0.0 0.0 1</specular>
       <intensity>0.0</intensity>
       <attenuation>
-        <range>24</range>
+        <range>34</range>
         <constant>0.2</constant>
-        <linear>0.04</linear>
-        <quadratic>0.012</quadratic>
+        <linear>0.03</linear>
+        <quadratic>0.006</quadratic>
       </attenuation>
       <cast_shadows>false</cast_shadows>
     </light>
 
     <light name="tunnel_led_1" type="point">
-      <pose>94.20 91.00 3.68 0 0 0</pose>
+      <pose>86.80 62.00 3.40 0 0 0</pose>
       <diffuse>0.0 0.0 0.0 1</diffuse>
       <specular>0.0 0.0 0.0 1</specular>
       <intensity>0.0</intensity>
       <attenuation>
-        <range>24</range>
+        <range>34</range>
         <constant>0.2</constant>
-        <linear>0.04</linear>
-        <quadratic>0.012</quadratic>
+        <linear>0.03</linear>
+        <quadratic>0.006</quadratic>
       </attenuation>
       <cast_shadows>false</cast_shadows>
     </light>
 
     <light name="tunnel_led_2" type="point">
-      <pose>89.80 71.50 3.60 0 0 0</pose>
+      <pose>68.50 29.00 2.55 0 0 0</pose>
       <diffuse>0.0 0.0 0.0 1</diffuse>
       <specular>0.0 0.0 0.0 1</specular>
       <intensity>0.0</intensity>
       <attenuation>
-        <range>24</range>
+        <range>34</range>
         <constant>0.2</constant>
-        <linear>0.04</linear>
-        <quadratic>0.012</quadratic>
-      </attenuation>
-      <cast_shadows>false</cast_shadows>
-    </light>
-
-    <light name="tunnel_led_3" type="point">
-      <pose>83.80 53.00 3.20 0 0 0</pose>
-      <diffuse>0.0 0.0 0.0 1</diffuse>
-      <specular>0.0 0.0 0.0 1</specular>
-      <intensity>0.0</intensity>
-      <attenuation>
-        <range>24</range>
-        <constant>0.2</constant>
-        <linear>0.04</linear>
-        <quadratic>0.012</quadratic>
-      </attenuation>
-      <cast_shadows>false</cast_shadows>
-    </light>
-
-    <light name="tunnel_led_4" type="point">
-      <pose>75.50 36.50 2.75 0 0 0</pose>
-      <diffuse>0.0 0.0 0.0 1</diffuse>
-      <specular>0.0 0.0 0.0 1</specular>
-      <intensity>0.0</intensity>
-      <attenuation>
-        <range>24</range>
-        <constant>0.2</constant>
-        <linear>0.04</linear>
-        <quadratic>0.012</quadratic>
-      </attenuation>
-      <cast_shadows>false</cast_shadows>
-    </light>
-
-    <light name="tunnel_led_5" type="point">
-      <pose>61.50 24.50 2.35 0 0 0</pose>
-      <diffuse>0.0 0.0 0.0 1</diffuse>
-      <specular>0.0 0.0 0.0 1</specular>
-      <intensity>0.0</intensity>
-      <attenuation>
-        <range>24</range>
-        <constant>0.2</constant>
-        <linear>0.04</linear>
-        <quadratic>0.012</quadratic>
+        <linear>0.03</linear>
+        <quadratic>0.006</quadratic>
       </attenuation>
       <cast_shadows>false</cast_shadows>
     </light>

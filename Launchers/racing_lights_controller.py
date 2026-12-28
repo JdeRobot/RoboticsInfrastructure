@@ -4,7 +4,7 @@ Ultra-lightweight Racing Lights & Tunnel LED Controller for Monaco Circuit.
 Controls:
   - racing_light_pods   (all 20 start/sector lights -> Standby RED -> Racing GREEN on race start)
   - tunnel_light_panels (8 tunnel ceiling LED fixtures -> Dark OFF outside -> Cool Ice-White LED ON inside)
-  - tunnel_led_0..5     (6 real Gazebo point LED lights inside tunnel -> OFF/dark outside -> Cool 7500K LED ON
+  - tunnel_led_0..2     (3 real Gazebo point LED lights inside tunnel -> OFF/dark outside -> Cool 7500K LED ON
                          when the car enters the tunnel, contrasting clearly with warm exterior sunlight)
 """
 
@@ -43,12 +43,9 @@ TUNNEL_ANCHORS = [
 ]
 
 TUNNEL_LIGHTS = [
-    ("tunnel_led_0", (96.05, 109.40, 3.55)),
-    ("tunnel_led_1", (94.20, 91.00, 3.68)),
-    ("tunnel_led_2", (89.80, 71.50, 3.60)),
-    ("tunnel_led_3", (83.80, 53.00, 3.20)),
-    ("tunnel_led_4", (75.50, 36.50, 2.75)),
-    ("tunnel_led_5", (61.50, 24.50, 2.35)),
+    ("tunnel_led_0", (95.20, 100.00, 3.65)),
+    ("tunnel_led_1", (86.80, 62.00, 3.40)),
+    ("tunnel_led_2", (68.50, 29.00, 2.55)),
 ]
 
 # Enter/exit hysteresis: tunnel stays visibly dark right up to the portal, then snaps ON as the car enters
@@ -65,7 +62,7 @@ COLOR_TUNNEL_PANEL_ON = (0.68, 0.94, 1.00, 1.0)
 # Real Gazebo point-light LED parameters (cool 7500K cyan-white contrasting with warm golden sun)
 LED_DIFFUSE_ON = (0.42, 0.84, 1.00, 1.0)
 LED_SPECULAR_ON = (0.60, 0.92, 1.00, 1.0)
-LED_INTENSITY_ON = 4.0
+LED_INTENSITY_ON = 5.0
 
 
 class RacingLightsController:
@@ -173,11 +170,11 @@ class RacingLightsController:
             lmsg.pose.position.z = lz
             lmsg.pose.orientation.w = 1.0
             lmsg.attenuation_constant = 0.2
-            lmsg.attenuation_linear = 0.04
-            lmsg.attenuation_quadratic = 0.012
+            lmsg.attenuation_linear = 0.03
+            lmsg.attenuation_quadratic = 0.006
             lmsg.cast_shadows = False
             if enabled:
-                lmsg.range = 24.0
+                lmsg.range = 34.0
                 lmsg.diffuse.r, lmsg.diffuse.g, lmsg.diffuse.b, lmsg.diffuse.a = (
                     LED_DIFFUSE_ON
                 )
