@@ -730,6 +730,7 @@ class HarvestManager(Node):
         self._spindle: tuple[Vec3, Quat] | None = None
         self._poses: dict[str, tuple[Vec3, Quat]] = {}
         self._last_sim_time = 0.0
+        self._resetting = False
 
         self._lock = threading.Lock()
         # Restarts and rule steps change the world one at a time
@@ -781,9 +782,13 @@ class HarvestManager(Node):
         self._gz_topics.append(topic)
 
     def _on_clock(self, msg: GzClock):
-        # Sim time going backwards means the world was reset
+        # Sim time going backwards means the world is being reset
+        # The clock is sent before the reset runs, so it is over by the next message
         t = msg.sim.sec + msg.sim.nsec * 1e-9
         if t < self._last_sim_time:
+            self._resetting = True
+        elif self._resetting:
+            self._resetting = False
             threading.Thread(target=self._restart, daemon=True).start()
         self._last_sim_time = t
 

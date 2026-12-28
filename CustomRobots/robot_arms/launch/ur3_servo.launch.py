@@ -109,11 +109,10 @@ def launch_setup(context):
         "planning_pipelines": ["ompl", "pilz_industrial_motion_planner"],
         "default_planning_pipeline": "pilz_industrial_motion_planner",
         "ompl": {
-            "planning_plugin": "ompl_interface/OMPLPlanner",
+            "planning_plugins": ["ompl_interface/OMPLPlanner"],
         },
         "pilz_industrial_motion_planner": {
-            "planning_plugin": "pilz_industrial_motion_planner/CommandPlanner",
-            "request_adapters": "",
+            "planning_plugins": ["pilz_industrial_motion_planner/CommandPlanner"],
             "start_state_max_bounds_error": 0.1,
             "default_planner_config": "PTP",
         },
@@ -145,6 +144,7 @@ def launch_setup(context):
         output="screen",
         parameters=[
             robot_description,
+            combined_planning,
             robot_description_semantic,
             kinematics_yaml,
             moveit_controllers,
@@ -166,6 +166,7 @@ def launch_setup(context):
         output="screen",
         parameters=[
             robot_description,
+            combined_planning,
             robot_description_semantic,
             kinematics_yaml,
             moveit_controllers,
@@ -213,7 +214,24 @@ def launch_setup(context):
     static_tf = Node(
         package="tf2_ros",
         executable="static_transform_publisher",
-        arguments=[x, y, z, R, P, Y, "world", "base_link"],
+        arguments=[
+            "--x",
+            x,
+            "--y",
+            y,
+            "--z",
+            z,
+            "--roll",
+            R,
+            "--pitch",
+            P,
+            "--yaw",
+            Y,
+            "--frame-id",
+            "world",
+            "--child-frame-id",
+            "base_link",
+        ],
     )
 
     spawn_robot = Node(
@@ -287,23 +305,27 @@ def launch_setup(context):
     # CONTROLLERS
     # =========================
 
-    joint_state_broadcaster = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["joint_state_broadcaster"],
-    )
+    def controller_spawner(controller_name):
+        return Node(
+            package="controller_manager",
+            executable="spawner",
+            # Long timeouts because the simulation stays paused after a reset
+            arguments=[
+                controller_name,
+                "--param-file",
+                controllers_file,
+                "--switch-timeout",
+                "3600",
+                "--controller-manager-timeout",
+                "3600",
+                "--service-call-timeout",
+                "3660",
+            ],
+        )
 
-    joint_trajectory_controller = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["joint_trajectory_controller"],
-    )
-
-    gripper_controller = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["gripper_controller"],
-    )
+    joint_state_broadcaster = controller_spawner("joint_state_broadcaster")
+    joint_trajectory_controller = controller_spawner("joint_trajectory_controller")
+    gripper_controller = controller_spawner("gripper_controller")
 
     nodes.append(joint_state_broadcaster)
     nodes.append(joint_trajectory_controller)
@@ -336,7 +358,7 @@ def launch_setup(context):
 
     servo_node = Node(
         package="moveit_servo",
-        executable="servo_node_main",
+        executable="servo_node",
         parameters=[
             {"moveit_servo": servo_yaml},
             robot_description,

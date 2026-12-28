@@ -5,3 +5,7 @@ entryPoints:
 providers:
   file:
     filename: "/etc/traefik/routes.yaml"
+
+# Keep the errors out of the console
+log:
+  filePath: "/dev/null"

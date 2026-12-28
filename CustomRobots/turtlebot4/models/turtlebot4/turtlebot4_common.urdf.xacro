@@ -109,7 +109,22 @@
       <xacro:tb4_part mesh="tower_standoff" xyz="0.03063 -0.11431 0.14757" rpy="0 ${pi/2} 0"/>
       <xacro:tb4_part mesh="tower_standoff" xyz="-0.07607 0.09066 0.14757" rpy="0 ${pi/2} 0"/>
       <xacro:tb4_part mesh="tower_standoff" xyz="-0.07607 -0.09066 0.14757" rpy="0 ${pi/2} 0"/>
-      <xacro:tb4_part mesh="tower_sensor_plate" xyz="0 0 0.25257"/>
+      <!-- Red top plate with the JdeRobot logo so the robot stands out from the floor -->
+      <visual>
+        <origin xyz="0 0 0.25257" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${tb4_meshes}/tower_sensor_plate.dae"/>
+        </geometry>
+        <material name="tb4_plate">
+          <color rgba="0.8 0.1 0.08 1.0"/>
+        </material>
+      </visual>
+      <visual>
+        <origin xyz="0 0 0.25557" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${tb4_meshes}/jderobot_logo.obj"/>
+        </geometry>
+      </visual>
       <xacro:tb4_part mesh="camera_bracket" xyz="-0.118 0 0.05257"/>
       <collision name="shell_collision">
         <origin xyz="0 0 0.02" rpy="0 0 0"/>

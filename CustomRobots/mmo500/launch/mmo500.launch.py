@@ -97,11 +97,10 @@ def launch_setup(context):
         "planning_pipelines": ["ompl", "pilz_industrial_motion_planner"],
         "default_planning_pipeline": "pilz_industrial_motion_planner",
         "ompl": {
-            "planning_plugin": "ompl_interface/OMPLPlanner",
+            "planning_plugins": ["ompl_interface/OMPLPlanner"],
         },
         "pilz_industrial_motion_planner": {
-            "planning_plugin": "pilz_industrial_motion_planner/CommandPlanner",
-            "request_adapters": "",
+            "planning_plugins": ["pilz_industrial_motion_planner/CommandPlanner"],
             "start_state_max_bounds_error": 0.1,
             "default_planner_config": "PTP",
         },
@@ -133,7 +132,24 @@ def launch_setup(context):
     map_tf = Node(
         package="tf2_ros",
         executable="static_transform_publisher",
-        arguments=[x, y, z, R, P, Y, "map", "odom"],
+        arguments=[
+            "--x",
+            x,
+            "--y",
+            y,
+            "--z",
+            z,
+            "--roll",
+            R,
+            "--pitch",
+            P,
+            "--yaw",
+            Y,
+            "--frame-id",
+            "map",
+            "--child-frame-id",
+            "odom",
+        ],
     )
 
     gz_spawn_entity = Node(
@@ -225,6 +241,8 @@ def launch_setup(context):
             # Long timeouts because the scene is still loading
             arguments=[
                 controller_name,
+                "--param-file",
+                controllers_file,
                 "--switch-timeout",
                 "3600",
                 "--controller-manager-timeout",
@@ -269,6 +287,7 @@ def launch_setup(context):
             robot_description_semantic,
             kinematics_yaml,
             moveit_controllers,
+            combined_planning,
             ompl_planning,
             moveit_controller_manager_param,
             {"use_sim_time": True},

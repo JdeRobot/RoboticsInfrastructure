@@ -1,0 +1,2056 @@
+<?xml version="1.0"?>
+<!--
+  g1_29dof with joint control matched to MuJoCo training (mjlab / unitree_rl_mjlab).
+  Generated from g1_29dof/model.sdf; only the joint controllers and the link inertias differ:
+
+  1. Gains and torque limits from the G1 motor model used in training (the policies' kp and kd), instead of the
+     hand-tuned ones. Ankle roll is limited to 50 N m, as in training (10 N m in g1_29dof).
+  2. D term on joint velocity: each JointPositionController keeps only kp (d_gain 0), and kd becomes the joint's
+     <damping>. Gazebo's PID computes D from the change of the position error, which kicks the joint every time
+     the policy sends a new target; joint damping gives tau = kp (target - q) - kd q_dot, the law used in training.
+  3. Armature: SDF has no joint armature (the motor rotor's reflected inertia, which MuJoCo adds to every joint).
+     Each motor's armature is added to its child link's inertia about the joint axis (plus the same amount on one
+     perpendicular axis, which keeps the inertia physically valid). Without it the lightest joints (ankle roll,
+     wrist roll) are far too light.
+
+  Generator: https://github.com/SakshayMahna/humanoid-walking-lab/blob/main/gazebo/make_gain_variants.py
+-->
+<sdf version='1.11'>
+  <model name='g1_29dof'>
+    <link name='pelvis'>
+      <inertial>
+        <pose>0 0 -0.07605 0 0 0</pose>
+        <mass>3.813</mass>
+        <inertia>
+          <ixx>0.010549</ixx>
+          <ixy>0</ixy>
+          <ixz>2.1e-06</ixz>
+          <iyy>0.0093089</iyy>
+          <iyz>0</iyz>
+          <izz>0.0079184</izz>
+        </inertia>
+      </inertial>
+      <visual name='pelvis_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/pelvis.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+          <ambient>0.25 0.25 0.25 1</ambient>
+        </material>
+      </visual>
+      <sensor name='pelvis_imu' type='imu'>
+        <pose>0.045249999999999999 0 -0.083390000000000006 0 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>400</update_rate>
+        <topic>/g1/imu/pelvis</topic>
+        <visualize>false</visualize>
+        <imu>
+          <orientation_reference_frame>
+            <localization>CUSTOM</localization>
+            <custom_rpy parent_frame="world">0 0 0</custom_rpy>
+          </orientation_reference_frame>
+          <angular_velocity>
+            <x><noise type='gaussian'><mean>0</mean><stddev>0.0005</stddev></noise></x>
+            <y><noise type='gaussian'><mean>0</mean><stddev>0.0005</stddev></noise></y>
+            <z><noise type='gaussian'><mean>0</mean><stddev>0.0005</stddev></noise></z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x><noise type='gaussian'><mean>0</mean><stddev>0.01</stddev></noise></x>
+            <y><noise type='gaussian'><mean>0</mean><stddev>0.01</stddev></noise></y>
+            <z><noise type='gaussian'><mean>0</mean><stddev>0.01</stddev></noise></z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+    </link>
+    <joint name='pelvis_contour_joint' type='fixed'>
+      <pose relative_to='pelvis'>0 0 0 0 0 0</pose>
+      <parent>pelvis</parent>
+      <child>pelvis_contour_link</child>
+    </joint>
+    <link name='pelvis_contour_link'>
+      <pose relative_to='pelvis_contour_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-07</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1e-07</iyy>
+          <iyz>0</iyz>
+          <izz>1e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='pelvis_contour_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/pelvis_contour_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='pelvis_contour_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/pelvis_contour_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_hip_pitch_joint' type='revolute'>
+      <pose relative_to='pelvis'>0 0.064451999999999995 -0.1027 0 0 0</pose>
+      <parent>pelvis</parent>
+      <child>left_hip_pitch_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-2.5306999999999999</lower>
+          <upper>2.8797999999999999</upper>
+          <effort>88</effort>
+          <velocity>32</velocity>
+        </limit>
+        <dynamics>
+          <damping>2.5579</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hip_pitch_link'>
+      <pose relative_to='left_hip_pitch_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0027409999999999999 0.047791 -0.02606 0 0 0</pose>
+        <mass>1.3500000000000001</mass>
+        <inertia>
+          <ixx>0.01198852</ixx>
+          <ixy>3.68e-05</ixy>
+          <ixz>-3.4400000000000003e-05</ixz>
+          <iyy>0.01159682</iyy>
+          <iyz>0.00017100000000000001</iyz>
+          <izz>0.0012811999999999999</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hip_pitch_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_hip_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hip_pitch_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_hip_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+          <ambient>0.25 0.25 0.25 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_hip_roll_joint' type='revolute'>
+      <pose relative_to='left_hip_pitch_link'>0 0.051999999999999998 -0.030464999999999999 0 -0.17490000000000003 0</pose>
+      <parent>left_hip_pitch_link</parent>
+      <child>left_hip_roll_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.52359999999999995</lower>
+          <upper>2.9670999999999998</upper>
+          <effort>139</effort>
+          <velocity>20</velocity>
+        </limit>
+        <dynamics>
+          <damping>6.3088</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hip_roll_link'>
+      <pose relative_to='left_hip_roll_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.029812000000000002 -0.0010449999999999999 -0.087933999999999998 0 0 0</pose>
+        <mass>1.52</mass>
+        <inertia>
+          <ixx>0.02747922</ixx>
+          <ixy>-3.8e-06</ixy>
+          <ixz>-0.00039080000000000001</ixz>
+          <iyy>0.0024123</iyy>
+          <iyz>1.84e-05</iyz>
+          <izz>0.02676142</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hip_roll_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_hip_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hip_roll_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_hip_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_hip_yaw_joint' type='revolute'>
+      <pose relative_to='left_hip_roll_link'>0.025000999999999999 0 -0.12411999999999999 0 0 0</pose>
+      <parent>left_hip_roll_link</parent>
+      <child>left_hip_yaw_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.7576000000000001</lower>
+          <upper>2.7576000000000001</upper>
+          <effort>88</effort>
+          <velocity>32</velocity>
+        </limit>
+        <dynamics>
+          <damping>2.5579</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_hip_yaw_link'>
+      <pose relative_to='left_hip_yaw_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.057709000000000003 -0.010980999999999999 -0.15078 0 0 0</pose>
+        <mass>1.702</mass>
+        <inertia>
+          <ixx>0.0057774000000000002</ixx>
+          <ixy>-0.00054109999999999998</ixy>
+          <ixz>-0.0023947999999999999</ixz>
+          <iyy>0.01778992</iyy>
+          <iyz>-0.00070719999999999995</iyz>
+          <izz>0.01332652</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_hip_yaw_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_hip_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_hip_yaw_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_hip_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_knee_joint' type='revolute'>
+      <pose relative_to='left_hip_yaw_link'>-0.078272999999999995 0.0021489 -0.17734 0 0.17490000000000003 0</pose>
+      <parent>left_hip_yaw_link</parent>
+      <child>left_knee_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.087266999999999997</lower>
+          <upper>2.8797999999999999</upper>
+          <effort>139</effort>
+          <velocity>20</velocity>
+        </limit>
+        <dynamics>
+          <damping>6.3088</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_knee_link'>
+      <pose relative_to='left_knee_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.005457 0.0039639999999999996 -0.12074 0 0 0</pose>
+        <mass>1.9319999999999999</mass>
+        <inertia>
+          <ixx>0.03643092</ixx>
+          <ixy>4.8199999999999999e-05</ixy>
+          <ixz>-4.49e-05</ixz>
+          <iyy>0.03637892</iyy>
+          <iyz>-0.00071460000000000002</iyz>
+          <izz>0.0015168</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_knee_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_knee_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_knee_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_knee_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_ankle_pitch_joint' type='revolute'>
+      <pose relative_to='left_knee_link'>0 -9.4444999999999994e-05 -0.30001 0 0 0</pose>
+      <parent>left_knee_link</parent>
+      <child>left_ankle_pitch_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.87266999999999995</lower>
+          <upper>0.52359999999999995</upper>
+          <effort>35</effort>
+          <velocity>30</velocity>
+        </limit>
+        <dynamics>
+          <damping>1.8144</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_ankle_pitch_link'>
+      <pose relative_to='left_ankle_pitch_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0072690000000000003 0 0.011136999999999999 0 0 0</pose>
+        <mass>0.073999999999999996</mass>
+        <inertia>
+          <ixx>0.00722785</ixx>
+          <ixy>0</ixy>
+          <ixz>-2.9000000000000002e-06</ixz>
+          <iyy>0.00723835</iyy>
+          <iyz>0</iyz>
+          <izz>1.26e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_ankle_pitch_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_ankle_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_ankle_pitch_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_ankle_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_ankle_roll_joint' type='revolute'>
+      <pose relative_to='left_ankle_pitch_link'>0 0 -0.017558000000000001 0 0 0</pose>
+      <parent>left_ankle_pitch_link</parent>
+      <child>left_ankle_roll_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.26179999999999998</lower>
+          <upper>0.26179999999999998</upper>
+          <effort>35</effort>
+          <velocity>8</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+          <damping>1.8144</damping>
+          <friction>0.1</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_ankle_roll_link'>
+      <pose relative_to='left_ankle_roll_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.026505000000000001 0 -0.016424999999999999 0 0 0</pose>
+        <mass>0.60799999999999998</mass>
+        <inertia>
+          <ixx>0.00744255</ixx>
+          <ixy>1.9999999999999999e-07</ixy>
+          <ixz>8.9099999999999997e-05</ixz>
+          <iyy>0.0016161000000000001</iyy>
+          <iyz>-9.9999999999999995e-08</iyz>
+          <izz>0.00888615</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_ankle_roll_link_collision'>
+        <pose>-0.050000000000000003 0.025000000000000001 -0.029999999999999999 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.0050000000000000001</radius>
+          </sphere>
+        </geometry>
+      </collision>
+      <collision name='left_ankle_roll_link_collision_1'>
+        <pose>-0.050000000000000003 -0.025000000000000001 -0.029999999999999999 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.0050000000000000001</radius>
+          </sphere>
+        </geometry>
+      </collision>
+      <collision name='left_ankle_roll_link_collision_2'>
+        <pose>0.12 0.029999999999999999 -0.029999999999999999 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.0050000000000000001</radius>
+          </sphere>
+        </geometry>
+      </collision>
+      <collision name='left_ankle_roll_link_collision_3'>
+        <pose>0.12 -0.029999999999999999 -0.029999999999999999 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.0050000000000000001</radius>
+          </sphere>
+        </geometry>
+      </collision>
+      <visual name='left_ankle_roll_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_ankle_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+          <ambient>0.25 0.25 0.25 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_hip_pitch_joint' type='revolute'>
+      <pose relative_to='pelvis'>0 -0.064451999999999995 -0.1027 0 0 0</pose>
+      <parent>pelvis</parent>
+      <child>right_hip_pitch_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-2.5306999999999999</lower>
+          <upper>2.8797999999999999</upper>
+          <effort>88</effort>
+          <velocity>32</velocity>
+        </limit>
+        <dynamics>
+          <damping>2.5579</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hip_pitch_link'>
+      <pose relative_to='right_hip_pitch_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0027409999999999999 -0.047791 -0.02606 0 0 0</pose>
+        <mass>1.3500000000000001</mass>
+        <inertia>
+          <ixx>0.01198852</ixx>
+          <ixy>-3.68e-05</ixy>
+          <ixz>-3.4400000000000003e-05</ixz>
+          <iyy>0.01159682</iyy>
+          <iyz>-0.00017100000000000001</iyz>
+          <izz>0.0012811999999999999</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hip_pitch_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_hip_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hip_pitch_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_hip_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+          <ambient>0.25 0.25 0.25 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_hip_roll_joint' type='revolute'>
+      <pose relative_to='right_hip_pitch_link'>0 -0.051999999999999998 -0.030464999999999999 0 -0.17490000000000003 0</pose>
+      <parent>right_hip_pitch_link</parent>
+      <child>right_hip_roll_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-2.9670999999999998</lower>
+          <upper>0.52359999999999995</upper>
+          <effort>139</effort>
+          <velocity>20</velocity>
+        </limit>
+        <dynamics>
+          <damping>6.3088</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hip_roll_link'>
+      <pose relative_to='right_hip_roll_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.029812000000000002 0.0010449999999999999 -0.087933999999999998 0 0 0</pose>
+        <mass>1.52</mass>
+        <inertia>
+          <ixx>0.02747922</ixx>
+          <ixy>3.8e-06</ixy>
+          <ixz>-0.00039080000000000001</ixz>
+          <iyy>0.0024123</iyy>
+          <iyz>-1.84e-05</iyz>
+          <izz>0.02676142</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hip_roll_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_hip_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hip_roll_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_hip_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_hip_yaw_joint' type='revolute'>
+      <pose relative_to='right_hip_roll_link'>0.025000999999999999 0 -0.12411999999999999 0 0 0</pose>
+      <parent>right_hip_roll_link</parent>
+      <child>right_hip_yaw_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.7576000000000001</lower>
+          <upper>2.7576000000000001</upper>
+          <effort>88</effort>
+          <velocity>32</velocity>
+        </limit>
+        <dynamics>
+          <damping>2.5579</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_hip_yaw_link'>
+      <pose relative_to='right_hip_yaw_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.057709000000000003 0.010980999999999999 -0.15078 0 0 0</pose>
+        <mass>1.702</mass>
+        <inertia>
+          <ixx>0.0057774000000000002</ixx>
+          <ixy>0.00054109999999999998</ixy>
+          <ixz>-0.0023947999999999999</ixz>
+          <iyy>0.01778992</iyy>
+          <iyz>0.00070719999999999995</iyz>
+          <izz>0.01332652</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_hip_yaw_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_hip_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_hip_yaw_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_hip_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_knee_joint' type='revolute'>
+      <pose relative_to='right_hip_yaw_link'>-0.078272999999999995 -0.0021489 -0.17734 0 0.17490000000000003 0</pose>
+      <parent>right_hip_yaw_link</parent>
+      <child>right_knee_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.087266999999999997</lower>
+          <upper>2.8797999999999999</upper>
+          <effort>139</effort>
+          <velocity>20</velocity>
+        </limit>
+        <dynamics>
+          <damping>6.3088</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_knee_link'>
+      <pose relative_to='right_knee_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.005457 -0.0039639999999999996 -0.12074 0 0 0</pose>
+        <mass>1.9319999999999999</mass>
+        <inertia>
+          <ixx>0.03643092</ixx>
+          <ixy>-4.8199999999999999e-05</ixy>
+          <ixz>4.49e-05</ixz>
+          <iyy>0.03637892</iyy>
+          <iyz>0.00071460000000000002</iyz>
+          <izz>0.0015168</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_knee_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_knee_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_knee_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_knee_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_ankle_pitch_joint' type='revolute'>
+      <pose relative_to='right_knee_link'>0 9.4444999999999994e-05 -0.30001 0 0 0</pose>
+      <parent>right_knee_link</parent>
+      <child>right_ankle_pitch_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.87266999999999995</lower>
+          <upper>0.52359999999999995</upper>
+          <effort>35</effort>
+          <velocity>30</velocity>
+        </limit>
+        <dynamics>
+          <damping>1.8144</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_ankle_pitch_link'>
+      <pose relative_to='right_ankle_pitch_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.0072690000000000003 0 0.011136999999999999 0 0 0</pose>
+        <mass>0.073999999999999996</mass>
+        <inertia>
+          <ixx>0.00722785</ixx>
+          <ixy>0</ixy>
+          <ixz>-2.9000000000000002e-06</ixz>
+          <iyy>0.00723835</iyy>
+          <iyz>0</iyz>
+          <izz>1.26e-05</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_ankle_pitch_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_ankle_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_ankle_pitch_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_ankle_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_ankle_roll_joint' type='revolute'>
+      <pose relative_to='right_ankle_pitch_link'>0 0 -0.017558000000000001 0 0 0</pose>
+      <parent>right_ankle_pitch_link</parent>
+      <child>right_ankle_roll_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.26179999999999998</lower>
+          <upper>0.26179999999999998</upper>
+          <effort>35</effort>
+          <velocity>8</velocity>
+        </limit>
+        <dynamics>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+          <damping>1.8144</damping>
+          <friction>0.1</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_ankle_roll_link'>
+      <pose relative_to='right_ankle_roll_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.026505000000000001 0 -0.016424999999999999 0 0 0</pose>
+        <mass>0.60799999999999998</mass>
+        <inertia>
+          <ixx>0.00744255</ixx>
+          <ixy>-1.9999999999999999e-07</ixy>
+          <ixz>8.9099999999999997e-05</ixz>
+          <iyy>0.0016161000000000001</iyy>
+          <iyz>9.9999999999999995e-08</iyz>
+          <izz>0.00888615</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_ankle_roll_link_collision'>
+        <pose>-0.050000000000000003 0.025000000000000001 -0.029999999999999999 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.0050000000000000001</radius>
+          </sphere>
+        </geometry>
+      </collision>
+      <collision name='right_ankle_roll_link_collision_1'>
+        <pose>-0.050000000000000003 -0.025000000000000001 -0.029999999999999999 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.0050000000000000001</radius>
+          </sphere>
+        </geometry>
+      </collision>
+      <collision name='right_ankle_roll_link_collision_2'>
+        <pose>0.12 0.029999999999999999 -0.029999999999999999 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.0050000000000000001</radius>
+          </sphere>
+        </geometry>
+      </collision>
+      <collision name='right_ankle_roll_link_collision_3'>
+        <pose>0.12 -0.029999999999999999 -0.029999999999999999 0 0 0</pose>
+        <geometry>
+          <sphere>
+            <radius>0.0050000000000000001</radius>
+          </sphere>
+        </geometry>
+      </collision>
+      <visual name='right_ankle_roll_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_ankle_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+          <ambient>0.25 0.25 0.25 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='waist_yaw_joint' type='revolute'>
+      <pose relative_to='pelvis'>0 0 0 0 0 0</pose>
+      <parent>pelvis</parent>
+      <child>waist_yaw_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.6179999999999999</lower>
+          <upper>2.6179999999999999</upper>
+          <effort>88</effort>
+          <velocity>32</velocity>
+        </limit>
+        <dynamics>
+          <damping>2.5579</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='waist_yaw_link'>
+      <pose relative_to='waist_yaw_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.0034940000000000001 0.000233 0.018034000000000001 0 0 0</pose>
+        <mass>0.214</mass>
+        <inertia>
+          <ixx>0.01028425</ixx>
+          <ixy>2.7030000000000002e-06</ixy>
+          <ixz>-7.6310000000000003e-06</ixz>
+          <iyy>0.00010422</iyy>
+          <iyz>-2.0100000000000001e-07</iyz>
+          <izz>0.01034002</izz>
+        </inertia>
+      </inertial>
+      <visual name='waist_yaw_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/waist_yaw_link_rev_1_0.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='waist_roll_joint' type='revolute'>
+      <pose relative_to='waist_yaw_link'>-0.0039635 0 0.043999999999999997 0 0 0</pose>
+      <parent>waist_yaw_link</parent>
+      <child>waist_roll_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-0.52000000000000002</lower>
+          <upper>0.52000000000000002</upper>
+          <effort>35</effort>
+          <velocity>30</velocity>
+        </limit>
+        <dynamics>
+          <damping>1.8144</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='waist_roll_link'>
+      <pose relative_to='waist_roll_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 2.3e-05 0 0 0 0</pose>
+        <mass>0.085999999999999993</mass>
+        <inertia>
+          <ixx>0.00722653</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.00722579</iyy>
+          <iyz>0</iyz>
+          <izz>8.2449999999999998e-06</izz>
+        </inertia>
+      </inertial>
+      <visual name='waist_roll_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/waist_roll_link_rev_1_0.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='waist_pitch_joint' type='revolute'>
+      <pose relative_to='waist_roll_link'>0 0 0 0 0 0</pose>
+      <parent>waist_roll_link</parent>
+      <child>torso_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.52000000000000002</lower>
+          <upper>0.52000000000000002</upper>
+          <effort>35</effort>
+          <velocity>30</velocity>
+        </limit>
+        <dynamics>
+          <damping>1.8144</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='torso_link'>
+      <pose relative_to='waist_pitch_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.00093100000000000003 0.00034599999999999999 0.15082 0 0 0</pose>
+        <mass>6.7800000000000002</mass>
+        <inertia>
+          <ixx>0.059050000000000005</ixx>
+          <ixy>3.3301999999999998e-05</ixy>
+          <ixz>-0.0017715000000000001</ixz>
+          <iyy>0.05423345</iyy>
+          <iyz>-2.2399000000000001e-05</iyz>
+          <izz>0.03287145</izz>
+        </inertia>
+      </inertial>
+      <collision name='torso_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/torso_link_rev_1_0.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='torso_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/torso_link_rev_1_0.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+      <sensor name='torso_imu' type='imu'>
+        <pose>-0.03959 -0.0022399999999999998 0.14792 0 0 0</pose>
+        <always_on>1</always_on>
+        <update_rate>400</update_rate>
+        <topic>/g1/imu/torso</topic>
+        <visualize>false</visualize>
+        <imu>
+          <orientation_reference_frame>
+            <localization>CUSTOM</localization>
+            <custom_rpy parent_frame="world">0 0 0</custom_rpy>
+          </orientation_reference_frame>
+          <angular_velocity>
+            <x><noise type='gaussian'><mean>0</mean><stddev>0.0005</stddev></noise></x>
+            <y><noise type='gaussian'><mean>0</mean><stddev>0.0005</stddev></noise></y>
+            <z><noise type='gaussian'><mean>0</mean><stddev>0.0005</stddev></noise></z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x><noise type='gaussian'><mean>0</mean><stddev>0.01</stddev></noise></x>
+            <y><noise type='gaussian'><mean>0</mean><stddev>0.01</stddev></noise></y>
+            <z><noise type='gaussian'><mean>0</mean><stddev>0.01</stddev></noise></z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+      <sensor name='head_camera' type='camera'>
+        <!-- Pose of the d435_link of the real G1 head, tilted down at the floor ahead -->
+        <pose>0.0576235 0.01753 0.42987 0 0.830776723949 0</pose>
+        <always_on>1</always_on>
+        <update_rate>20</update_rate>
+        <visualize>false</visualize>
+        <topic>/g1/camera/image_raw</topic>
+        <camera name='head_camera'>
+          <camera_info_topic>/g1/camera/camera_info</camera_info_topic>
+          <horizontal_fov>1.2</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.1</near>
+            <far>15</far>
+          </clip>
+        </camera>
+      </sensor>
+    </link>
+    <joint name='logo_joint' type='fixed'>
+      <pose relative_to='torso_link'>0.0039635 0 -0.043999999999999997 0 0 0</pose>
+      <parent>torso_link</parent>
+      <child>logo_link</child>
+    </joint>
+    <link name='logo_link'>
+      <pose relative_to='logo_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>0.001</mass>
+        <inertia>
+          <ixx>1e-07</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1e-07</iyy>
+          <iyz>0</iyz>
+          <izz>1e-07</izz>
+        </inertia>
+      </inertial>
+      <collision name='logo_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/logo_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='logo_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/logo_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+          <ambient>0.25 0.25 0.25 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='head_joint' type='fixed'>
+      <pose relative_to='torso_link'>0.0039635 0 -0.043999999999999997 0 0 0</pose>
+      <parent>torso_link</parent>
+      <child>head_link</child>
+    </joint>
+    <link name='head_link'>
+      <pose relative_to='head_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.005267 0.00029899999999999997 0.44986899999999996 0 0 0</pose>
+        <mass>1.036</mass>
+        <inertia>
+          <ixx>0.004085051</ixx>
+          <ixy>-2.543e-06</ixy>
+          <ixz>-6.9455000000000004e-05</ixz>
+          <iyy>0.004185212</iyy>
+          <iyz>-3.7259999999999999e-06</iyz>
+          <izz>0.001807911</izz>
+        </inertia>
+      </inertial>
+      <collision name='head_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/head_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='head_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/head_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.25 0.25 0.25 1</diffuse>
+          <ambient>0.25 0.25 0.25 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_shoulder_pitch_joint' type='revolute'>
+      <pose relative_to='torso_link'>0.0039563000000000003 0.10022 0.24778 0.27931000000000011 5.4949000000000032e-05 -0.00019159</pose>
+      <parent>torso_link</parent>
+      <child>left_shoulder_pitch_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.0891999999999999</lower>
+          <upper>2.6703999999999999</upper>
+          <effort>25</effort>
+          <velocity>37</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.9072</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_shoulder_pitch_link'>
+      <pose relative_to='left_shoulder_pitch_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 0.035892 -0.011627999999999999 0 0 0</pose>
+        <mass>0.71799999999999997</mass>
+        <inertia>
+          <ixx>0.00403883</ixx>
+          <ixy>-9.2e-06</ixy>
+          <ixz>6.3999999999999997e-06</ixz>
+          <iyy>0.00406272</iyy>
+          <iyz>2.26e-05</iyz>
+          <izz>0.00042299999999999998</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_shoulder_pitch_link_collision'>
+        <pose>0 0.040000000000000001 -0.01 0 1.5707963267948966 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.050000000000000003</length>
+            <radius>0.029999999999999999</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='left_shoulder_pitch_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_shoulder_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_shoulder_roll_joint' type='revolute'>
+      <pose relative_to='left_shoulder_pitch_link'>0 0.037999999999999999 -0.013831 -0.27925000000000011 0 0</pose>
+      <parent>left_shoulder_pitch_link</parent>
+      <child>left_shoulder_roll_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.5882000000000001</lower>
+          <upper>2.2515000000000001</upper>
+          <effort>25</effort>
+          <velocity>37</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.9072</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_shoulder_roll_link'>
+      <pose relative_to='left_shoulder_roll_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00022699999999999999 0.0072700000000000004 -0.063242999999999994 0 0 0</pose>
+        <mass>0.64300000000000002</mass>
+        <inertia>
+          <ixx>0.00422742</ixx>
+          <ixy>-9.9999999999999995e-07</ixy>
+          <ixz>8.6999999999999997e-06</ixz>
+          <iyy>0.0006912</iyy>
+          <iyz>-5.3000000000000001e-06</iyz>
+          <izz>0.00399913</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_shoulder_roll_link_collision'>
+        <pose>-0.0040000000000000001 0.0060000000000000001 -0.052999999999999999 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.029999999999999999</length>
+            <radius>0.029999999999999999</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='left_shoulder_roll_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_shoulder_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_shoulder_yaw_joint' type='revolute'>
+      <pose relative_to='left_shoulder_roll_link'>0 0.0062399999999999999 -0.1032 0 0 0</pose>
+      <parent>left_shoulder_roll_link</parent>
+      <child>left_shoulder_yaw_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.6179999999999999</lower>
+          <upper>2.6179999999999999</upper>
+          <effort>25</effort>
+          <velocity>37</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.9072</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_shoulder_yaw_link'>
+      <pose relative_to='left_shoulder_yaw_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.010773 -0.0029489999999999998 -0.072009000000000004 0 0 0</pose>
+        <mass>0.73399999999999999</mass>
+        <inertia>
+          <ixx>0.00099879999999999999</ixx>
+          <ixy>7.9000000000000006e-06</ixy>
+          <ixz>0.00014119999999999999</ixz>
+          <iyy>0.00467023</iyy>
+          <iyz>-2.8600000000000001e-05</iyz>
+          <izz>0.00404513</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_shoulder_yaw_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_shoulder_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_shoulder_yaw_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_shoulder_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_elbow_joint' type='revolute'>
+      <pose relative_to='left_shoulder_yaw_link'>0.015782999999999998 0 -0.080518000000000006 0 0 0</pose>
+      <parent>left_shoulder_yaw_link</parent>
+      <child>left_elbow_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.0471999999999999</lower>
+          <upper>2.0943999999999998</upper>
+          <effort>25</effort>
+          <velocity>37</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.9072</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_elbow_link'>
+      <pose relative_to='left_elbow_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.064956 0.0044539999999999996 -0.010062 0 0 0</pose>
+        <mass>0.59999999999999998</mass>
+        <inertia>
+          <ixx>0.00389882</ixx>
+          <ixy>6.5300000000000002e-05</ixy>
+          <ixz>1.7200000000000001e-05</ixz>
+          <iyy>0.00402492</iyy>
+          <iyz>-5.5999999999999997e-06</iyz>
+          <izz>0.00041970000000000001</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_elbow_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_elbow_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_elbow_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_elbow_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_wrist_roll_joint' type='revolute'>
+      <pose relative_to='left_elbow_link'>0.10000000000000001 0.00188791 -0.01 0 0 0</pose>
+      <parent>left_elbow_link</parent>
+      <child>left_wrist_roll_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.9722220539999999</lower>
+          <upper>1.9722220539999999</upper>
+          <effort>25</effort>
+          <velocity>37</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.9072</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_wrist_roll_link'>
+      <pose relative_to='left_wrist_roll_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.017139447780000001 0.00053759094000000005 4.8864000000000001e-07 0 0 0</pose>
+        <mass>0.085444980000000004</mass>
+        <inertia>
+          <ixx>0.00365794</ixx>
+          <ixy>-4.2451102099999998e-06</ixy>
+          <ixz>5.1059899999999997e-09</ixz>
+          <iyy>3.7228990929999999e-05</iyy>
+          <iyz>-1.2352500000000001e-09</iyz>
+          <izz>0.00366455</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_wrist_roll_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_wrist_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_wrist_roll_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_wrist_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_wrist_pitch_joint' type='revolute'>
+      <pose relative_to='left_wrist_roll_link'>0.037999999999999999 0 0 0 0 0</pose>
+      <parent>left_wrist_roll_link</parent>
+      <child>left_wrist_pitch_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.6144295580000001</lower>
+          <upper>1.6144295580000001</upper>
+          <effort>5</effort>
+          <velocity>22</velocity>
+        </limit>
+        <dynamics>
+          <damping>1.0681</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_wrist_pitch_link'>
+      <pose relative_to='left_wrist_pitch_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.022999898370000001 -0.00111685314 -0.0011165809599999999 0 0 0</pose>
+        <mass>0.48404955999999999</mass>
+        <inertia>
+          <ixx>0.00016579646273</ixx>
+          <ixy>-1.231206746e-05</ixy>
+          <ixz>1.231699194e-05</ixz>
+          <iyy>0.00467954</iyy>
+          <iyz>8.1417711999999998e-07</iyz>
+          <izz>0.00467954</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_wrist_pitch_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_wrist_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_wrist_pitch_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_wrist_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_wrist_yaw_joint' type='revolute'>
+      <pose relative_to='left_wrist_pitch_link'>0.045999999999999999 0 0 0 0 0</pose>
+      <parent>left_wrist_pitch_link</parent>
+      <child>left_wrist_yaw_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.6144295580000001</lower>
+          <upper>1.6144295580000001</upper>
+          <effort>5</effort>
+          <velocity>22</velocity>
+        </limit>
+        <dynamics>
+          <damping>1.0681</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='left_wrist_yaw_link'>
+      <pose relative_to='left_wrist_yaw_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.02200381568 0.00049485095999999998 0.00053861123000000002 0 0 0</pose>
+        <mass>0.084576470000000006</mass>
+        <inertia>
+          <ixx>0.00429929</ixx>
+          <ixy>-4.5735494000000002e-07</ixy>
+          <ixz>4.4586759099999998e-06</ixz>
+          <iyy>5.9733381339999999e-05</iyy>
+          <iyz>4.3217198000000003e-07</iyz>
+          <izz>0.00428928</izz>
+        </inertia>
+      </inertial>
+      <collision name='left_wrist_yaw_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_wrist_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='left_wrist_yaw_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_wrist_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='left_hand_palm_joint' type='fixed'>
+      <pose relative_to='left_wrist_yaw_link'>0.041500000000000002 0.0030000000000000001 0 0 0 0</pose>
+      <parent>left_wrist_yaw_link</parent>
+      <child>left_rubber_hand</child>
+    </joint>
+    <link name='left_rubber_hand'>
+      <pose relative_to='left_hand_palm_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.053613108080000003 -0.0029590524 0.0021541309099999999 0 0 0</pose>
+        <mass>0.17000000000000001</mass>
+        <inertia>
+          <ixx>0.00010099485234748</ixx>
+          <ixy>3.6185907905159998e-05</ixy>
+          <ixz>-7.4301518641999997e-07</ixz>
+          <iyy>0.00028135871571620998</iyy>
+          <iyz>3.3018974328600001e-06</iyz>
+          <izz>0.00021894770413513999</izz>
+        </inertia>
+      </inertial>
+      <visual name='left_rubber_hand_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/left_rubber_hand.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_shoulder_pitch_joint' type='revolute'>
+      <pose relative_to='torso_link'>0.0039563000000000003 -0.10020999999999999 0.24778 -0.27931000000000011 5.4949000000000032e-05 0.00019159</pose>
+      <parent>torso_link</parent>
+      <child>right_shoulder_pitch_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-3.0891999999999999</lower>
+          <upper>2.6703999999999999</upper>
+          <effort>25</effort>
+          <velocity>37</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.9072</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_shoulder_pitch_link'>
+      <pose relative_to='right_shoulder_pitch_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0 -0.035892 -0.011627999999999999 0 0 0</pose>
+        <mass>0.71799999999999997</mass>
+        <inertia>
+          <ixx>0.00403883</ixx>
+          <ixy>9.2e-06</ixy>
+          <ixz>6.3999999999999997e-06</ixz>
+          <iyy>0.00406272</iyy>
+          <iyz>-2.26e-05</iyz>
+          <izz>0.00042299999999999998</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_shoulder_pitch_link_collision'>
+        <pose>0 -0.040000000000000001 -0.01 0 1.5707963267948966 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.050000000000000003</length>
+            <radius>0.029999999999999999</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='right_shoulder_pitch_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_shoulder_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_shoulder_roll_joint' type='revolute'>
+      <pose relative_to='right_shoulder_pitch_link'>0 -0.037999999999999999 -0.013831 0.27925000000000011 0 0</pose>
+      <parent>right_shoulder_pitch_link</parent>
+      <child>right_shoulder_roll_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-2.2515000000000001</lower>
+          <upper>1.5882000000000001</upper>
+          <effort>25</effort>
+          <velocity>37</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.9072</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_shoulder_roll_link'>
+      <pose relative_to='right_shoulder_roll_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>-0.00022699999999999999 -0.0072700000000000004 -0.063242999999999994 0 0 0</pose>
+        <mass>0.64300000000000002</mass>
+        <inertia>
+          <ixx>0.00422742</ixx>
+          <ixy>9.9999999999999995e-07</ixy>
+          <ixz>8.6999999999999997e-06</ixz>
+          <iyy>0.0006912</iyy>
+          <iyz>5.3000000000000001e-06</iyz>
+          <izz>0.00399913</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_shoulder_roll_link_collision'>
+        <pose>-0.0040000000000000001 -0.0060000000000000001 -0.052999999999999999 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <length>0.029999999999999999</length>
+            <radius>0.029999999999999999</radius>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name='right_shoulder_roll_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_shoulder_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_shoulder_yaw_joint' type='revolute'>
+      <pose relative_to='right_shoulder_roll_link'>0 -0.0062399999999999999 -0.1032 0 0 0</pose>
+      <parent>right_shoulder_roll_link</parent>
+      <child>right_shoulder_yaw_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-2.6179999999999999</lower>
+          <upper>2.6179999999999999</upper>
+          <effort>25</effort>
+          <velocity>37</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.9072</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_shoulder_yaw_link'>
+      <pose relative_to='right_shoulder_yaw_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.010773 0.0029489999999999998 -0.072009000000000004 0 0 0</pose>
+        <mass>0.73399999999999999</mass>
+        <inertia>
+          <ixx>0.00099879999999999999</ixx>
+          <ixy>-7.9000000000000006e-06</ixy>
+          <ixz>0.00014119999999999999</ixz>
+          <iyy>0.00467023</iyy>
+          <iyz>2.8600000000000001e-05</iyz>
+          <izz>0.00404513</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_shoulder_yaw_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_shoulder_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_shoulder_yaw_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_shoulder_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_elbow_joint' type='revolute'>
+      <pose relative_to='right_shoulder_yaw_link'>0.015782999999999998 0 -0.080518000000000006 0 0 0</pose>
+      <parent>right_shoulder_yaw_link</parent>
+      <child>right_elbow_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.0471999999999999</lower>
+          <upper>2.0943999999999998</upper>
+          <effort>25</effort>
+          <velocity>37</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.9072</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_elbow_link'>
+      <pose relative_to='right_elbow_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.064956 -0.0044539999999999996 -0.010062 0 0 0</pose>
+        <mass>0.59999999999999998</mass>
+        <inertia>
+          <ixx>0.00389882</ixx>
+          <ixy>-6.5300000000000002e-05</ixy>
+          <ixz>1.7200000000000001e-05</ixz>
+          <iyy>0.00402492</iyy>
+          <iyz>5.5999999999999997e-06</iyz>
+          <izz>0.00041970000000000001</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_elbow_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_elbow_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_elbow_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_elbow_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_wrist_roll_joint' type='revolute'>
+      <pose relative_to='right_elbow_link'>0.10000000000000001 -0.00188791 -0.01 0 0 0</pose>
+      <parent>right_elbow_link</parent>
+      <child>right_wrist_roll_link</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <limit>
+          <lower>-1.9722220539999999</lower>
+          <upper>1.9722220539999999</upper>
+          <effort>25</effort>
+          <velocity>37</velocity>
+        </limit>
+        <dynamics>
+          <damping>0.9072</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_wrist_roll_link'>
+      <pose relative_to='right_wrist_roll_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.017139447780000001 -0.00053759094000000005 4.8864000000000001e-07 0 0 0</pose>
+        <mass>0.085444980000000004</mass>
+        <inertia>
+          <ixx>0.00365794</ixx>
+          <ixy>4.2451102099999998e-06</ixy>
+          <ixz>5.1059899999999997e-09</ixz>
+          <iyy>3.7228990929999999e-05</iyy>
+          <iyz>1.2352500000000001e-09</iyz>
+          <izz>0.00366455</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_wrist_roll_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_wrist_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_wrist_roll_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_wrist_roll_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_wrist_pitch_joint' type='revolute'>
+      <pose relative_to='right_wrist_roll_link'>0.037999999999999999 0 0 0 0 0</pose>
+      <parent>right_wrist_roll_link</parent>
+      <child>right_wrist_pitch_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1.6144295580000001</lower>
+          <upper>1.6144295580000001</upper>
+          <effort>5</effort>
+          <velocity>22</velocity>
+        </limit>
+        <dynamics>
+          <damping>1.0681</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_wrist_pitch_link'>
+      <pose relative_to='right_wrist_pitch_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.022999898370000001 0.00111685314 -0.0011165809599999999 0 0 0</pose>
+        <mass>0.48404955999999999</mass>
+        <inertia>
+          <ixx>0.00016579646273</ixx>
+          <ixy>1.231206746e-05</ixy>
+          <ixz>1.231699194e-05</ixz>
+          <iyy>0.00467954</iyy>
+          <iyz>-8.1417711999999998e-07</iyz>
+          <izz>0.00467954</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_wrist_pitch_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_wrist_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_wrist_pitch_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_wrist_pitch_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_wrist_yaw_joint' type='revolute'>
+      <pose relative_to='right_wrist_pitch_link'>0.045999999999999999 0 0 0 0 0</pose>
+      <parent>right_wrist_pitch_link</parent>
+      <child>right_wrist_yaw_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.6144295580000001</lower>
+          <upper>1.6144295580000001</upper>
+          <effort>5</effort>
+          <velocity>22</velocity>
+        </limit>
+        <dynamics>
+          <damping>1.0681</damping>
+          <spring_reference>0</spring_reference>
+          <spring_stiffness>0</spring_stiffness>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name='right_wrist_yaw_link'>
+      <pose relative_to='right_wrist_yaw_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.02200381568 -0.00049485095999999998 0.00053861123000000002 0 0 0</pose>
+        <mass>0.084576470000000006</mass>
+        <inertia>
+          <ixx>0.00429929</ixx>
+          <ixy>4.5735494000000002e-07</ixy>
+          <ixz>4.4586759099999998e-06</ixz>
+          <iyy>5.9733381339999999e-05</iyy>
+          <iyz>-4.3217198000000003e-07</iyz>
+          <izz>0.00428928</izz>
+        </inertia>
+      </inertial>
+      <collision name='right_wrist_yaw_link_collision'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_wrist_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name='right_wrist_yaw_link_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_wrist_yaw_link.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <joint name='right_hand_palm_joint' type='fixed'>
+      <pose relative_to='right_wrist_yaw_link'>0.041500000000000002 -0.0030000000000000001 0 0 0 0</pose>
+      <parent>right_wrist_yaw_link</parent>
+      <child>right_rubber_hand</child>
+    </joint>
+    <link name='right_rubber_hand'>
+      <pose relative_to='right_hand_palm_joint'>0 0 0 0 0 0</pose>
+      <inertial>
+        <pose>0.053613108080000003 0.0029590524 0.0021541309099999999 0 0 0</pose>
+        <mass>0.17000000000000001</mass>
+        <inertia>
+          <ixx>0.00010099485234748</ixx>
+          <ixy>-3.6185907905159998e-05</ixy>
+          <ixz>-7.4301518641999997e-07</ixz>
+          <iyy>0.00028135871571620998</iyy>
+          <iyz>-3.3018974328600001e-06</iyz>
+          <izz>0.00021894770413513999</izz>
+        </inertia>
+      </inertial>
+      <visual name='right_rubber_hand_visual'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <scale>1 1 1</scale>
+            <uri>model://unitree_g1/meshes/right_rubber_hand.STL</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <diffuse>0.875 0.875 0.875 1</diffuse>
+          <ambient>0.875 0.875 0.875 1</ambient>
+        </material>
+      </visual>
+    </link>
+    <frame name='imu_in_pelvis_joint' attached_to='pelvis'>
+      <pose>0.045249999999999999 0 -0.083390000000000006 0 0 0</pose>
+    </frame>
+    <frame name='imu_in_pelvis' attached_to='imu_in_pelvis_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='d435_joint' attached_to='torso_link'>
+      <pose>0.057623500000000001 0.01753 0.42986999999999997 0 0.83077672394930091 0</pose>
+    </frame>
+    <frame name='d435_link' attached_to='d435_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='imu_in_torso_joint' attached_to='torso_link'>
+      <pose>-0.03959 -0.0022399999999999998 0.14792 0 0 0</pose>
+    </frame>
+    <frame name='imu_in_torso' attached_to='imu_in_torso_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <frame name='mid360_joint' attached_to='torso_link'>
+      <pose>0.00028350000000000001 3.0000000000000001e-05 0.41617999999999999 0 0.040142572795869531 0</pose>
+    </frame>
+    <frame name='mid360_link' attached_to='mid360_joint'>
+      <pose>0 0 0 0 0 0</pose>
+    </frame>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+  <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/g1/joint_states</topic>
+      <joint_name>left_hip_pitch_joint</joint_name>
+      <joint_name>left_hip_roll_joint</joint_name>
+      <joint_name>left_hip_yaw_joint</joint_name>
+      <joint_name>left_knee_joint</joint_name>
+      <joint_name>left_ankle_pitch_joint</joint_name>
+      <joint_name>left_ankle_roll_joint</joint_name>
+      <joint_name>right_hip_pitch_joint</joint_name>
+      <joint_name>right_hip_roll_joint</joint_name>
+      <joint_name>right_hip_yaw_joint</joint_name>
+      <joint_name>right_knee_joint</joint_name>
+      <joint_name>right_ankle_pitch_joint</joint_name>
+      <joint_name>right_ankle_roll_joint</joint_name>
+      <joint_name>waist_yaw_joint</joint_name>
+      <joint_name>waist_roll_joint</joint_name>
+      <joint_name>waist_pitch_joint</joint_name>
+      <joint_name>left_shoulder_pitch_joint</joint_name>
+      <joint_name>left_shoulder_roll_joint</joint_name>
+      <joint_name>left_shoulder_yaw_joint</joint_name>
+      <joint_name>left_elbow_joint</joint_name>
+      <joint_name>left_wrist_roll_joint</joint_name>
+      <joint_name>left_wrist_pitch_joint</joint_name>
+      <joint_name>left_wrist_yaw_joint</joint_name>
+      <joint_name>right_shoulder_pitch_joint</joint_name>
+      <joint_name>right_shoulder_roll_joint</joint_name>
+      <joint_name>right_shoulder_yaw_joint</joint_name>
+      <joint_name>right_elbow_joint</joint_name>
+      <joint_name>right_wrist_roll_joint</joint_name>
+      <joint_name>right_wrist_pitch_joint</joint_name>
+      <joint_name>right_wrist_yaw_joint</joint_name>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <dimensions>3</dimensions>
+      <odom_frame>g1/odom</odom_frame>
+      <robot_base_frame>pelvis</robot_base_frame>
+      <odom_publish_frequency>400</odom_publish_frequency>
+      <odom_topic>/g1/pelvis/odometry</odom_topic>
+      <xyz_offset>0.04525 0 -0.08339</xyz_offset>
+    </plugin>
+
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>left_hip_pitch_joint</joint_name><topic>/g1/cmd_pos/left_hip_pitch_joint</topic><p_gain>40.1792</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-88</cmd_min><cmd_max>88</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>left_hip_roll_joint</joint_name><topic>/g1/cmd_pos/left_hip_roll_joint</topic><p_gain>99.0984</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-139</cmd_min><cmd_max>139</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>left_hip_yaw_joint</joint_name><topic>/g1/cmd_pos/left_hip_yaw_joint</topic><p_gain>40.1792</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-88</cmd_min><cmd_max>88</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>left_knee_joint</joint_name><topic>/g1/cmd_pos/left_knee_joint</topic><p_gain>99.0984</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-139</cmd_min><cmd_max>139</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>left_ankle_pitch_joint</joint_name><topic>/g1/cmd_pos/left_ankle_pitch_joint</topic><p_gain>28.5012</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-50</cmd_min><cmd_max>50</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>left_ankle_roll_joint</joint_name><topic>/g1/cmd_pos/left_ankle_roll_joint</topic><p_gain>28.5012</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-50</cmd_min><cmd_max>50</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>right_hip_pitch_joint</joint_name><topic>/g1/cmd_pos/right_hip_pitch_joint</topic><p_gain>40.1792</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-88</cmd_min><cmd_max>88</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>right_hip_roll_joint</joint_name><topic>/g1/cmd_pos/right_hip_roll_joint</topic><p_gain>99.0984</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-139</cmd_min><cmd_max>139</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>right_hip_yaw_joint</joint_name><topic>/g1/cmd_pos/right_hip_yaw_joint</topic><p_gain>40.1792</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-88</cmd_min><cmd_max>88</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>right_knee_joint</joint_name><topic>/g1/cmd_pos/right_knee_joint</topic><p_gain>99.0984</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-139</cmd_min><cmd_max>139</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>right_ankle_pitch_joint</joint_name><topic>/g1/cmd_pos/right_ankle_pitch_joint</topic><p_gain>28.5012</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-50</cmd_min><cmd_max>50</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>right_ankle_roll_joint</joint_name><topic>/g1/cmd_pos/right_ankle_roll_joint</topic><p_gain>28.5012</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-50</cmd_min><cmd_max>50</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>waist_yaw_joint</joint_name><topic>/g1/cmd_pos/waist_yaw_joint</topic><p_gain>40.1792</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-88</cmd_min><cmd_max>88</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>waist_roll_joint</joint_name><topic>/g1/cmd_pos/waist_roll_joint</topic><p_gain>28.5012</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-50</cmd_min><cmd_max>50</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>waist_pitch_joint</joint_name><topic>/g1/cmd_pos/waist_pitch_joint</topic><p_gain>28.5012</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-50</cmd_min><cmd_max>50</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>left_shoulder_pitch_joint</joint_name><topic>/g1/cmd_pos/left_shoulder_pitch_joint</topic><p_gain>14.2506</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-25</cmd_min><cmd_max>25</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>left_shoulder_roll_joint</joint_name><topic>/g1/cmd_pos/left_shoulder_roll_joint</topic><p_gain>14.2506</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-25</cmd_min><cmd_max>25</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>left_shoulder_yaw_joint</joint_name><topic>/g1/cmd_pos/left_shoulder_yaw_joint</topic><p_gain>14.2506</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-25</cmd_min><cmd_max>25</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>left_elbow_joint</joint_name><topic>/g1/cmd_pos/left_elbow_joint</topic><p_gain>14.2506</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-25</cmd_min><cmd_max>25</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>left_wrist_roll_joint</joint_name><topic>/g1/cmd_pos/left_wrist_roll_joint</topic><p_gain>14.2506</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-25</cmd_min><cmd_max>25</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>left_wrist_pitch_joint</joint_name><topic>/g1/cmd_pos/left_wrist_pitch_joint</topic><p_gain>16.7783</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-5</cmd_min><cmd_max>5</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>left_wrist_yaw_joint</joint_name><topic>/g1/cmd_pos/left_wrist_yaw_joint</topic><p_gain>16.7783</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-5</cmd_min><cmd_max>5</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>right_shoulder_pitch_joint</joint_name><topic>/g1/cmd_pos/right_shoulder_pitch_joint</topic><p_gain>14.2506</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-25</cmd_min><cmd_max>25</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>right_shoulder_roll_joint</joint_name><topic>/g1/cmd_pos/right_shoulder_roll_joint</topic><p_gain>14.2506</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-25</cmd_min><cmd_max>25</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>right_shoulder_yaw_joint</joint_name><topic>/g1/cmd_pos/right_shoulder_yaw_joint</topic><p_gain>14.2506</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-25</cmd_min><cmd_max>25</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>right_elbow_joint</joint_name><topic>/g1/cmd_pos/right_elbow_joint</topic><p_gain>14.2506</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-25</cmd_min><cmd_max>25</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>right_wrist_roll_joint</joint_name><topic>/g1/cmd_pos/right_wrist_roll_joint</topic><p_gain>14.2506</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-25</cmd_min><cmd_max>25</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>right_wrist_pitch_joint</joint_name><topic>/g1/cmd_pos/right_wrist_pitch_joint</topic><p_gain>16.7783</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-5</cmd_min><cmd_max>5</cmd_max></plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>right_wrist_yaw_joint</joint_name><topic>/g1/cmd_pos/right_wrist_yaw_joint</topic><p_gain>16.7783</p_gain><i_gain>0</i_gain><d_gain>0.0000</d_gain><cmd_min>-5</cmd_min><cmd_max>5</cmd_max></plugin>
+  </model>
+</sdf>

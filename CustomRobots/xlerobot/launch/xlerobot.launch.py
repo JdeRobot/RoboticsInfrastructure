@@ -86,11 +86,10 @@ def launch_setup(context):
         "planning_pipelines": ["ompl", "pilz_industrial_motion_planner"],
         "default_planning_pipeline": "pilz_industrial_motion_planner",
         "ompl": {
-            "planning_plugin": "ompl_interface/OMPLPlanner",
+            "planning_plugins": ["ompl_interface/OMPLPlanner"],
         },
         "pilz_industrial_motion_planner": {
-            "planning_plugin": "pilz_industrial_motion_planner/CommandPlanner",
-            "request_adapters": "",
+            "planning_plugins": ["pilz_industrial_motion_planner/CommandPlanner"],
             "start_state_max_bounds_error": 0.1,
             "default_planner_config": "PTP",
         },
@@ -184,6 +183,8 @@ def launch_setup(context):
             # The simulation starts paused and controllers only switch once it runs
             arguments=[
                 controller_name,
+                "--param-file",
+                controllers_file,
                 "--switch-timeout",
                 "3600",
                 "--controller-manager-timeout",
@@ -232,6 +233,7 @@ def launch_setup(context):
             robot_description_semantic,
             kinematics_yaml,
             moveit_controllers,
+            combined_planning,
             ompl_planning,
             moveit_controller_manager_param,
             {"use_sim_time": True},
@@ -251,6 +253,7 @@ def launch_setup(context):
             robot_description_semantic,
             kinematics_yaml,
             moveit_controllers,
+            combined_planning,
             ompl_planning,
             moveit_controller_manager_param,
             {"use_sim_time": True},

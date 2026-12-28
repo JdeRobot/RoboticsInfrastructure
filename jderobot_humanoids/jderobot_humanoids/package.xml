@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>jderobot_humanoids</name>
+  <version>0.1.0</version>
+  <description>Wrapper to command humanoid robots by velocity in Robotics Academy</description>
+  <maintainer email="d.lopezm.2022@alumnos.urjc.es">Diego López Municio</maintainer>
+  <license>GPL-3.0-only</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>g1_locomotion</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

@@ -43,6 +43,18 @@ get_gpu_device() {
 
                 # Check if we found any GPU device paths
                 if [ ${#files[@]} -eq 0 ]; then
+                    # Docker Desktop only exposes /dev/dxg and hides the vendor, so ask Mesa which GPU it can render with
+                    # DRI_NAME stays unset because VirtualGL is not needed there
+                    for name in NVIDIA AMD Intel; do
+                        if MESA_D3D12_DEFAULT_ADAPTER_NAME="$name" GALLIUM_DRIVER=d3d12 timeout 10 eglinfo -B -p surfaceless 2> /dev/null | grep -q "D3D12 ($name"; then
+                            export DRI_VENDOR="${name,,}"
+                            export GALLIUM_DRIVER="d3d12"
+                            export MESA_D3D12_DEFAULT_ADAPTER_NAME="$name"
+                            echo "GPU selected:"
+                            echo -e "\tDRI_VENDOR: $DRI_VENDOR (WSL /dev/dxg)"
+                            return 0
+                        fi
+                    done
                     echo "WARNING: 'Microsoft' vendor found, but no GPU in /dev/dri directory." >&2
                     continue
                 fi
@@ -96,10 +108,34 @@ get_gpu_device() {
     return 1
 }
 
+# Remove from the container the NVIDIA cards that can not be used because the NVIDIA driver is not available.
+# Gazebo renders the sensors with the first EGL device, and in laptops with hybrid graphics that one can be
+# the NVIDIA card even if another GPU is selected, so no camera would work.
+hide_unusable_nvidia() {
+    if command -v nvidia-smi &> /dev/null && nvidia-smi &> /dev/null; then
+        return
+    fi
+
+    for node in /dev/dri/card* /dev/dri/renderD*; do
+        driver=$(basename "$(readlink "/sys/class/drm/$(basename "$node")/device/driver")")
+        if [ ! -e "$node" ] || [ "$driver" != "nvidia" ]; then
+            continue
+        fi
+
+        # Only with --device the nodes belong to the container (tmpfs), with a volume they are the ones of the host
+        if [ "$(findmnt -n -o FSTYPE -T "$node")" == "tmpfs" ] && rm "$node"; then
+            echo "INFO: Hiding $node, the NVIDIA driver is not available." >&2
+        else
+            echo "WARNING: $node can not be used and could not be hidden, the simulation may fail to render." >&2
+        fi
+    done
+}
+
 # Check if a preferred vendor is passed as an argument
 preferred_vendor="${1,,}"  # Convert to lowercase
 
 # Get the GPU device path based on priority and set DRI_NAME
 echo -e "\n--- GPU acceleration info ---"
+hide_unusable_nvidia
 get_gpu_device "$preferred_vendor"
 echo -e "-----------------------------\n"

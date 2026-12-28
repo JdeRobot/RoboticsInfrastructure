@@ -5,24 +5,54 @@ http:
         prefixes:
           - "/sim"
           - "/rviz"
+          - "/rqt"
           - "/manager"
           - "/console"
           - "/lsp"
           - "/ras"
+    daphne-stripprefix:
+      stripPrefixRegex:
+        regex:
+          - "^/ws/ram/[^/]+"
+
   routers:
     app-http:
       entryPoints:
         - "http"
-      rule: "PathPrefix(`/manager`)"
+      rule: "Path(`/`) || PathPrefix(`/manager`) || PathRegexp(`^/ws/ram/[^/]+(/manager)?/?$`)"
       priority: 11
       service: app
       middlewares:
+        - "daphne-stripprefix"
+        - "api-stripprefix"
+    # The -https routes are the same ones using TLS. Without certs in /etc/certs
+    # only the -http ones are usable.
+    # If the certs are added or renewed while running, reload them with:
+    #   touch /etc/traefik/routes.yaml
+    app-https:
+      entryPoints:
+        - "http"
+      rule: "Path(`/`) || PathPrefix(`/manager`) || PathRegexp(`^/ws/ram/[^/]+(/manager)?/?$`)"
+      priority: 11
+      tls: {}
+      service: app
+      middlewares:
+        - "daphne-stripprefix"
         - "api-stripprefix"
     ras-http:
       entryPoints:
         - "http"
       rule: "PathPrefix(`/ras`)"
       priority: 10
+      service: ras
+      middlewares:
+        - "api-stripprefix"
+    ras-https:
+      entryPoints:
+        - "http"
+      rule: "PathPrefix(`/ras`)"
+      priority: 10
+      tls: {}
       service: ras
       middlewares:
         - "api-stripprefix"
@@ -34,11 +64,46 @@ http:
       middlewares:
         - "api-stripprefix"
       service: rviz
+    rviz-https:
+      entryPoints:
+        - "http"
+      rule: "PathPrefix(`/rviz`)"
+      priority: 10
+      tls: {}
+      middlewares:
+        - "api-stripprefix"
+      service: rviz
+    rqt-http:
+      entryPoints:
+        - "http"
+      rule: "PathPrefix(`/rqt`)"
+      priority: 10
+      middlewares:
+        - "api-stripprefix"
+      service: rqt
+    rqt-https:
+      entryPoints:
+        - "http"
+      rule: "PathPrefix(`/rqt`)"
+      priority: 10
+      tls: {}
+      middlewares:
+        - "api-stripprefix"
+      service: rqt
     sim-http:
       entryPoints:
         - "http"
       rule: "PathPrefix(`/sim`)"
       priority: 10
+      middlewares:
+        - "api-stripprefix"
+      service: sim
+    sim-https:
+      entryPoints:
+        - "http"
+      rule: "PathPrefix(`/sim`)"
+      priority: 10
+      tls: {}
       middlewares:
         - "api-stripprefix"
       service: sim
@@ -50,11 +115,29 @@ http:
       middlewares:
         - "api-stripprefix"
       service: console
+    console-https:
+      entryPoints:
+        - "http"
+      rule: "PathPrefix(`/console`)"
+      priority: 10
+      tls: {}
+      middlewares:
+        - "api-stripprefix"
+      service: console
     lsp-http:
       entryPoints:
         - "http"
       rule: "PathPrefix(`/lsp`)"
       priority: 9
+      middlewares:
+        - "api-stripprefix"
+      service: lsp
+    lsp-https:
+      entryPoints:
+        - "http"
+      rule: "PathPrefix(`/lsp`)"
+      priority: 9
+      tls: {}
       middlewares:
         - "api-stripprefix"
       service: lsp
@@ -79,6 +162,11 @@ http:
         strategy: "wrr"
         servers:
           - url: "http://127.0.0.1:6081"
+    rqt:
+      loadBalancer:
+        strategy: "wrr"
+        servers:
+          - url: "http://127.0.0.1:6083"
     console:
       loadBalancer:
         strategy: "wrr"
@@ -89,3 +177,10 @@ http:
         strategy: "wrr"
         servers:
           - url: "http://127.0.0.1:5000"
+
+tls:
+  stores:
+    default:
+      defaultCertificate:
+        certFile: "/etc/certs/cert.pem"
+        keyFile: "/etc/certs/privkey.pem"

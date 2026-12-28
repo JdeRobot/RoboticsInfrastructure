@@ -58,11 +58,12 @@
     allow_partial_joints_goal: false
     allow_integration_in_goal_trajectories: true
     # Fingers blocked by a tomato lag behind their reference, which sets the grip force, so new commands go on from the reference
-    open_loop_control: true
+    interpolate_from_desired_state: true
 
     constraints:
       stopped_velocity_tolerance: 0.01
-      goal_time: 0.0
+      # Negative waits until the goal is reached
+      goal_time: -1.0
       harvest_finger_1_joint:
         trajectory: 0.5
         goal: 0.5
@@ -86,7 +87,7 @@
 
     constraints:
       stopped_velocity_tolerance: 0.01
-      goal_time: 0.0
+      goal_time: -1.0
       # The shaft lags behind a fast spin so only the final position is checked
       harvest_twist_joint:
         trajectory: 0.0

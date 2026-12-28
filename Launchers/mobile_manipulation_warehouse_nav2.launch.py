@@ -3,13 +3,13 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (
+    ExecuteProcess,
     IncludeLaunchDescription,
     SetEnvironmentVariable,
     AppendEnvironmentVariable,
 )
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
-from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
@@ -56,12 +56,10 @@ def generate_launch_description():
     cmd_vel_bridge = Node(
         package="ros_gz_bridge",
         executable="parameter_bridge",
-        arguments=["/mmo500/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist"],
+        arguments=["/mmo500/cmd_vel@geometry_msgs/msg/TwistStamped]gz.msgs.Twist"],
         remappings=[("/mmo500/cmd_vel", "/cmd_vel")],
         output="screen",
     )
-
-    pkg_nav2_ros = FindPackageShare(package="nav2_bringup").find("nav2_bringup")
 
     params_file = os.path.join(
         package_dir,
@@ -71,28 +69,18 @@ def generate_launch_description():
         "nav2_config.yaml",
     )
 
-    localization_cmd = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(pkg_nav2_ros, "launch", "localization_launch.py")
-        ),
-        launch_arguments={
-            "use_sim_time": "True",
-            "map": os.path.join(
-                "/resources", "exercises", "mobile_manipulation/maps/map.yaml"
-            ),
-            "slam": "True",
-            "params_file": params_file,
-        }.items(),
-    )
-
-    navigation_cmd = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(pkg_nav2_ros, "launch", "navigation_launch.py")
-        ),
-        launch_arguments={
-            "use_sim_time": "true",
-            "params_file": params_file,
-        }.items(),
+    # Localization and navigation, started again after every reset of the simulation
+    nav2 = ExecuteProcess(
+        cmd=[
+            "python3",
+            "/home/ws/src/CustomRobots/mmo500/scripts/nav2_bringup.py",
+            "use_sim_time:=True",
+            "map:=/resources/exercises/mobile_manipulation/maps/map.yaml",
+            f"params_file:={params_file}",
+            "use_keepout_zones:=False",
+            "use_speed_zones:=False",
+        ],
+        output="screen",
     )
 
     ld = LaunchDescription()
@@ -101,7 +89,6 @@ def generate_launch_description():
     ld.add_action(world_entity_cmd)
     ld.add_action(gz_ros2_bridge)
     ld.add_action(cmd_vel_bridge)
-    ld.add_action(localization_cmd)
-    ld.add_action(navigation_cmd)
+    ld.add_action(nav2)
 
     return ld
