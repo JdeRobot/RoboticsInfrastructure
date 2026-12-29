@@ -12,6 +12,8 @@
       <render_engine>ogre2</render_engine>
     </plugin>
     <plugin name="gz::sim::systems::Contact" filename="gz-sim-contact-system">
+      <!-- Run after UserCommands also when the world is reset, otherwise the new sensors are missed -->
+      <gz:system_priority>100</gz:system_priority>
     </plugin>
 
     <!-- Party leftovers the vacuum sucks up -->

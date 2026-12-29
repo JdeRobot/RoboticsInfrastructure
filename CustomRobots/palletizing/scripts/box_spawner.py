@@ -13,6 +13,8 @@ from feeder.box_model_generator import BoxModelGenerator
 from feeder.gazebo_pose_tracker import GazeboPoseTracker
 from feeder.state_machine import BoxFeederStateMachine
 from feeder.task_loader import PalletizingTaskConfig
+from rclpy.clock import JumpThreshold
+from rclpy.duration import Duration
 from rclpy.node import Node
 from std_msgs.msg import Float64, String
 
@@ -65,6 +67,16 @@ class BoxSpawner(Node):
         self.pallet_timer = self.create_timer(2.0, self._publish_pallet_info)
         self.start_timer = self.create_timer(start_delay, self._start)
 
+        # The simulation reset deletes the boxes and sets the time back to zero
+        self.jump_handle = self.get_clock().create_jump_callback(
+            JumpThreshold(
+                min_forward=None,
+                min_backward=Duration(seconds=-1),
+                on_clock_change=False,
+            ),
+            post_callback=self._on_sim_reset,
+        )
+
         self._publish_pallet_info()
         self.get_logger().info(
             f"loaded {self.task.box_count} SKU boxes from {config_path}: {self.task.sequence}"
@@ -73,6 +85,19 @@ class BoxSpawner(Node):
     def _start(self) -> None:
         self.start_timer.cancel()
         self._spawn_next_box()
+
+    def _on_sim_reset(self, _jump) -> None:
+        self.get_logger().info("simulation reset, feeding the boxes from the start")
+        self._cancel_event_timer()
+        self._cancel_ready_timer()
+        self._set_belt(0.0)
+        self.pose_tracker.clear()
+        self.pickup_started_at = None
+        self.pickup_world_position = None
+        self.state = BoxFeederStateMachine(self.task.box_count)
+        # New names, so a late /box_done of an old box is ignored
+        self.run_id = (self.run_id + 1) % 1000
+        self.start_timer.reset()
 
     def _spawn_next_box(self) -> None:
         if not self.state.has_next_box():

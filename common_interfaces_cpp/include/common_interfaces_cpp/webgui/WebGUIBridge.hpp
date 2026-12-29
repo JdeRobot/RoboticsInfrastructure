@@ -11,6 +11,7 @@
 #include <rclcpp/rclcpp.hpp>
 #include <opencv2/opencv.hpp>
 #include <string>
+#include <deque>
 #include <thread>
 #include <mutex>
 #include <memory>
@@ -29,6 +30,9 @@ using json          = nlohmann::json;
 // WebSocketSession
 // Manages a single async WebSocket client connection.
 // Thread-safe send queue: call send() from any thread.
+// Keeps track of the messages that the browser has not acked yet.
+// The ack state lives here and not in BaseWebGUI because the prebuilt
+// libWebGUI.so of the exercises depend on the memory layout of BaseWebGUI.
 
 class WebSocketSession : public std::enable_shared_from_this<WebSocketSession>
 {
@@ -36,7 +40,9 @@ public:
     explicit WebSocketSession(net::io_context& ioc);
 
     void run(const std::string& host, const std::string& port);
-    void send(const std::string& msg);
+    void send(const std::string& msg, bool is_update = false);
+    // False until the browser starts and while the last update is not acked
+    bool ready_for_update();
     void set_on_message(std::function<void(const std::string&)> cb);
 
 private:
@@ -46,6 +52,9 @@ private:
     void on_read     (beast::error_code ec, std::size_t);
     void on_write    (beast::error_code ec, std::size_t);
     void do_write    ();
+    void on_ack      ();
+
+    struct Unacked { std::chrono::steady_clock::time_point sent; bool is_update; };
 
     tcp::resolver                           resolver_;
     websocket::stream<beast::tcp_stream>    ws_;
@@ -54,6 +63,9 @@ private:
     std::vector<std::string>                send_queue_;
     std::mutex                              queue_mtx_;
     bool                                    writing_{ false };
+    // Messages waiting for their ack, the browser acks all of them in order (also the stats)
+    std::deque<Unacked>                     unacked_;
+    bool                                    started_{ false };
     std::function<void(const std::string&)> on_message_;
 };
 
@@ -63,7 +75,9 @@ private:
 // Derive from this class to implement an exercise GUI.
 // Override:
 //   json update_gui()               — called at gui_freq Hz, return JSON to send
+//                                     (skipped until the browser acks the last one)
 //   void on_frontend_message(msg)   — called when the frontend sends something
+//                                     (except the start and ack messages)
 //
 // Call send_to_frontend(json) from anywhere to push an unsolicited message.
 // ---------------------------------------------------------------------------
