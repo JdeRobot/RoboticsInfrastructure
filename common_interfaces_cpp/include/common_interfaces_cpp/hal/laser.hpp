@@ -36,6 +36,10 @@ public:
     LaserNode(const std::string& topic, const std::string& node_name = "laser_node");
     LaserData getLaserData() const;
 
+    // Whether the laser is published. Always true during the discovery time,
+    // as the publishers may not have been found yet.
+    bool hasPublishers() const;
+
 private:
     void listener_callback(const sensor_msgs::msg::LaserScan::SharedPtr scan);
     
