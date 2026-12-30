@@ -1,5 +1,6 @@
 import sys
 import argparse
+import asyncio
 
 sys.path.insert(0, "/RoboticsApplicationManager")
 
@@ -15,4 +16,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     RAM = Manager(args.host, args.port)
-    RAM.start()
+    asyncio.run(RAM.start())
