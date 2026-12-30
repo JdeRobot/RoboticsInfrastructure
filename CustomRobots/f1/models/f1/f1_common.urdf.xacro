@@ -27,6 +27,8 @@
     </link>
 
     <gazebo reference="base">
+      <mu1>0.01</mu1>
+      <mu2>0.01</mu2>
       <visual>
         <visibility_flags>${visibility_flags}</visibility_flags>
       </visual>

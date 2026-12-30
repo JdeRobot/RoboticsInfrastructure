@@ -18,6 +18,8 @@
       <robot_model_name>ur3_robotiq</robot_model_name>
     </plugin>
     <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact">
+      <!-- Run after UserCommands also when the world is reset, otherwise the new sensors are missed -->
+      <gz:system_priority>100</gz:system_priority>
     </plugin>
 
     <gravity>0 0 -9.8</gravity>

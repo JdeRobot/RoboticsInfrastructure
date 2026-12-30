@@ -64,7 +64,24 @@ def launch_setup(context):
     map_tf = Node(
         package="tf2_ros",
         executable="static_transform_publisher",
-        arguments=[x, y, z, R, P, Y, "map", "odom"],
+        arguments=[
+            "--x",
+            x,
+            "--y",
+            y,
+            "--z",
+            z,
+            "--roll",
+            R,
+            "--pitch",
+            P,
+            "--yaw",
+            Y,
+            "--frame-id",
+            "map",
+            "--child-frame-id",
+            "odom",
+        ],
     )
 
     gz_spawn_entity = Node(

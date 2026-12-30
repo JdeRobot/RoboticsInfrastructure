@@ -63,23 +63,19 @@ else
     runserver=""
 fi
 
-if [ $webserver == true ]; then
-    runserver="python3 /RoboticsAcademy/manage.py runserver 0.0.0.0:7164"
-fi
-
 source /opt/ros/lyrical/setup.bash
 source /.venv/bin/activate
 
 if [ -d "/RoboticsApplicationManager" ]; then
   runram="python3 RoboticsApplicationManager/robotics_application_manager/manager/manager.py 0.0.0.0 7163"
+  runras="python3 RoboticsApplicationManager/robotics_application_services/main.py"
 else
   if [ $freeze == false ]; then
     source check_ram_version.sh
   fi
-  runram="python3 /ram_entrypoint.py 0.0.0.0 7163"
+  runram="python3 /ram_entrypoint.py 0.0.0.0 7165"
+  runras="python3 /ras_entrypoint.py"
 fi
-
-runras="python3 RoboticsApplicationManager/robotics_application_services/main.py"
 
 root="cd /"
 proxy="traefik"

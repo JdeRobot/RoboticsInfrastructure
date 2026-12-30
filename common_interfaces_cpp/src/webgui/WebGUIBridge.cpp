@@ -1,5 +1,10 @@
 #include "common_interfaces_cpp/webgui/WebGUIBridge.hpp"
 
+#include <algorithm>
+
+// Time without an ack to consider it lost, less than the 500 ms between stats
+static constexpr std::chrono::milliseconds LOST_ACK_TIME{ 400 };
+
 // ---------------------------------------------------------------------------
 // WebSocketSession
 // ---------------------------------------------------------------------------
@@ -34,6 +39,8 @@ void WebSocketSession::on_connect(beast::error_code ec, tcp::resolver::results_t
 {
     if (ec) { RCLCPP_ERROR(rclcpp::get_logger("WebGUI"), "connect: %s", ec.message().c_str()); return; }
     beast::get_lowest_layer(ws_).expires_never();
+    // Without this, TCP can hold the end of a message for 40 ms, delaying its ack
+    beast::get_lowest_layer(ws_).socket().set_option(tcp::no_delay(true));
     ws_.set_option(websocket::stream_base::timeout::suggested(beast::role_type::client));
     ws_.read_message_max(10 * 1024 * 1024);
     ws_.auto_fragment(false);
@@ -57,15 +64,43 @@ void WebSocketSession::on_read(beast::error_code ec, std::size_t)
     std::string msg = beast::buffers_to_string(buffer_.data());
     buffer_.consume(buffer_.size());
 
-    if (on_message_) on_message_(msg);
+    if (msg == "ack") {
+        on_ack();
+    } else if (msg == "start") {
+        std::lock_guard<std::mutex> lk(queue_mtx_);
+        started_ = true;
+    } else if (on_message_) {
+        on_message_(msg);
+    }
 
     ws_.async_read(buffer_,
         beast::bind_front_handler(&WebSocketSession::on_read, shared_from_this()));
 }
 
-void WebSocketSession::send(const std::string& msg)
+bool WebSocketSession::ready_for_update()
 {
     std::lock_guard<std::mutex> lk(queue_mtx_);
+    return started_ && std::none_of(unacked_.begin(), unacked_.end(),
+        [](const Unacked& m) { return m.is_update; });
+}
+
+void WebSocketSession::on_ack()
+{
+    std::lock_guard<std::mutex> lk(queue_mtx_);
+    // The browser stops sending start after the first message, that can be the stats
+    started_ = true;
+    // Skip the ones that were never acked, for example because the browser was not listening
+    const auto now = std::chrono::steady_clock::now();
+    while (unacked_.size() > 1 && now - unacked_.front().sent > LOST_ACK_TIME)
+        unacked_.pop_front();
+    if (!unacked_.empty()) unacked_.pop_front();
+}
+
+void WebSocketSession::send(const std::string& msg, bool is_update)
+{
+    std::lock_guard<std::mutex> lk(queue_mtx_);
+    // Before the start message the browser may not be sending acks
+    if (started_) unacked_.push_back({ std::chrono::steady_clock::now(), is_update });
     send_queue_.push_back(msg);
     if (!writing_) do_write();
 }
@@ -129,8 +164,8 @@ void BaseWebGUI::on_ws_message(const std::string& msg)
 
 void BaseWebGUI::gui_timer_cb()
 {
-    json payload = update_gui();
-    send_to_frontend(payload);
+    if (!ws_session_ || !ws_session_->ready_for_update()) return;
+    ws_session_->send(update_gui().dump(), true);
 }
 
 void BaseWebGUI::send_to_frontend(const json& payload)
