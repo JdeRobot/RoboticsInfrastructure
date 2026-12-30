@@ -63,10 +63,6 @@ else
     runserver=""
 fi
 
-if [ $webserver == true ]; then
-    runserver="python3 /RoboticsAcademy/manage.py runserver 0.0.0.0:7164"
-fi
-
 source /opt/ros/lyrical/setup.bash
 source /.venv/bin/activate
 
