@@ -14,6 +14,7 @@ from launch import LaunchDescription
 from launch.actions import (
     IncludeLaunchDescription,
     AppendEnvironmentVariable,
+    SetEnvironmentVariable,
 )
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from ament_index_python.packages import get_package_share_directory
@@ -50,7 +51,7 @@ def generate_test_description():
             os.path.join(ros_gz_sim, "launch", "gz_sim.launch.py")
         ),
         launch_arguments={
-            "gz_args": f"-r -s -v4 {world_path}",
+            "gz_args": f"-r -s --headless-rendering -v4 {world_path}",
             "on_exit_shutdown": "true",
         }.items(),
     )
@@ -66,13 +67,19 @@ def generate_test_description():
         }.items(),
     )
 
-    # Add model resource paths
+    # Add model resource paths and headless rendering environment
     models_path = os.path.join(custom_robots_dir, "models")
     append_env_res = AppendEnvironmentVariable("GZ_SIM_RESOURCE_PATH", models_path)
+    unset_display = SetEnvironmentVariable("DISPLAY", "")
+    set_software_gl = SetEnvironmentVariable("LIBGL_ALWAYS_SOFTWARE", "1")
+    set_ogre_rtt = SetEnvironmentVariable("OGRE_RTT_MODE", "Copy")
 
     return LaunchDescription(
         [
             append_env_res,
+            unset_display,
+            set_software_gl,
+            set_ogre_rtt,
             gazebo_server,
             turtlebot_cmd,
             launch_testing.actions.ReadyToTest(),
