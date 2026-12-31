@@ -67,7 +67,9 @@ class Mir100Bridge(Node):
 
         self.ros1 = roslibpy.Ros(host=hostname, port=port)
         self.ros1.on_ready(self.setup_bridge)
-        self.ros1.on("error", lambda e: self.get_logger().warn(f"rosbridge error: {e}"))
+        self.ros1.on(
+            "error", lambda e: self.get_logger().warning(f"rosbridge error: {e}")
+        )
         self.ros1.run(timeout=None)  # connects in a background thread without blocking
 
     def ns(self, topic):
@@ -112,7 +114,7 @@ class Mir100Bridge(Node):
     def check_command_timeout(self):
         idle = (self.get_clock().now() - self.last_cmd_time).nanoseconds / 1e9
         if not self.stopped and idle > COMMAND_TIMEOUT:
-            self.get_logger().warn("No cmd_vel for a while, stopping the robot")
+            self.get_logger().warning("No cmd_vel for a while, stopping the robot")
             self.send_cmd_vel(Twist())
             self.stopped = True
 

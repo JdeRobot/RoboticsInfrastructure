@@ -107,7 +107,7 @@ class StatusNode(Node):
             self.waiting_since = time.monotonic()
             self.get_logger().info("robot powered on and brakes released")
         else:
-            self.get_logger().warn(
+            self.get_logger().warning(
                 f"robot {ROBOT_MODES.get(msg.mode, f'in mode {msg.mode}')}"
             )
         self.update()
@@ -134,7 +134,7 @@ class StatusNode(Node):
 
     def recover(self):
         if not self.headless:
-            self.get_logger().warn("robot back, press play on the pendant program")
+            self.get_logger().warning("robot back, press play on the pendant program")
             self.switch(activate=[ARM_CONTROLLER])
             return
         self.get_logger().info("robot back, sending the control program again")
@@ -166,7 +166,7 @@ class StatusNode(Node):
             self.get_logger().info("robot program running, the arm is ready")
         else:
             self.waiting_since = time.monotonic()
-            self.get_logger().warn("robot program stopped, the arm will not move")
+            self.get_logger().warning("robot program stopped, the arm will not move")
             # A lost connection kills the program while the robot stays ready
             if self.headless and not self.resending:
                 self.retry = self.create_timer(1.0, self.retry_program)
@@ -185,7 +185,7 @@ class StatusNode(Node):
         was_local = self.remote is False
         self.remote = result.remote_control
         if not self.remote and not was_local:
-            self.get_logger().warn(
+            self.get_logger().warning(
                 "robot in Local mode, switch it to Remote Control on the pendant"
             )
         elif self.remote and was_local:
