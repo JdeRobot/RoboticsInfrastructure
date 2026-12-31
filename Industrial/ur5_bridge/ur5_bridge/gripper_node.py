@@ -101,7 +101,7 @@ class GripperNode(Node):
                 self.get_logger().info(f"Robotiq gripper ready on {gripper.where}")
                 return
             if not warned:
-                self.get_logger().warn(
+                self.get_logger().warning(
                     "Robotiq gripper not found, is the Robotiq URCap installed "
                     "and the gripper powered? Retrying"
                 )

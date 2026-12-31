@@ -128,7 +128,7 @@ class DobotMagicianBridge(Node):
             path = find_port() if self.port == "auto" else self.port
             if path is None or not os.path.exists(path):
                 if not warned:
-                    self.get_logger().warn(
+                    self.get_logger().warning(
                         "Dobot Magician not found, plug its USB cable and power it on"
                     )
                     warned = True
@@ -141,7 +141,7 @@ class DobotMagicianBridge(Node):
                     time.sleep(2.0)
                     continue
             except OSError as e:
-                self.get_logger().warn(f"cannot open {path}: {e}")
+                self.get_logger().warning(f"cannot open {path}: {e}")
                 time.sleep(2.0)
                 continue
 

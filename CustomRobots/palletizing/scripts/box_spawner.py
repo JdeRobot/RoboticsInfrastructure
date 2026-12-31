@@ -230,7 +230,7 @@ class BoxSpawner(Node):
     def _on_box_done(self, msg: String) -> None:
         expected = self.state.expected_name()
         if not self.state.accept_done(msg.data):
-            self.get_logger().warn(
+            self.get_logger().warning(
                 f"ignoring /box_done '{msg.data}' (waiting on '{expected}')"
             )
             return
