@@ -384,6 +384,7 @@ COPY public.scenes (id, name, launch_file_path, ros_version, type, model_path) F
 118	Autopark Gas Station Line	/opt/jderobot/Launchers/gas_station_line_ackermann.launch.py	ROS2	gz	gas_station_line_ackermann.urdf
 119	Autopark Gas Station Battery	/opt/jderobot/Launchers/gas_station_battery_ackermann.launch.py	ROS2	gz	gas_station_battery_ackermann.urdf
 120	Autopark Gas Station Parking	/opt/jderobot/Launchers/gas_station_parking_ackermann.launch.py	ROS2	gz	gas_station_parking_ackermann.urdf
+121	City Large Nav2	/opt/jderobot/Launchers/basic_city_nav2.launch.py	ROS2	gz	basic_city.urdf
 \.
 
 
@@ -784,6 +785,11 @@ COPY public.scenes_supported_tools (id, scene_id, tool_id, config) FROM stdin;
 391	120	state_monitor	None
 392	120	simulator	/opt/jderobot/Launchers/visualization/gas_station.config
 393	120	rviz	None
+394	121	console	None
+395	121	web_gui	None
+396	121	state_monitor	None
+397	121	simulator	/opt/jderobot/Launchers/visualization/basic_city.config
+398	121	rviz	/opt/jderobot/Launchers/rviz/basic_city.launch.py
 \.
 
 
@@ -911,6 +917,7 @@ COPY public.worlds (id, name, scene_id) FROM stdin;
 129	Autopark Gas Station Battery	119
 130	Autopark Gas Station Parking	120
 131	Simple Circuit Unitree G1	23
+132	City Large Nav2	121
 \.
 
 
@@ -1037,6 +1044,7 @@ COPY public.worlds_robots (id, world_id, robot_id, poses) FROM stdin;
 119	129	8	{{-1.64,0,0.004,0.0,0.0,-1.5708}}
 120	130	8	{{15.91,-6.3,0.004,0.0,0.0,-1.5708}}
 121	131	71	{{53.462,-10.734,0.8,0,0,-1.57}}
+122	132	18	{{0,0,0.1,0,0,-1.5529944}}
 \.
 
 
