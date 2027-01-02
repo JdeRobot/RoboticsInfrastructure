@@ -50,7 +50,9 @@ def generate_launch_description():
     cmd_vel_bridge = Node(
         package="ros_gz_bridge",
         executable="parameter_bridge",
-        arguments=["/logistic_robot/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist"],
+        arguments=[
+            "/logistic_robot/cmd_vel@geometry_msgs/msg/TwistStamped]gz.msgs.Twist"
+        ],
         remappings=[("/logistic_robot/cmd_vel", "/cmd_vel")],
         output="screen",
     )
@@ -65,27 +67,18 @@ def generate_launch_description():
         "nav2_config.yaml",
     )
 
-    localization_cmd = IncludeLaunchDescription(
+    nav2_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(pkg_nav2_ros, "launch", "localization_launch.py")
+            os.path.join(pkg_nav2_ros, "launch", "bringup_launch.py")
         ),
         launch_arguments={
             "use_sim_time": "True",
             "map": os.path.join(
                 "/resources", "exercises", "amazon_warehouse/maps/map.yaml"
             ),
-            "slam": "True",
             "params_file": params_file,
-        }.items(),
-    )
-
-    navigation_cmd = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(pkg_nav2_ros, "launch", "navigation_launch.py")
-        ),
-        launch_arguments={
-            "use_sim_time": "true",
-            "params_file": params_file,
+            "use_keepout_zones": "False",
+            "use_speed_zones": "False",
         }.items(),
     )
 
@@ -94,7 +87,6 @@ def generate_launch_description():
     ld.add_action(world_entity_cmd)
     ld.add_action(gz_ros2_bridge)
     ld.add_action(cmd_vel_bridge)
-    ld.add_action(localization_cmd)
-    ld.add_action(navigation_cmd)
+    ld.add_action(nav2_cmd)
 
     return ld
